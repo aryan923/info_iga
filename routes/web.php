@@ -1,0 +1,74 @@
+<?php
+
+use Illuminate\Support\Facades\Route;
+
+/*
+|--------------------------------------------------------------------------
+| Web Routes
+|--------------------------------------------------------------------------
+|
+| Here is where you can register web routes for your application. These
+| routes are loaded by the RouteServiceProvider and all of them will
+| be assigned to the "web" middleware group. Make something great!
+|
+*/
+
+use App\Http\Controllers\AuthController;
+use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\Admin\DashboardController;
+
+
+Route::post('/enquiry', [EnquiryController::class, 'store'])->name('enquiry.store');
+
+
+Route::get('/', function () {
+    return view('home');
+})->name('home');
+
+
+Route::get('/about', function () {
+    return view('about');
+});
+
+Route::get('/solutions', function () {
+    return view('solutions');
+});
+
+Route::get('/case-studies', function () {
+    return view('casestudies');
+});
+
+Route::get('/blog', function () {
+    return view('blog');
+});
+
+Route::get('/contact', function () {
+    return view('contact');
+});
+
+// Authentication Routes
+Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
+Route::post('/login', [AuthController::class, 'login']);
+Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// Protected Dashboard & Admin Routes
+Route::middleware('auth')->prefix('admin')->group(function () {
+    Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
+    Route::get('/enquiries', [DashboardController::class, 'enquiries'])->name('admin.enquiries');
+    
+    // Blog management (single-page CRUD resource)
+    Route::resource('/blog', \App\Http\Controllers\Admin\AdminBlogController::class)->names([
+        'index' => 'blog.index',
+        'store' => 'blog.store',
+        'update' => 'blog.update',
+        'destroy' => 'blog.destroy',
+    ])->only(['index', 'store', 'update', 'destroy']);
+
+    // CRM / Settings management
+    Route::get('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('crm.index');
+    Route::post('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('crm.update');
+});
+
+
+
+

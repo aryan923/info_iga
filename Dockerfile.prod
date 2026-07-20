@@ -1,0 +1,56 @@
+# Stage 1: Build frontend assets
+FROM node:18-alpine AS node-builder
+WORKDIR /app
+COPY package*.json ./
+RUN npm install
+COPY . .
+RUN npm run build
+
+# Stage 2: Install Composer dependencies
+FROM composer:latest AS composer-builder
+WORKDIR /app
+COPY composer.json composer.lock ./
+RUN composer install --no-dev --no-interaction --no-autoloader --no-scripts
+COPY . .
+RUN composer install --no-dev --no-interaction --optimize-autoloader --no-scripts
+
+# Stage 3: Final Production Image
+FROM php:8.2-fpm-alpine
+
+# Install system dependencies
+RUN apk add --no-cache \
+    zip \
+    unzip \
+    libzip-dev \
+    libpng-dev \
+    libjpeg-turbo-dev \
+    freetype-dev \
+    oniguruma-dev \
+    libxml2-dev \
+    icu-dev
+
+# Install PHP extensions
+RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
+    && docker-php-ext-install pdo_mysql mbstring exif pcntl bcmath gd zip intl
+
+WORKDIR /var/www/html
+
+# Copy vendor dependencies from stage 2
+COPY --from=composer-builder /app/vendor ./vendor
+
+# Copy application files
+COPY . .
+
+# Copy built assets from stage 1
+COPY --from=node-builder /app/public/build ./public/build
+
+# Set permissions for storage and bootstrap/cache
+RUN chown -R www-data:www-data /var/www/html/storage /var/www/html/bootstrap/cache
+
+# Use the default production configuration
+RUN mv "$PHP_INI_DIR/php.ini-production" "$PHP_INI_DIR/php.ini"
+
+USER www-data
+
+EXPOSE 9000
+CMD ["php-fpm"]
