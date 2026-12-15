@@ -54,6 +54,13 @@
                 <textarea id="footer_text" name="footer_text" rows="3" required class="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan transition-colors duration-200 font-mono leading-relaxed">{{ $settings['footer_text'] }}</textarea>
             </div>
 
+            <!-- Global Pagination Limit -->
+            <div class="space-y-1">
+                <label for="per_page" class="text-xs text-slate-400 font-mono uppercase">Global Pagination (Items Per Page)</label>
+                <input type="number" id="per_page" name="per_page" min="1" max="500" value="{{ $settings['per_page'] }}" required class="w-full bg-slate-900/60 border border-slate-800 rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-cyan transition-colors duration-200">
+                <span class="text-[11px] text-slate-500 font-mono">// Controls items per page across all administrative tables & listings</span>
+            </div>
+
             <div class="pt-4 flex items-center space-x-4">
                 <button type="submit" class="px-6 py-3 bg-neon-cyan text-obsidian font-bold tracking-wider rounded-xl shadow-neon-cyan transition-all duration-300 hover:scale-105 active:scale-95 uppercase text-xs">
                     Apply & Update Settings

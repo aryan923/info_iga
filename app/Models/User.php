@@ -42,4 +42,28 @@ class User extends Authenticatable
         'email_verified_at' => 'datetime',
         'password' => 'hashed',
     ];
+
+    /**
+     * The roles assigned to the user.
+     */
+    public function roles()
+    {
+        return $this->belongsToMany(Role::class);
+    }
+
+    /**
+     * Check if user has a specific role by slug.
+     */
+    public function hasRole(string $roleSlug): bool
+    {
+        return $this->roles->contains('slug', $roleSlug);
+    }
+
+    /**
+     * Check if user has a specific permission by slug.
+     */
+    public function hasPermission(string $permissionSlug): bool
+    {
+        return $this->roles->flatMap->permissions->contains('slug', $permissionSlug);
+    }
 }

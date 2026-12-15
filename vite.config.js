@@ -8,4 +8,18 @@ export default defineConfig({
             refresh: true,
         }),
     ],
+    server: {
+        host: '0.0.0.0',
+        port: 5174,
+        strictPort: true,
+        hmr: {
+            host: 'localhost',
+        },
+        proxy: {
+            '^(?!/@vite|/resources|/node_modules|/@fs|/build)': {
+                target: 'http://localhost:8000',
+                changeOrigin: true,
+            },
+        },
+    },
 });

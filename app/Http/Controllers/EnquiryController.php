@@ -39,7 +39,47 @@ class EnquiryController extends Controller
         Enquiries::create($validate);
         return redirect()->route('home');
     }
+
+    public function getAllEnquiries(){
+
+        $perPage = (int) Setting::getValue('per_page', 10);
+
+        $enquiries = Enquiries::orderBy('id', 'desc')->paginate($perPage);
+
+        return response()->json([
+            'success' => true,
+            'data' => $enquiries,
+        ]);
 }
 
+public function deleteEnquiry($id){
+
+    $enquiry = Enquiries::findOrFail($id);
+    $enquiry->delete();
+
+    return response()->json([
+        'success' => true,
+        'message' => 'Enquiry deleted successfully.',
+    ]);
 
 
+}
+
+public function searchEnquiries(Request $request){
+
+    $search = $request->input('search');
+    $enquiries = Enquiries::where('name', 'like', "%{$search}%")
+    ->orWhere('email', 'like', "%{$search}%")
+    ->orWhere('phone', 'like', "%{$search}%")
+    ->orWhere('message', 'like', "%{$search}%")
+    ->orderBy('id', 'desc')
+    ->paginate(10);
+
+    return response()->json([
+        'success' => true,
+        'data' => $enquiries,
+    ]);
+
+}
+
+}

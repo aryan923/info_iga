@@ -5,13 +5,15 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use Illuminate\Http\Request;
 use App\Models\Blog;
+use App\Models\Setting;
 use Illuminate\Support\Str;
 
 class AdminBlogController extends Controller
 {
     public function index()
     {
-        $blogs = Blog::orderBy('id', 'desc')->paginate(10);
+        $perPage = (int) Setting::getValue('per_page', 10);
+        $blogs = Blog::orderBy('id', 'desc')->paginate($perPage);
         return view('admin.blog.index', compact('blogs'));
     }
 

@@ -1,0 +1,17 @@
+<IfModule mod_rewrite.c>
+    Options -Indexes
+
+    RewriteEngine On
+
+    # Block access to hidden files and directories (.env, .git, etc.)
+    RewriteRule (^|/)\. - [F,L]
+
+    # Block access to sensitive root files
+    <FilesMatch "^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml|vite\.config\.js|tailwind\.config\.js|postcss\.config\.js|Dockerfile.*|docker-compose.*|nginx\.conf|README\.md)$">
+        Require all denied
+    </FilesMatch>
+
+    # Route all requests to the public/ directory
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>

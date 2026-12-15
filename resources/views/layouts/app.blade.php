@@ -28,7 +28,7 @@
     @include('layouts.navbar')
 
     <!-- Main Content -->
-    <main class="flex-grow pt-24 pb-16">
+    <main class="flex-grow pt-36 md:pt-44 pb-0">
         @yield('content')
     </main>
 

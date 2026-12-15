@@ -16,6 +16,7 @@ class SettingController extends Controller
             'contact_phone' => Setting::getValue('contact_phone', '+1 (555) 019-2834'),
             'contact_address' => Setting::getValue('contact_address', '123 Integration Way, Silicon Valley, CA'),
             'footer_text' => Setting::getValue('footer_text', '© ' . date('Y') . ' Info IGA. All rights reserved.'),
+            'per_page' => Setting::getValue('per_page', '10'),
         ];
 
         return view('admin.crm.index', compact('settings'));
@@ -23,7 +24,7 @@ class SettingController extends Controller
 
     public function update(Request $request)
     {
-        $keys = ['site_name', 'contact_email', 'contact_phone', 'contact_address', 'footer_text'];
+        $keys = ['site_name', 'contact_email', 'contact_phone', 'contact_address', 'footer_text', 'per_page'];
 
         foreach ($keys as $key) {
             if ($request->has($key)) {
@@ -31,6 +32,9 @@ class SettingController extends Controller
             }
         }
 
-        return redirect()->route('crm.index')->with('success', 'CRM settings updated successfully.');
+        return response()->json([
+            'success' => true,
+            'message' => 'Settings updated successfully.',
+        ]);
     }
 }
