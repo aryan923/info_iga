@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('roles', function (Blueprint $table) {
-            $table->string('status')->default('active')->after('description');
-        });
+        if (!Schema::hasColumn('roles', 'status')) {
+            Schema::table('roles', function (Blueprint $table) {
+                $table->string('status')->default('active')->after('description');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('roles', function (Blueprint $table) {
-            $table->dropColumn('status');
-        });
+        if (Schema::hasColumn('roles', 'status')) {
+            Schema::table('roles', function (Blueprint $table) {
+                $table->dropColumn('status');
+            });
+        }
     }
 };

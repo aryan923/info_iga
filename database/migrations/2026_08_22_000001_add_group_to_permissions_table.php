@@ -11,9 +11,11 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::table('permissions', function (Blueprint $table) {
-            $table->string('group')->nullable()->after('slug');
-        });
+        if (!Schema::hasColumn('permissions', 'group')) {
+            Schema::table('permissions', function (Blueprint $table) {
+                $table->string('group')->nullable()->after('slug');
+            });
+        }
     }
 
     /**
@@ -21,8 +23,10 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::table('permissions', function (Blueprint $table) {
-            $table->dropColumn('group');
-        });
+        if (Schema::hasColumn('permissions', 'group')) {
+            Schema::table('permissions', function (Blueprint $table) {
+                $table->dropColumn('group');
+            });
+        }
     }
 };
