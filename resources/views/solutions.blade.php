@@ -3,247 +3,230 @@
 @section('title', 'Web Solutions & Pricing')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24 pb-24">
+
     <!-- Header -->
-    <div class="text-center max-w-3xl mx-auto space-y-4">
-        <div class="inline-flex items-center space-x-2 bg-neon-cyan/10 border border-neon-cyan/30 px-3 py-1 rounded-full text-xs font-semibold text-neon-cyan tracking-wider uppercase">
-            <span>SOLUTIONS // HOW WE BUILD</span>
+    <section class="pt-8 text-center max-w-3xl mx-auto space-y-5">
+        <div data-reveal="hero" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.09] font-mono text-[11px] text-neon-cyan tracking-wider uppercase">
+            <span>Solutions // Architecture &amp; Pricing</span>
         </div>
-        <h1 class="font-sans font-extrabold text-4xl sm:text-5xl text-white">How Your Website Works</h1>
-        <p class="text-slate-400">
-            Click on any of the cards in the diagram below to inspect how we connect your website's front-end design, back-end code, and databases together.
+        <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
+            How Your Website Works
+        </h1>
+        <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg leading-relaxed">
+            Inspect any node below to see how we connect frosted visual design, Laravel server logic, and fast MySQL storage—then pick the build tier that matches your roadmap.
         </p>
-    </div>
+    </section>
 
-    <!-- The Diagram Section -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
-        
-        <!-- Interactive Node Selection Block (SVG representation) -->
-        <div class="lg:col-span-2 glass glass-glow-indigo rounded-3xl p-6 space-y-8">
-            <h3 class="font-sans font-bold text-lg text-white tracking-wide uppercase">Interactive Web Layout</h3>
-            
-            <div class="relative flex flex-col md:flex-row items-center justify-around gap-8 min-h-[300px] border border-slate-900 bg-obsidian/50 rounded-2xl p-8 overflow-hidden">
-                <!-- Glowing pipeline backgrounds -->
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.02)_0%,transparent_70%)] pointer-events-none"></div>
+    <!-- Interactive Architecture Diagram + Sticky Inspector -->
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
+        <div data-reveal="up" class="lg:col-span-2 glass-panel rounded-3xl p-6 md:p-8 space-y-8">
+            <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Interactive System Topology</h2>
+                <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Click Node to Inspect</span>
+            </div>
 
-                <!-- Connectors SVG overlay -->
+            <div class="relative flex flex-col md:flex-row items-center justify-around gap-6 min-h-[300px] border border-white/[0.06] bg-[#05070D]/70 rounded-2xl p-6 md:p-8 overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_70%)] pointer-events-none"></div>
+
+                <!-- Animated Connectors -->
                 <svg class="absolute inset-0 w-full h-full hidden md:block pointer-events-none" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Flow lines from Node 1 to Node 2 to Node 3 -->
-                    <path d="M 120 120 Q 220 80 320 120 T 520 120" fill="none" class="stroke-neon-indigo/20 stroke-[3]" />
-                    <path d="M 120 120 Q 220 80 320 120 T 520 120" fill="none" class="stroke-neon-cyan/60 stroke-[2] animate-cyber-flow" />
+                    <path d="M 110 145 Q 240 100 350 145 T 580 145" fill="none" class="stroke-white/10 stroke-[2]" />
+                    <path d="M 110 145 Q 240 100 350 145 T 580 145" fill="none" class="stroke-neon-cyan/70 stroke-[2] animate-cyber-flow" />
                 </svg>
 
-                <!-- Node 1: Client Front-End -->
-                <div class="eco-node w-36 h-36 rounded-2xl bg-surface border border-neon-indigo shadow-neon-indigo flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:scale-105"
+                <!-- Node 1 -->
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-neon-cyan shadow-neon-cyan flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Front-End Design"
-                     data-desc="What your customers see. A beautiful, easy-to-use visual interface styled with Tailwind CSS and compiled with Vite. It features smooth graphics to keep users on your pages longer.">
-                    <div class="w-10 h-10 rounded-lg bg-neon-indigo/10 flex items-center justify-center text-neon-indigo mb-2">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                     data-desc="What your customers see. A glassmorphic visual interface styled with Tailwind v4 and compiled with Vite, using GSAP + Lenis motion to hold attention.">
+                    <div class="w-10 h-10 rounded-xl bg-neon-indigo/15 border border-neon-indigo/30 flex items-center justify-center text-neon-indigo mb-3">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <span class="font-sans font-bold text-xs text-white">01 // VISUAL DESIGN</span>
-                    <span class="font-mono text-[10px] text-slate-500">TAILWIND + VITE</span>
+                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase">01 // UI LAYER</span>
+                    <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Visual Interface</span>
+                    <span class="font-mono text-[10px] text-slate-500 mt-0.5">Tailwind + Vite</span>
                 </div>
 
-                <!-- Node 2: Computation Controller -->
-                <div class="eco-node w-36 h-36 rounded-2xl bg-surface border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:scale-105"
+                <!-- Node 2 -->
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Back-End Controller"
-                     data-desc="The brains of your site. Powered by the reliable Laravel framework, this handles routes, user login, checkouts, and processes form entries instantly.">
-                    <div class="w-10 h-10 rounded-lg bg-neon-cyan/10 flex items-center justify-center text-neon-cyan mb-2">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                     data-desc="The engine behind your site. Powered by Laravel 10, handling clean routing, authentication, checkout flows, and instant enquiry notifications.">
+                    <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan mb-3">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
                     </div>
-                    <span class="font-sans font-bold text-xs text-white">02 // SERVER SYSTEM</span>
-                    <span class="font-mono text-[10px] text-slate-500">LARAVEL ENGINE</span>
+                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase">02 // ENGINE</span>
+                    <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Server Core</span>
+                    <span class="font-mono text-[10px] text-slate-500 mt-0.5">Laravel 10 + PHP</span>
                 </div>
 
-                <!-- Node 3: Cloud & DB Automation -->
-                <div class="eco-node w-36 h-36 rounded-2xl bg-surface border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:scale-105"
+                <!-- Node 3 -->
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Secure Database"
-                     data-desc="Where your data is saved. We use a secure MySQL database to safely store user accounts, product information, and transaction histories.">
-                    <div class="w-10 h-10 rounded-lg bg-neon-amber/10 flex items-center justify-center text-neon-amber mb-2">
-                        <svg class="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
+                     data-desc="Indexed MySQL 8 storage and route/config caching that protects leads, orders, and blog data while keeping responses under 400ms.">
+                    <div class="w-10 h-10 rounded-xl bg-neon-amber/15 border border-neon-amber/30 flex items-center justify-center text-neon-amber mb-3">
+                        <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                         </svg>
                     </div>
-                    <span class="font-sans font-bold text-xs text-white">03 // SAFE STORAGE</span>
-                    <span class="font-mono text-[10px] text-slate-500">MYSQL 8.0 STORAGE</span>
+                    <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase">03 // STORAGE</span>
+                    <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Data Layer</span>
+                    <span class="font-mono text-[10px] text-slate-500 mt-0.5">MySQL 8.0</span>
                 </div>
             </div>
         </div>
 
-        <!-- Detail Panel -->
-        <div class="glass glass-glow-cyan rounded-3xl p-6 lg:p-8 space-y-6 lg:sticky lg:top-28">
-            <div class="border-b border-slate-800/80 pb-4">
-                <span class="font-mono text-xs text-neon-cyan uppercase tracking-widest">// SYSTEM STATUS</span>
-                <h3 id="eco-details-title" class="font-sans font-bold text-2xl text-white mt-1">Front-End Design</h3>
+        <!-- Sticky Detail Panel -->
+        <div class="glass-panel glass-glow-cyan rounded-3xl p-6 lg:p-8 space-y-6 lg:sticky lg:top-24">
+            <div class="border-b border-white/[0.07] pb-4">
+                <span class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">// SYSTEM INSPECTOR</span>
+                <h3 id="eco-details-title" class="font-[family-name:var(--font-display)] font-bold text-2xl text-white mt-1">Front-End Design</h3>
             </div>
-            
-            <p id="eco-details-desc" class="text-slate-400 text-sm leading-relaxed">
-                What your customers see. A beautiful, easy-to-use visual interface styled with Tailwind CSS and compiled with Vite. It features smooth graphics to keep users on your pages longer.
+
+            <p id="eco-details-desc" class="text-[#A1A8B8] text-sm leading-relaxed">
+                What your customers see. A glassmorphic visual interface styled with Tailwind v4 and compiled with Vite, using GSAP + Lenis motion to hold attention.
             </p>
 
-            <div class="space-y-4 pt-4 border-t border-slate-800/80">
-                <div class="flex justify-between items-center text-xs">
-                    <span class="text-slate-500 font-mono">CONNECTION HEALTH</span>
-                    <span class="text-emerald-400 font-bold tracking-wider">// OPTIMAL</span>
+            <div class="space-y-3.5 pt-4 border-t border-white/[0.07] font-mono text-xs">
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500">CONNECTION HEALTH</span>
+                    <span class="text-emerald-400 font-semibold">// OPTIMAL</span>
                 </div>
-                <div class="flex justify-between items-center text-xs">
-                    <span class="text-slate-500 font-mono">ENCRYPTION TYPE</span>
-                    <span class="text-white font-mono">SSL / HTTPS SECURED</span>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500">ENCRYPTION</span>
+                    <span class="text-white">TLS / HTTPS SECURED</span>
                 </div>
-                <div class="flex justify-between items-center text-xs">
-                    <span class="text-slate-500 font-mono">SPEED REDUCTION</span>
-                    <span class="text-neon-cyan font-bold font-mono">-64.2% Load Time</span>
+                <div class="flex justify-between items-center">
+                    <span class="text-slate-500">SPEED GAIN</span>
+                    <span class="text-neon-cyan font-semibold">-64.2% Load Time</span>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
 
-    <!-- Pricing Section -->
-    <div class="space-y-12 pt-12 border-t border-slate-900">
-        <div class="text-center max-w-3xl mx-auto space-y-4">
-            <div class="inline-flex items-center space-x-2 bg-neon-amber/10 border border-neon-amber/30 px-3 py-1 rounded-full text-xs font-semibold text-neon-amber tracking-wider uppercase">
-                <span>OUR PRODUCTS // PRICING PLANS</span>
-            </div>
-            <h2 class="font-sans font-bold text-3xl sm:text-4xl text-white">Choose Your Web Solution</h2>
-            <p class="text-slate-400">
-                Transparent flat-rate pricing. Select a website category that best fits your goals and business size.
+    <!-- Resend-Inspired Pricing Section -->
+    <section id="pricing" class="space-y-12 pt-16 border-t border-white/[0.07]">
+        <div data-reveal="up" class="text-center max-w-3xl mx-auto space-y-5">
+            <span class="font-mono text-[11px] text-neon-indigo uppercase tracking-widest block">// TRANSPARENT PRICING</span>
+            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                Start fast and scale cleanly.
+            </h2>
+            <p class="text-[#A1A8B8] text-base">
+                Predictable flat-rate engineering builds—or switch to managed monthly growth &amp; maintenance retainers.
             </p>
-        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-            <!-- Plan 1: Infographic Website -->
-            <div class="glass glass-glow-indigo rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden group">
-                <div class="space-y-6">
-                    <div class="space-y-2">
-                        <span class="font-mono text-xs text-neon-indigo tracking-widest uppercase font-bold">// STUNNING PRESENTATION</span>
-                        <h3 class="font-sans font-bold text-2xl text-white">Infographic Site</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed">
-                            A highly visual website perfect for explaining complex ideas, services, or data directly to your clients.
-                        </p>
-                    </div>
-                    
-                    <div class="border-t border-slate-800/80 pt-4 space-y-2 text-xs text-slate-300">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-indigo">&checkmark;</span>
-                            <span>Up to 10 Interactive Pages</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-indigo">&checkmark;</span>
-                            <span>Custom SVG Graphics & Animations</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-indigo">&checkmark;</span>
-                            <span>Tailwind CSS & Laravel Backend</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-indigo">&checkmark;</span>
-                            <span>100% Mobile & SEO Optimized</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 pt-4 border-t border-slate-800/80 space-y-4">
-                    <div class="flex items-baseline space-x-2">
-                        <span class="font-sans font-black text-4xl text-white">$2,499</span>
-                        <span class="text-xs text-slate-500 font-mono">one-time cost</span>
-                    </div>
-                    <a href="/contact?package=infographic" class="block w-full py-3 bg-neon-indigo text-center font-bold tracking-wider rounded-xl shadow-neon-indigo transition-all duration-300 hover:scale-105 active:scale-95 uppercase text-xs text-white">
-                        Order Visual Site
-                    </a>
-                </div>
-            </div>
-
-            <!-- Plan 2: E-Commerce WooCommerce -->
-            <div class="glass glass-glow-cyan rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden group border-2 border-neon-cyan/30">
-                <div class="absolute -top-3 -right-3 bg-neon-cyan text-obsidian px-6 py-1 rotate-12 text-[10px] font-mono font-bold uppercase tracking-widest">
-                    Most Popular
-                </div>
-                <div class="space-y-6">
-                    <div class="space-y-2">
-                        <span class="font-mono text-xs text-neon-cyan tracking-widest uppercase font-bold">// SECURE E-COMMERCE</span>
-                        <h3 class="font-sans font-bold text-2xl text-white">WooCommerce Shop</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed">
-                            A complete online store built on WooCommerce. Optimized to process secure payments and handle product catalogs with ease.
-                        </p>
-                    </div>
-
-                    <div class="border-t border-slate-800/80 pt-4 space-y-2 text-xs text-slate-300">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-cyan">&checkmark;</span>
-                            <span>WooCommerce Setup & Configuration</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-cyan">&checkmark;</span>
-                            <span>Payment Gateway Integration</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-cyan">&checkmark;</span>
-                            <span>Product Catalog & Checkout Funnel</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-cyan">&checkmark;</span>
-                            <span>Super-Fast Page Speed Settings</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 pt-4 border-t border-slate-800/80 space-y-4">
-                    <div class="flex items-baseline space-x-2">
-                        <span class="font-sans font-black text-4xl text-white">$4,999</span>
-                        <span class="text-xs text-slate-500 font-mono">one-time cost</span>
-                    </div>
-                    <a href="/contact?package=ecommerce" class="block w-full py-3 bg-neon-cyan text-center font-bold tracking-wider rounded-xl shadow-neon-cyan transition-all duration-300 hover:scale-105 active:scale-95 uppercase text-xs text-obsidian">
-                        Launch Store Node
-                    </a>
-                </div>
-            </div>
-
-            <!-- Plan 3: Custom React + Node/Laravel App -->
-            <div class="glass glass-glow-amber rounded-3xl p-6 md:p-8 flex flex-col justify-between relative overflow-hidden group">
-                <div class="space-y-6">
-                    <div class="space-y-2">
-                        <span class="font-mono text-xs text-neon-amber tracking-widest uppercase font-bold">// BESPOKE APPLICATION</span>
-                        <h3 class="font-sans font-bold text-2xl text-white">Custom Web App</h3>
-                        <p class="text-slate-400 text-xs leading-relaxed">
-                            For custom projects requiring complex user databases, React front-ends, Node/Laravel APIs, and cloud hosting.
-                        </p>
-                    </div>
-
-                    <div class="border-t border-slate-800/80 pt-4 space-y-2 text-xs text-slate-300">
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-amber">&checkmark;</span>
-                            <span>React.js / Next.js Front-End Client</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-amber">&checkmark;</span>
-                            <span>Laravel / Node.js API Server</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-amber">&checkmark;</span>
-                            <span>Dockerized Autoscaling Setup</span>
-                        </div>
-                        <div class="flex items-center space-x-2">
-                            <span class="text-neon-amber">&checkmark;</span>
-                            <span>Custom Cloud DB & Cache Design</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="mt-8 pt-4 border-t border-slate-800/80 space-y-4">
-                    <div class="flex items-baseline space-x-2">
-                        <span class="font-sans font-black text-4xl text-white">$9,999</span>
-                        <span class="text-xs text-slate-500 font-mono">one-time cost</span>
-                    </div>
-                    <a href="/contact?package=custom" class="block w-full py-3 bg-neon-amber text-center font-bold tracking-wider rounded-xl shadow-neon-amber transition-all duration-300 hover:scale-105 active:scale-95 uppercase text-xs text-obsidian">
-                        Initialize App Build
-                    </a>
-                </div>
+            <!-- Resend-style Segmented Pill Toggle -->
+            <div class="inline-flex items-center p-1 rounded-full bg-white/[0.03] border border-white/[0.09]">
+                <button type="button" data-pricing-mode="build" class="px-5 py-2 rounded-full text-xs font-medium bg-white/10 text-white shadow-sm transition-all">
+                    One-Time Build
+                </button>
+                <button type="button" data-pricing-mode="retainer" class="px-5 py-2 rounded-full text-xs font-medium text-slate-400 hover:text-white transition-all">
+                    Managed Care Retainer
+                </button>
             </div>
         </div>
-    </div>
+
+        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Tier 1: Infographic Site -->
+            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-7 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div class="text-center space-y-2">
+                        <span class="font-mono text-[11px] text-slate-400 uppercase tracking-widest">Starter Studio</span>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Infographic Site</h3>
+                    </div>
+
+                    <div class="text-center py-5 border-y border-white/[0.07]"
+                         data-price-build="$2,499" data-unit-build="one-time build"
+                         data-price-retainer="$299" data-unit-retainer="/ month managed">
+                        <div data-price-amount class="font-[family-name:var(--font-display)] font-bold text-4xl text-white">$2,499</div>
+                        <div data-price-unit class="font-mono text-[11px] text-slate-500 mt-1">one-time build</div>
+                    </div>
+
+                    <p class="text-xs text-[#A1A8B8] text-center leading-relaxed">
+                        Interactive visual website crafted to explain complex products, services, and ROI clearly.
+                    </p>
+
+                    <ul class="space-y-3 text-xs text-slate-300 pt-2">
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Up to 10 Interactive Pages</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Custom SVG Infographics &amp; GSAP Motion</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Tailwind v4 &amp; Laravel 10 Backend</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Mobile Responsive &amp; Technical SEO</span></li>
+                    </ul>
+                </div>
+
+                <a href="/contact?package=infographic" class="mt-8 glass-pill block w-full py-3 rounded-xl text-center text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                    Order Visual Site &rarr;
+                </a>
+            </div>
+
+            <!-- Tier 2: WooCommerce / Storefront (Featured) -->
+            <div data-reveal-item class="glass-panel glass-glow-cyan glass-spotlight rounded-3xl p-7 flex flex-col justify-between relative">
+                <div class="space-y-6">
+                    <div class="text-center space-y-2">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-neon-cyan/15 border border-neon-cyan/30 font-mono text-[10px] text-neon-cyan uppercase tracking-widest">Most Popular</span>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Commerce Storefront</h3>
+                    </div>
+
+                    <div class="text-center py-5 border-y border-white/[0.07]"
+                         data-price-build="$4,999" data-unit-build="one-time build"
+                         data-price-retainer="$599" data-unit-retainer="/ month managed">
+                        <div data-price-amount class="font-[family-name:var(--font-display)] font-bold text-4xl text-white">$4,999</div>
+                        <div data-price-unit class="font-mono text-[11px] text-slate-500 mt-1">one-time build</div>
+                    </div>
+
+                    <p class="text-xs text-[#A1A8B8] text-center leading-relaxed">
+                        Conversion-tuned e-commerce storefront with fast checkout flows, secure payments, and catalog management.
+                    </p>
+
+                    <ul class="space-y-3 text-xs text-slate-300 pt-2">
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Complete Storefront &amp; Catalog Setup</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Stripe / Razorpay / PayPal Gateways</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Optimized One-Page Checkout Funnel</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Sub-400ms Speed &amp; Cache Tuning</span></li>
+                    </ul>
+                </div>
+
+                <a href="/contact?package=ecommerce" class="mt-8 block w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#05070D] text-center text-xs font-mono font-bold uppercase tracking-wider shadow-neon-cyan transition-all">
+                    Launch Commerce Build &rarr;
+                </a>
+            </div>
+
+            <!-- Tier 3: Custom Web App -->
+            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-7 flex flex-col justify-between">
+                <div class="space-y-6">
+                    <div class="text-center space-y-2">
+                        <span class="font-mono text-[11px] text-neon-amber uppercase tracking-widest">Scale &amp; Enterprise</span>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Custom Web App</h3>
+                    </div>
+
+                    <div class="text-center py-5 border-y border-white/[0.07]"
+                         data-price-build="$9,999" data-unit-build="starting scope"
+                         data-price-retainer="$1,250" data-unit-retainer="/ month dedicated">
+                        <div data-price-amount class="font-[family-name:var(--font-display)] font-bold text-4xl text-white">$9,999</div>
+                        <div data-price-unit class="font-mono text-[11px] text-slate-500 mt-1">starting scope</div>
+                    </div>
+
+                    <p class="text-xs text-[#A1A8B8] text-center leading-relaxed">
+                        Bespoke SaaS dashboards, multi-role portals, API integrations, and scalable cloud database architecture.
+                    </p>
+
+                    <ul class="space-y-3 text-xs text-slate-300 pt-2">
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>React / Vue or Blade + Vite Front-End</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Laravel / Node.js REST API Server</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>RBAC Security &amp; Custom Admin CRM</span></li>
+                        <li class="flex items-center gap-2.5"><span class="text-emerald-400">&#10003;</span><span>Cloud / Managed Hosting &amp; Backups</span></li>
+                    </ul>
+                </div>
+
+                <a href="/contact?package=custom" class="mt-8 glass-pill block w-full py-3 rounded-xl text-center text-xs font-mono font-semibold text-white uppercase tracking-wider">
+                    Scope Custom App &rarr;
+                </a>
+            </div>
+        </div>
+    </section>
+
 </div>
 @endsection
