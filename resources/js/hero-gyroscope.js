@@ -26,7 +26,7 @@ function initObsidianGyroscope() {
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(36, 1, 0.1, 50);
-    camera.position.set(0, 0, 5.75);
+    camera.position.set(0, 0, 6.2);
 
     // Studio Lighting for dark obsidian & frosted glass against #000000
     const ambientLight = new THREE.AmbientLight(0xdbeafe, 0.35);
@@ -55,7 +55,7 @@ function initObsidianGyroscope() {
 
     // Root assembly
     const rootGroup = new THREE.Group();
-    rootGroup.scale.setScalar(1.05);
+    rootGroup.scale.setScalar(1.0);
     scene.add(rootGroup);
 
     // Materials

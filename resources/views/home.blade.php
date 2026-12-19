@@ -6,10 +6,10 @@
 <div class="max-w-7xl mx-auto px-4 md:px-8">
 
     <!-- 1. HERO SECTION -->
-    <section class="pt-4 pb-16 md:pt-8 md:pb-24 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+    <section class="pt-0 pb-12 md:pt-2 md:pb-16 lg:-mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-6 lg:-mt-8">
-            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
+        <div class="lg:col-span-6 space-y-5 lg:-mt-14">
+            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
                 Websites built to explain, move, and convert.
             </h1>
 
@@ -29,8 +29,8 @@
         </div>
 
         <!-- Right Visual: 3D Interactive Obsidian Gyroscope -->
-        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-12">
-            <div id="hero-gyro-container" class="relative w-full h-[400px] sm:h-[490px] lg:h-[580px] cursor-grab select-none flex items-center justify-center">
+        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-10">
+            <div id="hero-gyro-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
                 <!-- Subtle radial glow behind the 3D gyroscope -->
                 <div class="absolute inset-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
