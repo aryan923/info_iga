@@ -38,13 +38,13 @@
             <div class="space-y-1.5">
                 <label for="email" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Email Address</label>
                 <input type="email" name="email" id="email" required value="{{ old('email') }}" placeholder="admin@infoiga.com"
-                    class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-indigo transition-colors">
+                    class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-indigo transition-colors">
             </div>
 
             <div class="space-y-1.5">
                 <label for="password" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Password</label>
                 <input type="password" name="password" id="password" required
-                    class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-indigo transition-colors">
+                    class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white focus:outline-none focus:border-neon-indigo transition-colors">
             </div>
 
             <button type="submit" class="w-full py-3 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white font-mono text-xs font-semibold tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">

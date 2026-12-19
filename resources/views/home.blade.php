@@ -52,108 +52,18 @@
             </div>
         </div>
 
-        <!-- Right Visual: Option 1 — 3D Isometric Glass Architecture Stack -->
-        <div data-reveal="hero" class="lg:col-span-6">
-            <div id="hero-iso-stage" class="iso-stage relative glass-panel rounded-3xl p-6 md:p-8 overflow-hidden">
-                <!-- Subtle radial spotlight behind stack -->
-                <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-80 h-80 bg-neon-indigo/15 rounded-full blur-[90px] pointer-events-none"></div>
-                <div class="absolute -bottom-24 right-4 w-64 h-64 bg-neon-cyan/12 rounded-full blur-[80px] pointer-events-none"></div>
+        <!-- Right Visual: 3D Interactive Obsidian Gyroscope (Three.js WebGL on #000000) -->
+        <div data-reveal="hero" class="lg:col-span-6 relative">
+            <div id="hero-gyro-container" class="relative w-full h-[380px] sm:h-[460px] lg:h-[520px] cursor-grab select-none flex items-center justify-center">
+                <!-- Whisper-subtle radial light behind the 3D gyroscope -->
+                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <!-- Stack Header -->
-                <div class="relative z-10 flex items-center justify-between pb-5 border-b border-white/[0.07]">
-                    <div class="flex items-center gap-2 font-mono text-[11px] text-slate-400">
-                        <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
-                        <span>ARCHITECTURE_STACK // INTERACTIVE</span>
-                    </div>
-                    <span class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">Click or Hover Layer</span>
-                </div>
+                <canvas id="hero-gyroscope" class="relative z-10 w-full h-full block"></canvas>
 
-                <!-- 3 Isometric Frosted Layers -->
-                <div id="hero-iso-stack" class="iso-stack relative z-10 py-8 px-2 sm:px-6 space-y-4">
-                    <!-- Animated SVG Pulse Connectors -->
-                    <svg class="absolute right-8 top-10 bottom-10 w-10 h-[calc(100%-5rem)] pointer-events-none hidden sm:block" viewBox="0 0 40 220" fill="none">
-                        <path d="M20 12 L20 208" class="stroke-white/10 stroke-[1.5]" />
-                        <path d="M20 12 L20 208" class="stroke-neon-cyan/70 stroke-[1.5] animate-cyber-flow" />
-                        <circle cx="20" cy="24" r="3.5" class="fill-neon-indigo" />
-                        <circle cx="20" cy="110" r="3.5" class="fill-neon-cyan" />
-                        <circle cx="20" cy="196" r="3.5" class="fill-neon-amber" />
-                    </svg>
-
-                    <!-- Layer 01: Visual Interface -->
-                    <button type="button"
-                        data-iso-layer
-                        data-title="01 / Visual Interface &amp; Infographics"
-                        data-metric="99 Lighthouse"
-                        data-desc="Tailwind v4 glassmorphic surfaces, interactive SVG diagrams, and crisp Retina micro-UI built for clarity."
-                        class="iso-layer is-active w-full text-left rounded-2xl p-4 sm:p-5 bg-white/[0.04] backdrop-blur-xl border border-white/[0.12] hover:border-neon-indigo/50 cursor-pointer flex items-center justify-between gap-4 transform sm:-rotate-1 sm:-translate-x-2">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-neon-indigo/15 border border-neon-indigo/30 flex items-center justify-center text-neon-indigo shrink-0">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="font-mono text-[10px] text-neon-indigo uppercase tracking-widest">Layer 01 // Frontend</div>
-                                <div class="font-[family-name:var(--font-display)] font-semibold text-sm sm:text-base text-white">Visual Interface &amp; Diagrams</div>
-                            </div>
-                        </div>
-                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-neon-indigo/15 border border-neon-indigo/30 text-indigo-300 shrink-0">UI / SVG</span>
-                    </button>
-
-                    <!-- Layer 02: Interactive Motion & Logic -->
-                    <button type="button"
-                        data-iso-layer
-                        data-title="02 / Scroll Motion &amp; App Logic"
-                        data-metric="60 FPS Smooth"
-                        data-desc="GSAP ScrollTrigger timelines paired with Lenis momentum scrolling and clean Laravel 10 controllers."
-                        class="iso-layer w-full text-left rounded-2xl p-4 sm:p-5 bg-white/[0.03] backdrop-blur-xl border border-white/[0.09] hover:border-neon-cyan/50 cursor-pointer flex items-center justify-between gap-4 transform sm:translate-x-2">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan shrink-0">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">Layer 02 // Choreography</div>
-                                <div class="font-[family-name:var(--font-display)] font-semibold text-sm sm:text-base text-white">Motion Engine &amp; Laravel Core</div>
-                            </div>
-                        </div>
-                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-neon-cyan/15 border border-neon-cyan/30 text-cyan-300 shrink-0">GSAP + PHP</span>
-                    </button>
-
-                    <!-- Layer 03: Cloud & Data Persistence -->
-                    <button type="button"
-                        data-iso-layer
-                        data-title="03 / Data Persistence &amp; Edge Speed"
-                        data-metric="140ms TTFB"
-                        data-desc="Indexed MySQL 8 schemas, route/config caching, and lightweight production asset bundles built for scale."
-                        class="iso-layer w-full text-left rounded-2xl p-4 sm:p-5 bg-white/[0.025] backdrop-blur-xl border border-white/[0.08] hover:border-neon-amber/50 cursor-pointer flex items-center justify-between gap-4 transform sm:rotate-1 sm:-translate-x-1">
-                        <div class="flex items-center gap-3.5">
-                            <div class="w-10 h-10 rounded-xl bg-neon-amber/15 border border-neon-amber/30 flex items-center justify-center text-neon-amber shrink-0">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
-                                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4" />
-                                </svg>
-                            </div>
-                            <div>
-                                <div class="font-mono text-[10px] text-neon-amber uppercase tracking-widest">Layer 03 // Infrastructure</div>
-                                <div class="font-[family-name:var(--font-display)] font-semibold text-sm sm:text-base text-white">MySQL 8 &amp; Edge Caching</div>
-                            </div>
-                        </div>
-                        <span class="font-mono text-[11px] px-2.5 py-1 rounded-lg bg-neon-amber/15 border border-neon-amber/30 text-amber-300 shrink-0">MYSQL 8</span>
-                    </button>
-                </div>
-
-                <!-- Active Layer Inspector Readout -->
-                <div class="relative z-10 rounded-2xl bg-[#05070D]/80 border border-white/[0.07] p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div class="space-y-1">
-                        <div id="iso-readout-title" class="font-mono text-xs font-semibold text-white">01 / Visual Interface &amp; Infographics</div>
-                        <p id="iso-readout-desc" class="text-xs text-[#A1A8B8] leading-relaxed">
-                            Tailwind v4 glassmorphic surfaces, interactive SVG diagrams, and crisp Retina micro-UI built for clarity.
-                        </p>
-                    </div>
-                    <div id="iso-readout-metric" class="font-mono text-xs font-bold text-emerald-400 bg-emerald-500/10 border border-emerald-500/25 px-3 py-1.5 rounded-lg whitespace-nowrap self-start sm:self-center">
-                        99 Lighthouse
-                    </div>
+                <!-- Subtle bottom-center interaction cue -->
+                <div class="absolute bottom-2 left-1/2 -translate-x-1/2 z-20 pointer-events-none flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.07] font-mono text-[10px] text-slate-400 tracking-widest uppercase">
+                    <span class="w-1.5 h-1.5 rounded-full bg-neon-cyan/80"></span>
+                    <span>Move Cursor or Drag</span>
                 </div>
             </div>
         </div>
@@ -203,9 +113,9 @@
             <div class="space-y-14">
                 <!-- Project 1 -->
                 <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                         <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                         <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">
                             +310% Engagement
                         </div>
@@ -225,9 +135,9 @@
 
                 <!-- Project 3 -->
                 <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                         <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                         <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">
                             4.8% Checkout Rate
                         </div>
@@ -250,9 +160,9 @@
             <div data-parallax-col class="space-y-14 md:pt-10">
                 <!-- Project 2 -->
                 <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                         <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console Architecture" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                         <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">
                             350ms Load Time
                         </div>
@@ -272,9 +182,9 @@
 
                 <!-- Project 4 -->
                 <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                         <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Operations Pipeline" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                         <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">
                             -64% Manual Ops
                         </div>
@@ -327,7 +237,7 @@
                     <p class="text-sm text-[#A1A8B8] leading-relaxed">
                         Route/config caching, optimized Eloquent queries, and lightweight Vite bundles eliminate bloated JS payloads—delivering sub-400ms interactions.
                     </p>
-                    <div class="rounded-2xl bg-[#05070D]/80 border border-white/[0.07] p-4 space-y-3 font-mono text-xs">
+                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 space-y-3 font-mono text-xs">
                         <div class="flex items-center justify-between text-slate-400">
                             <span>Legacy Monolith</span>
                             <span class="text-rose-400">2,840 ms</span>
@@ -350,7 +260,7 @@
                     <p class="text-sm text-[#A1A8B8] leading-relaxed">
                         Instead of burying value behind paragraphs, we craft interactive SVG diagrams, live ROI calculators, and glassmorphic product walkthroughs.
                     </p>
-                    <div class="rounded-2xl bg-[#05070D]/80 border border-white/[0.07] p-4 flex items-center justify-between gap-4">
+                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 flex items-center justify-between gap-4">
                         <svg class="w-full h-24" viewBox="0 0 360 80" fill="none">
                             <path d="M10 64 C 70 60, 100 26, 170 36 C 230 44, 270 14, 350 16" class="stroke-neon-cyan stroke-[2.5]" />
                             <path d="M10 64 C 70 60, 100 26, 170 36 C 230 44, 270 14, 350 16" class="stroke-white/40 stroke-[1] animate-cyber-flow" />
@@ -369,7 +279,7 @@
                     <p class="text-sm text-[#A1A8B8] leading-relaxed">
                         Role-based access control, CSRF/XSS hardening, encrypted TLS delivery, and automated database backups built into every production deploy.
                     </p>
-                    <div class="rounded-2xl bg-[#05070D]/80 border border-white/[0.07] p-4 grid grid-cols-2 gap-3 font-mono text-xs">
+                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 grid grid-cols-2 gap-3 font-mono text-xs">
                         <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>SSL / HSTS Active</span></div>
                         <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>RBAC Permissions</span></div>
                         <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>Zero `.env` Exposure</span></div>
@@ -395,15 +305,15 @@
                 </div>
 
                 <div class="grid grid-cols-3 gap-3 pt-4 border-t border-white/[0.07] text-center">
-                    <div class="rounded-2xl bg-[#05070D]/75 border border-white/[0.06] p-3">
+                    <div class="rounded-2xl bg-[#000000]/75 border border-white/[0.06] p-3">
                         <span class="text-[9px] text-slate-500 font-mono uppercase tracking-widest block">Visitors</span>
                         <div id="live-visits" class="font-mono text-sm sm:text-base font-bold text-neon-cyan mt-1">2,481,209</div>
                     </div>
-                    <div class="rounded-2xl bg-[#05070D]/75 border border-white/[0.06] p-3">
+                    <div class="rounded-2xl bg-[#000000]/75 border border-white/[0.06] p-3">
                         <span class="text-[9px] text-slate-500 font-mono uppercase tracking-widest block">Latency</span>
                         <div id="live-load" class="font-mono text-sm sm:text-base font-bold text-neon-amber mt-1">420ms</div>
                     </div>
-                    <div class="rounded-2xl bg-[#05070D]/75 border border-white/[0.06] p-3">
+                    <div class="rounded-2xl bg-[#000000]/75 border border-white/[0.06] p-3">
                         <span class="text-[9px] text-slate-500 font-mono uppercase tracking-widest block">Goals</span>
                         <div id="live-conversions" class="font-mono text-sm sm:text-base font-bold text-neon-indigo mt-1">54,821</div>
                     </div>
@@ -463,7 +373,7 @@
                         Native and cross-platform iOS &amp; Android apps powered by clean RESTful APIs and real-time push infrastructure.
                     </p>
                 </div>
-                <button type="button" onclick="selectService('App Development')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-cyan border border-white/[0.08] hover:border-neon-cyan text-slate-200 hover:text-[#05070D] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+                <button type="button" onclick="selectService('App Development')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-cyan border border-white/[0.08] hover:border-neon-cyan text-slate-200 hover:text-[#000000] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
                     Enquire For App Dev &rarr;
                 </button>
             </div>
@@ -482,7 +392,7 @@
                         Interactive prototypes, glassmorphic design systems, and scroll choreography tailored for retention and clarity.
                     </p>
                 </div>
-                <button type="button" onclick="selectService('UI/UX Design')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-amber border border-white/[0.08] hover:border-neon-amber text-slate-200 hover:text-[#05070D] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+                <button type="button" onclick="selectService('UI/UX Design')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-amber border border-white/[0.08] hover:border-neon-amber text-slate-200 hover:text-[#000000] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
                     Enquire For UI/UX &rarr;
                 </button>
             </div>
@@ -520,7 +430,7 @@
                         Vector brand marks, custom product mockups, and cohesive visual identity systems engineered for digital clarity.
                     </p>
                 </div>
-                <button type="button" onclick="selectService('Logo and Graphic Design')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-cyan border border-white/[0.08] hover:border-neon-cyan text-slate-200 hover:text-[#05070D] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+                <button type="button" onclick="selectService('Logo and Graphic Design')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-cyan border border-white/[0.08] hover:border-neon-cyan text-slate-200 hover:text-[#000000] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
                     Enquire For Branding &rarr;
                 </button>
             </div>
@@ -539,7 +449,7 @@
                         Technical SEO audits, Core Web Vitals optimization, and funnel telemetry that convert organic visits into qualified leads.
                     </p>
                 </div>
-                <button type="button" onclick="selectService('SEO & Digital Marketing')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-amber border border-white/[0.08] hover:border-neon-amber text-slate-200 hover:text-[#05070D] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
+                <button type="button" onclick="selectService('SEO & Digital Marketing')" class="w-full py-2.5 px-4 rounded-xl bg-white/[0.04] hover:bg-neon-amber border border-white/[0.08] hover:border-neon-amber text-slate-200 hover:text-[#000000] text-xs font-mono font-semibold uppercase tracking-wider transition-all">
                     Enquire For SEO &rarr;
                 </button>
             </div>
@@ -566,7 +476,7 @@
 </div>
 
 <!-- 6. QUICK ENQUIRY SECTION (Clean Dark Radial Ambient Glow — No Stock Photo) -->
-<section id="quick-enquiry" class="relative w-full border-t border-white/[0.07] bg-[#060912] overflow-hidden mt-8">
+<section id="quick-enquiry" class="relative w-full border-t border-white/[0.07] bg-[#030304] overflow-hidden mt-8">
     <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_25%_50%,rgba(99,102,241,0.12),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_30%,rgba(6,182,212,0.09),transparent_65%)] pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -610,22 +520,22 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="name" class="block font-mono text-[10px] text-slate-400 uppercase tracking-wider">Full Name *</label>
-                            <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 bg-[#05070D]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
+                            <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 bg-[#000000]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
                         </div>
                         <div class="space-y-1.5">
                             <label for="email" class="block font-mono text-[10px] text-slate-400 uppercase tracking-wider">Email Address *</label>
-                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 bg-[#05070D]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
+                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 bg-[#000000]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="phone" class="block font-mono text-[10px] text-slate-400 uppercase tracking-wider">Phone Number *</label>
-                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full px-3.5 py-2.5 bg-[#05070D]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
+                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full px-3.5 py-2.5 bg-[#000000]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors" />
                         </div>
                         <div class="space-y-1.5">
                             <label for="service_select" class="block font-mono text-[10px] text-slate-400 uppercase tracking-wider">Interested Service *</label>
-                            <select id="service_select" name="service" class="w-full px-3.5 py-2.5 bg-[#05070D] border border-white/[0.09] rounded-xl text-white text-xs focus:outline-none focus:border-neon-indigo transition-colors">
+                            <select id="service_select" name="service" class="w-full px-3.5 py-2.5 bg-[#000000] border border-white/[0.09] rounded-xl text-white text-xs focus:outline-none focus:border-neon-indigo transition-colors">
                                 <option value="Website Development">Website Development</option>
                                 <option value="App Development">App Development</option>
                                 <option value="UI/UX Design">UI/UX Design</option>
@@ -639,7 +549,7 @@
 
                     <div class="space-y-1.5">
                         <label for="message" class="block font-mono text-[10px] text-slate-400 uppercase tracking-wider">Project Details *</label>
-                        <textarea id="message" name="message" rows="3" required placeholder="Tell us about your project goals, target launch, and key features..." class="w-full px-3.5 py-2.5 bg-[#05070D]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors"></textarea>
+                        <textarea id="message" name="message" rows="3" required placeholder="Tell us about your project goals, target launch, and key features..." class="w-full px-3.5 py-2.5 bg-[#000000]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors"></textarea>
                     </div>
 
                     <button type="submit" class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">

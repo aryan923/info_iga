@@ -13,9 +13,9 @@
   - Editorial `Featured Work` section header (large kinetic left title + compact uppercase right caption), 2-column project grid (`~634×412` 3:2 media frames, `15px` radius, `~29px` gap), uppercase bulleted discipline line (`CONCEPT • WEB • DESIGN • DEVELOPMENT`) directly above a bold interactive project title with hover character/arrow motion, and subtle `+` grid crosshair markers.
 
 ### How Info IGA Adapts (Subtle Original Changes)
-1. **Palette Evolution (Not Pure Monochrome):** Keep Info IGA's dark obsidian identity (`#05070D` base, `#0B0F19` elevated surfaces) accented with controlled **Indigo (`#6366F1`)**, **Cyan (`#06B6D4`)**, and sparse **Amber (`#F59E0B`)** highlights—darker, cleaner, and less noisy than the current grid-heavy background.
+1. **Pure Black Canvas (Resend Alignment):** Switch the primary page canvas to `#000000` pure black (`#070709` elevated wells, `rgba(12, 12, 15, 0.8)` neutral carbon glass cards) with subtle studio lighting—avoiding blue/navy tinting while retaining Info IGA's controlled **Indigo (`#6366F1`)**, **Cyan (`#06B6D4`)**, and sparse **Amber (`#F59E0B`)** accents.
 2. **Typography Pairing:** Replace Resend's serif display with **Plus Jakarta Sans** (tight `-0.035em` display tracking) + **Inter** (clean UI body) + **JetBrains Mono** (technical tags, telemetry, and `//` labels).
-3. **Original Hero Centerpiece (Option 1 — Replaces Resend's Cube):** A pure-code **3D Isometric Glass Architecture Stack** (3 floating frosted planes: `01 / Visual Interface`, `02 / Motion & Logic`, `03 / Cloud & Data`) with animated SVG pulse connectors, mouse-tilt parallax, and scroll-driven vertical separation.
+3. **Original Hero Centerpiece (Three.js Obsidian Gyroscope — Replaces Resend's Cube):** A borderless, transparent WebGL **3D Obsidian Gyroscope** (`resources/js/hero-gyroscope.js`) featuring 3 concentric beveled dark-obsidian and frosted-glass rings orbiting a faceted crystal core on `#000000`, with continuous precession, cursor-swept studio point lights, hover depth separation, and drag-to-spin momentum.
 4. **Dark-Mode Lusion Project Showcase:** Translate Lusion's 2-column `Featured Work` grid onto a dark obsidian canvas with cursor-reactive tilt, a subtle `"VIEW CASE →"` cursor badge, discipline metadata, and bespoke dark-tech project visuals (replacing generic stock photography).
 5. **Retire Stock Photos:** Replace `laptop_mockup.jpg` and `office_meeting_bg.jpg` with live code/SVG micro-UIs, ambient radial mesh glows, and bespoke project showcase artwork.
 
@@ -26,10 +26,10 @@
 ### Color System
 | Token | Value | Usage |
 | :--- | :--- | :--- |
-| `--color-obsidian-deep` | `#05070D` | Primary page canvas (cleaner contrast than `#0B0F19`) |
-| `--color-obsidian` | `#0B0F19` | Elevated sections, recessed wells, code blocks |
-| `--color-surface` | `rgba(17, 22, 34, 0.58)` | Glass card base fill |
-| `--color-surface-solid` | `#111622` | Non-translucent dropdowns, selects, modals |
+| `--color-obsidian-deep` | `#000000` | Primary page canvas (Resend-style pure black) |
+| `--color-obsidian` | `#070709` | Elevated sections, recessed wells, code blocks |
+| `--color-surface` | `rgba(12, 12, 15, 0.80)` | Neutral carbon glass card base fill |
+| `--color-surface-solid` | `#0D0D10` | Non-translucent dropdowns, selects, modals |
 | `--color-border-subtle` | `rgba(255, 255, 255, 0.08)` | Default 1px hairline card/divider border |
 | `--color-border-bright` | `rgba(255, 255, 255, 0.16)` | Specular top edge & active hover border |
 | `--color-text-primary` | `#F4F6FB` | Headings & primary copy |

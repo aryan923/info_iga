@@ -47,7 +47,7 @@
 
             <!-- Phase 01 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#05070D] border-2 border-neon-indigo shadow-neon-indigo"></div>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-indigo shadow-neon-indigo"></div>
                 <span class="font-mono text-[11px] text-neon-indigo font-semibold tracking-widest uppercase">// PHASE 01 // 2024</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Launch &amp; Core Foundation</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
@@ -61,7 +61,7 @@
 
             <!-- Phase 02 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#05070D] border-2 border-neon-cyan shadow-neon-cyan"></div>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-cyan shadow-neon-cyan"></div>
                 <span class="font-mono text-[11px] text-neon-cyan font-semibold tracking-widest uppercase">// PHASE 02 // 2025</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Speed &amp; Scaling Boost</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
@@ -75,7 +75,7 @@
 
             <!-- Phase 03 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#05070D] border-2 border-neon-amber shadow-neon-amber"></div>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-amber shadow-neon-amber"></div>
                 <span class="font-mono text-[11px] text-neon-amber font-semibold tracking-widest uppercase">// PHASE 03 // 2026</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Interactive Visual Systems</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">

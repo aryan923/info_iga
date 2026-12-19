@@ -26,7 +26,7 @@
                 <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Click Node to Inspect</span>
             </div>
 
-            <div class="relative flex flex-col md:flex-row items-center justify-around gap-6 min-h-[300px] border border-white/[0.06] bg-[#05070D]/70 rounded-2xl p-6 md:p-8 overflow-hidden">
+            <div class="relative flex flex-col md:flex-row items-center justify-around gap-6 min-h-[300px] border border-white/[0.06] bg-[#000000]/70 rounded-2xl p-6 md:p-8 overflow-hidden">
                 <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_70%)] pointer-events-none"></div>
 
                 <!-- Animated Connectors -->
@@ -36,7 +36,7 @@
                 </svg>
 
                 <!-- Node 1 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-neon-cyan shadow-neon-cyan flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-neon-cyan shadow-neon-cyan flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Front-End Design"
                      data-desc="What your customers see. A glassmorphic visual interface styled with Tailwind v4 and compiled with Vite, using GSAP + Lenis motion to hold attention.">
                     <div class="w-10 h-10 rounded-xl bg-neon-indigo/15 border border-neon-indigo/30 flex items-center justify-center text-neon-indigo mb-3">
@@ -50,7 +50,7 @@
                 </div>
 
                 <!-- Node 2 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Back-End Controller"
                      data-desc="The engine behind your site. Powered by Laravel 10, handling clean routing, authentication, checkout flows, and instant enquiry notifications.">
                     <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan mb-3">
@@ -64,7 +64,7 @@
                 </div>
 
                 <!-- Node 3 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#111622]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Secure Database"
                      data-desc="Indexed MySQL 8 storage and route/config caching that protects leads, orders, and blog data while keeping responses under 400ms.">
                     <div class="w-10 h-10 rounded-xl bg-neon-amber/15 border border-neon-amber/30 flex items-center justify-center text-neon-amber mb-3">
@@ -189,7 +189,7 @@
                     </ul>
                 </div>
 
-                <a href="/contact?package=ecommerce" class="mt-8 block w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#05070D] text-center text-xs font-mono font-bold uppercase tracking-wider shadow-neon-cyan transition-all">
+                <a href="/contact?package=ecommerce" class="mt-8 block w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#000000] text-center text-xs font-mono font-bold uppercase tracking-wider shadow-neon-cyan transition-all">
                     Launch Commerce Build &rarr;
                 </a>
             </div>

@@ -1,5 +1,5 @@
-<footer class="mt-auto border-t border-white/[0.07] bg-[#05070D] pt-14 pb-8 px-4 md:px-8 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-t from-neon-indigo/[0.06] via-transparent to-transparent pointer-events-none"></div>
+<footer class="mt-auto border-t border-white/[0.07] bg-black pt-14 pb-8 px-4 md:px-8 relative overflow-hidden">
+    <div class="absolute inset-0 bg-gradient-to-t from-white/[0.02] via-transparent to-transparent pointer-events-none"></div>
 
     <div class="max-w-7xl mx-auto space-y-10 relative z-10">
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">

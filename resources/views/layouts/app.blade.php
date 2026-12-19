@@ -18,12 +18,12 @@
     <!-- Vite Assets -->
     @vite(['resources/css/app.css', 'resources/js/app.js'])
 </head>
-<body class="bg-[#05070D] text-[#F4F6FB] min-h-screen flex flex-col antialiased selection:bg-neon-indigo selection:text-white relative">
+<body class="bg-black text-[#F4F6FB] min-h-screen flex flex-col antialiased selection:bg-neon-indigo selection:text-white relative">
 
-    <!-- Subtle ambient light blooms -->
+    <!-- Resend-style whisper-subtle studio light bloom -->
     <div class="fixed inset-0 pointer-events-none overflow-hidden -z-10">
-        <div class="absolute -top-[18%] -left-[12%] w-[46%] h-[46%] bg-neon-indigo/[0.08] rounded-full blur-[140px]"></div>
-        <div class="absolute -bottom-[18%] -right-[10%] w-[42%] h-[42%] bg-neon-cyan/[0.06] rounded-full blur-[140px]"></div>
+        <div class="absolute -top-[22%] left-1/2 -translate-x-1/2 w-[70%] h-[45%] bg-white/[0.025] rounded-full blur-[160px]"></div>
+        <div class="absolute -bottom-[20%] -right-[10%] w-[40%] h-[40%] bg-neon-indigo/[0.045] rounded-full blur-[150px]"></div>
     </div>
 
     <!-- Lusion-style Floating Cursor Pill for Featured Projects -->

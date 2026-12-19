@@ -24,7 +24,7 @@
 
         <!-- Filter Pills -->
         <div data-reveal="hero" class="flex flex-wrap items-center gap-2.5">
-            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-[#05070D] border-white transition-all">All</button>
+            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-[#000000] border-white transition-all">All</button>
             <button type="button" data-filter-btn="performance" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Performance</button>
             <button type="button" data-filter-btn="commerce" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">E-Commerce</button>
             <button type="button" data-filter-btn="systems" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Cloud Systems</button>
@@ -35,9 +35,9 @@
     <!-- Lusion-Style 2-Column Showcase Grid -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
         <article data-filter-item data-filter-tags="performance,systems" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                 <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics" class="project-card-media w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">+310% Engagement</div>
             </div>
             <div class="space-y-1.5 px-1">
@@ -50,9 +50,9 @@
         </article>
 
         <article data-filter-item data-filter-tags="systems,performance" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                 <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console" class="project-card-media w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">2.8s &rarr; 0.35s Load</div>
             </div>
             <div class="space-y-1.5 px-1">
@@ -65,9 +65,9 @@
         </article>
 
         <article data-filter-item data-filter-tags="commerce,performance" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                 <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce" class="project-card-media w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">1.2% &rarr; 4.8% Checkout</div>
             </div>
             <div class="space-y-1.5 px-1">
@@ -80,9 +80,9 @@
         </article>
 
         <article data-filter-item data-filter-tags="automation,systems" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#0B0F19]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                 <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Ops" class="project-card-media w-full h-full object-cover" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#05070D]/75 via-transparent to-transparent pointer-events-none"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">-64% Manual Ops</div>
             </div>
             <div class="space-y-1.5 px-1">
@@ -125,7 +125,7 @@
                             <span class="text-rose-400">Before Speed</span>
                             <span class="text-rose-400">2.80s</span>
                         </div>
-                        <div class="w-full h-7 bg-[#05070D] rounded-lg overflow-hidden border border-white/[0.06]">
+                        <div class="w-full h-7 bg-[#000000] rounded-lg overflow-hidden border border-white/[0.06]">
                             <div data-bar-grow="width" class="bg-rose-500/75 h-full w-full rounded-l-md"></div>
                         </div>
                     </div>
@@ -134,7 +134,7 @@
                             <span class="text-emerald-400">After Speed (Cache + Query Tuning)</span>
                             <span class="text-emerald-400">0.35s (-87.5%)</span>
                         </div>
-                        <div class="w-full h-7 bg-[#05070D] rounded-lg overflow-hidden border border-white/[0.06]">
+                        <div class="w-full h-7 bg-[#000000] rounded-lg overflow-hidden border border-white/[0.06]">
                             <div data-bar-grow="width" class="bg-gradient-to-r from-neon-indigo to-emerald-400 h-full w-[12.5%] rounded-l-md"></div>
                         </div>
                     </div>

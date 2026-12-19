@@ -1,4 +1,4 @@
-<header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-[#05070D]/45 backdrop-blur-xl transition-all duration-300">
+<header id="main-navbar" class="fixed top-0 left-0 right-0 z-50 border-b border-white/[0.06] bg-black/50 backdrop-blur-xl transition-all duration-300">
     <nav class="max-w-7xl mx-auto px-4 md:px-8 h-16 flex items-center justify-between">
         <!-- Brand Mark -->
         <a href="/" class="flex items-center space-x-2.5 group shrink-0">
@@ -70,7 +70,7 @@
     </nav>
 
     <!-- Mobile Drawer -->
-    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-white/[0.06] bg-[#05070D]/95 backdrop-blur-2xl px-4 py-5 space-y-3">
+    <div id="mobile-nav-drawer" class="hidden md:hidden border-t border-white/[0.06] bg-black/95 backdrop-blur-2xl px-4 py-5 space-y-3">
         <div class="flex flex-col space-y-2.5 text-sm">
             <a href="/" class="py-1.5 {{ request()->is('/') ? 'text-white font-semibold' : 'text-slate-400' }}">Home</a>
             <a href="/solutions" class="py-1.5 {{ request()->is('solutions') ? 'text-white font-semibold' : 'text-slate-400' }}">Solutions & Pricing</a>

@@ -38,7 +38,7 @@
                             <label for="roi-traffic" class="text-slate-300 font-medium">Monthly Visitors</label>
                             <span id="val-traffic" class="font-mono text-neon-cyan font-bold">50,000</span>
                         </div>
-                        <input type="range" id="roi-traffic" min="5000" max="500000" step="5000" value="50000" class="w-full h-1.5 bg-[#05070D] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
+                        <input type="range" id="roi-traffic" min="5000" max="500000" step="5000" value="50000" class="w-full h-1.5 bg-[#000000] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
                     </div>
 
                     <div class="space-y-2">
@@ -46,7 +46,7 @@
                             <label for="roi-conversion" class="text-slate-300 font-medium">Current Conversion Rate</label>
                             <span id="val-conversion" class="font-mono text-neon-cyan font-bold">1.5%</span>
                         </div>
-                        <input type="range" id="roi-conversion" min="0.1" max="10" step="0.1" value="1.5" class="w-full h-1.5 bg-[#05070D] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
+                        <input type="range" id="roi-conversion" min="0.1" max="10" step="0.1" value="1.5" class="w-full h-1.5 bg-[#000000] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
                     </div>
 
                     <div class="space-y-2">
@@ -54,7 +54,7 @@
                             <label for="roi-order-value" class="text-slate-300 font-medium">Average Order Value (USD)</label>
                             <span id="val-order-value" class="font-mono text-neon-cyan font-bold">$100</span>
                         </div>
-                        <input type="range" id="roi-order-value" min="10" max="1000" step="10" value="100" class="w-full h-1.5 bg-[#05070D] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
+                        <input type="range" id="roi-order-value" min="10" max="1000" step="10" value="100" class="w-full h-1.5 bg-[#000000] rounded-lg appearance-none cursor-pointer accent-neon-cyan border border-white/10">
                     </div>
                 </div>
 
@@ -75,7 +75,7 @@
                         </div>
                     </div>
 
-                    <div class="flex items-end justify-center space-x-6 h-36 bg-[#05070D]/80 rounded-2xl p-4 border border-white/[0.06]">
+                    <div class="flex items-end justify-center space-x-6 h-36 bg-[#000000]/80 rounded-2xl p-4 border border-white/[0.06]">
                         <div class="flex flex-col items-center h-full justify-end w-12">
                             <div id="chart-bar-current" class="w-full bg-slate-700 rounded-t border border-slate-600 transition-all duration-500" style="height: 60%;"></div>
                             <span class="text-[9px] text-slate-500 font-mono mt-1.5 uppercase">Before</span>
@@ -136,22 +136,22 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="name" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Name *</label>
-                            <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
+                            <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
                         </div>
                         <div class="space-y-1.5">
                             <label for="email" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Email *</label>
-                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
+                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
                             <label for="phone" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Phone *</label>
-                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
+                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors">
                         </div>
                         <div class="space-y-1.5">
                             <label for="pipeline" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Build Package</label>
-                            <select id="pipeline" name="pipeline" class="w-full bg-[#05070D] border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-neon-cyan transition-colors">
+                            <select id="pipeline" name="pipeline" class="w-full bg-[#000000] border border-white/[0.09] rounded-xl px-4 py-2.5 text-sm text-slate-200 focus:outline-none focus:border-neon-cyan transition-colors">
                                 <option value="frontend">Infographic Website ($2,499)</option>
                                 <option value="backend">Commerce Storefront ($4,999)</option>
                                 <option value="fullstack">Custom Web App ($9,999+)</option>
@@ -161,10 +161,10 @@
 
                     <div class="space-y-1.5">
                         <label for="message" class="text-[10px] text-slate-400 font-mono uppercase tracking-wider block">Project Brief *</label>
-                        <textarea id="message" name="message" rows="5" required class="w-full bg-[#05070D]/80 border border-white/[0.09] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Describe your business, timeline, and key goals..."></textarea>
+                        <textarea id="message" name="message" rows="5" required class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Describe your business, timeline, and key goals..."></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#05070D] font-mono text-xs font-bold tracking-wider uppercase shadow-neon-cyan transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#000000] font-mono text-xs font-bold tracking-wider uppercase shadow-neon-cyan transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
                         Submit Form &amp; Connect &rarr;
                     </button>
                 </form>

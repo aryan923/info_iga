@@ -53,57 +53,6 @@ function initGlassSpotlights() {
     });
 }
 
-function initIsometricHeroStack() {
-    const stage = document.getElementById('hero-iso-stage');
-    const stack = document.getElementById('hero-iso-stack');
-    const layers = document.querySelectorAll('[data-iso-layer]');
-    const titleEl = document.getElementById('iso-readout-title');
-    const metricEl = document.getElementById('iso-readout-metric');
-    const descEl = document.getElementById('iso-readout-desc');
-
-    if (!stage || !stack || !layers.length) return;
-
-    const activateLayer = (targetLayer) => {
-        layers.forEach((layer) => layer.classList.remove('is-active'));
-        targetLayer.classList.add('is-active');
-
-        if (titleEl) titleEl.textContent = targetLayer.dataset.title || '';
-        if (metricEl) metricEl.textContent = targetLayer.dataset.metric || '';
-        if (descEl) descEl.textContent = targetLayer.dataset.desc || '';
-    };
-
-    layers.forEach((layer) => {
-        layer.addEventListener('click', () => activateLayer(layer));
-        layer.addEventListener('mouseenter', () => activateLayer(layer));
-    });
-
-    if (!prefersReducedMotion() && window.matchMedia('(pointer: fine)').matches) {
-        stage.addEventListener('pointermove', (e) => {
-            const rect = stage.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            stack.style.transform = `rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
-        });
-
-        stage.addEventListener('pointerleave', () => {
-            stack.style.transform = 'rotateX(0deg) rotateY(0deg)';
-        });
-    }
-
-    if (!prefersReducedMotion()) {
-        gsap.to(layers, {
-            y: (idx) => (idx - 1) * 14,
-            ease: 'none',
-            scrollTrigger: {
-                trigger: stage,
-                start: 'top 25%',
-                end: 'bottom top',
-                scrub: 0.6,
-            },
-        });
-    }
-}
-
 function initScrollReveals() {
     if (prefersReducedMotion()) return;
 
@@ -271,10 +220,10 @@ function initInteractiveTabsAndFilters() {
             btn.addEventListener('click', () => {
                 const cat = btn.dataset.filterBtn;
                 filterButtons.forEach((b) => {
-                    b.classList.remove('bg-white', 'text-[#05070D]', 'border-white');
+                    b.classList.remove('bg-white', 'text-black', 'border-white');
                     b.classList.add('bg-white/[0.03]', 'text-slate-300', 'border-white/10');
                 });
-                btn.classList.add('bg-white', 'text-[#05070D]', 'border-white');
+                btn.classList.add('bg-white', 'text-black', 'border-white');
                 btn.classList.remove('bg-white/[0.03]', 'text-slate-300', 'border-white/10');
 
                 filterItems.forEach((item) => {
@@ -334,11 +283,11 @@ function initStickyNavbarState() {
 
     const onScroll = () => {
         if (window.scrollY > 24) {
-            nav.classList.add('bg-[#05070D]/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.5)]');
-            nav.classList.remove('bg-[#05070D]/45', 'border-white/[0.06]');
+            nav.classList.add('bg-black/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.65)]');
+            nav.classList.remove('bg-black/50', 'border-white/[0.06]');
         } else {
-            nav.classList.remove('bg-[#05070D]/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.5)]');
-            nav.classList.add('bg-[#05070D]/45', 'border-white/[0.06]');
+            nav.classList.remove('bg-black/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.65)]');
+            nav.classList.add('bg-black/50', 'border-white/[0.06]');
         }
     };
 
@@ -365,7 +314,6 @@ function initContactPackagePreselect() {
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initGlassSpotlights();
-    initIsometricHeroStack();
     initScrollReveals();
     initProjectCursorPill();
     initInteractiveTabsAndFilters();

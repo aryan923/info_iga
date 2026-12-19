@@ -20,7 +20,7 @@
         </div>
 
         <div data-reveal="hero" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-[#05070D] border-white transition-all">All</button>
+            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-[#000000] border-white transition-all">All</button>
             <button type="button" data-filter-btn="architecture" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Architecture</button>
             <button type="button" data-filter-btn="performance" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Performance</button>
             <button type="button" data-filter-btn="design" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Visual UX</button>
@@ -32,7 +32,7 @@
         <!-- Featured Post 1 -->
         <article data-filter-item data-filter-tags="architecture,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
             <div class="space-y-5">
-                <div class="aspect-video bg-[#05070D] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
+                <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
                     <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <rect x="12" y="28" width="64" height="44" rx="10" class="fill-neon-indigo/10 stroke-neon-indigo stroke-[1.5]" />
                         <text x="44" y="53" text-anchor="middle" fill="#A5B4FC" class="font-mono text-[10px]">VITE</text>
@@ -61,7 +61,7 @@
         <!-- Featured Post 2 -->
         <article data-filter-item data-filter-tags="performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
             <div class="space-y-5">
-                <div class="aspect-video bg-[#05070D] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
+                <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
                     <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <circle cx="58" cy="50" r="22" class="fill-neon-cyan/10 stroke-neon-cyan stroke-[1.5]" />
                         <text x="58" y="53" text-anchor="middle" fill="#67E8F9" class="font-mono text-[9px]">ORIGIN</text>
@@ -92,7 +92,7 @@
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article data-filter-item data-filter-tags="design" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
             <div class="space-y-4">
-                <div class="bg-[#05070D] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32">
+                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32">
                     <div class="flex space-x-3 items-center justify-center">
                         <div class="w-8 h-8 rounded-full bg-neon-indigo/80 shadow-neon-indigo animate-pulse-slow"></div>
                         <div class="w-8 h-8 rounded-full bg-neon-cyan/80 shadow-neon-cyan"></div>
@@ -115,7 +115,7 @@
 
         <article data-filter-item data-filter-tags="design,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
             <div class="space-y-4">
-                <div class="bg-[#05070D] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-slate-400">
+                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-slate-400">
                     <span class="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03]">lerp: 0.09 &bull; 60 FPS</span>
                 </div>
                 <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">// MOTION ENGINEERING</span>
@@ -134,7 +134,7 @@
 
         <article data-filter-item data-filter-tags="architecture" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
             <div class="space-y-4">
-                <div class="bg-[#05070D] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-emerald-400">
+                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-emerald-400">
                     <span class="px-3 py-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10">ROI +45% AVG</span>
                 </div>
                 <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">// CONVERSION SYSTEMS</span>
