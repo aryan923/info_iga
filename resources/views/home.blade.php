@@ -28,13 +28,13 @@
             </div>
         </div>
 
-        <!-- Right Visual: 3D Rotating 4D Tesseract (Three.js WebGL on #000000) -->
+        <!-- Right Visual: Kinetic Obsidian Block Cluster (Three.js WebGL on #000000) -->
         <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-tesseract-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the 3D tesseract -->
-                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
+            <div id="hero-blocks-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
+                <!-- Subtle radial glow behind the 3D blocks -->
+                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <canvas id="hero-tesseract" class="relative z-10 w-full h-full block"></canvas>
+                <canvas id="hero-blocks" class="relative z-10 w-full h-full block"></canvas>
             </div>
         </div>
     </section>
