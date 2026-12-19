@@ -5,10 +5,10 @@
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8">
 
-    <!-- 1. HERO SECTION -->
-    <section class="pt-0 pb-12 md:pt-2 md:pb-16 lg:-mt-4 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+    <!-- 1. HERO SECTION (Centered in Initial Viewport) -->
+    <section class="min-h-[calc(100svh-7.5rem)] py-4 md:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-5 lg:-mt-14">
+        <div class="lg:col-span-6 space-y-5 lg:-mt-4">
             <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
                 Websites built to explain, move, and convert.
             </h1>
@@ -28,13 +28,13 @@
             </div>
         </div>
 
-        <!-- Right Visual: 3D Interactive Obsidian Gyroscope -->
-        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-10">
-            <div id="hero-gyro-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the 3D gyroscope -->
-                <div class="absolute inset-10 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
+        <!-- Right Visual: 3D Rotating 4D Tesseract (Three.js WebGL on #000000) -->
+        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
+            <div id="hero-tesseract-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
+                <!-- Subtle radial glow behind the 3D tesseract -->
+                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <canvas id="hero-gyroscope" class="relative z-10 w-full h-full block"></canvas>
+                <canvas id="hero-tesseract" class="relative z-10 w-full h-full block"></canvas>
             </div>
         </div>
     </section>
