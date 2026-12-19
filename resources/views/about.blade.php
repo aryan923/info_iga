@@ -7,9 +7,6 @@
 
     <!-- Editorial Header + KPI Strip -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-6">
-        <div data-reveal="hero" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.09] font-mono text-[11px] text-neon-cyan tracking-wider uppercase">
-            <span>About // Engineering Studio</span>
-        </div>
         <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
             Our Story in Numbers
         </h1>
@@ -36,7 +33,6 @@
     <!-- Scroll-Scrubbed Timeline -->
     <section class="space-y-12">
         <div data-reveal="up" class="text-center space-y-2">
-            <span class="font-mono text-[11px] text-neon-indigo uppercase tracking-widest">// EVOLUTION</span>
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl text-white">Our Progress Over Time</h2>
         </div>
 
@@ -48,7 +44,7 @@
             <!-- Phase 01 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
                 <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-indigo shadow-neon-indigo"></div>
-                <span class="font-mono text-[11px] text-neon-indigo font-semibold tracking-widest uppercase">// PHASE 01 // 2024</span>
+                <span class="font-mono text-[11px] text-neon-indigo font-semibold tracking-widest uppercase">2024</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Launch &amp; Core Foundation</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
                     Founded with a focused mission: fix slow, confusing websites using clean Laravel architectures and reliable production environments.
@@ -62,7 +58,7 @@
             <!-- Phase 02 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
                 <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-cyan shadow-neon-cyan"></div>
-                <span class="font-mono text-[11px] text-neon-cyan font-semibold tracking-widest uppercase">// PHASE 02 // 2025</span>
+                <span class="font-mono text-[11px] text-neon-cyan font-semibold tracking-widest uppercase">2025</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Speed &amp; Scaling Boost</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
                     Introduced multi-layer caching, optimized database indexing, and hardened security pipelines—cutting load times in half under heavy traffic.
@@ -76,7 +72,7 @@
             <!-- Phase 03 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
                 <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-amber shadow-neon-amber"></div>
-                <span class="font-mono text-[11px] text-neon-amber font-semibold tracking-widest uppercase">// PHASE 03 // 2026</span>
+                <span class="font-mono text-[11px] text-neon-amber font-semibold tracking-widest uppercase">2026</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Interactive Visual Systems</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
                     Unified frosted glassmorphism, GSAP + Lenis scroll choreography, and lightweight interactive SVG diagrams so every client site explains itself effortlessly.
@@ -102,7 +98,6 @@
             <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Design &amp; Front-End</h3>
-                    <span class="font-mono text-[10px] text-neon-indigo uppercase">// FRONT-END</span>
                 </div>
                 <div class="space-y-3 text-sm font-mono">
                     <div class="flex justify-between items-center border-b border-white/[0.06] pb-2.5">
@@ -123,7 +118,6 @@
             <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Back-End Core</h3>
-                    <span class="font-mono text-[10px] text-neon-cyan uppercase">// BACK-END</span>
                 </div>
                 <div class="space-y-3 text-sm font-mono">
                     <div class="flex justify-between items-center border-b border-white/[0.06] pb-2.5">
@@ -144,7 +138,6 @@
             <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-5">
                 <div class="flex items-center justify-between">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Data &amp; Hosting</h3>
-                    <span class="font-mono text-[10px] text-neon-amber uppercase">// INFRA</span>
                 </div>
                 <div class="space-y-3 text-sm font-mono">
                     <div class="flex justify-between items-center border-b border-white/[0.06] pb-2.5">

@@ -99,7 +99,7 @@
         <!-- Sub-Footer -->
         <div class="pt-6 border-t border-white/[0.06] flex flex-col md:flex-row items-center justify-between gap-3 text-[11px] font-mono text-slate-500">
             <div>
-                &copy; {{ date('Y') }} {{ \App\Models\Setting::getValue('site_name', 'INFO IGA') }} // ALL RIGHTS RESERVED
+                &copy; {{ date('Y') }} {{ \App\Models\Setting::getValue('site_name', 'INFO IGA') }}. All rights reserved.
             </div>
 
             <div class="flex items-center space-x-2 px-3 py-1 bg-white/[0.03] border border-white/[0.07] rounded-full">
@@ -111,9 +111,9 @@
             </div>
 
             <div class="flex space-x-4">
-                <a href="/solutions" class="hover:text-slate-300 transition-colors">PRICING</a>
-                <span>//</span>
-                <a href="/contact" class="hover:text-slate-300 transition-colors">CONTACT</a>
+                <a href="/solutions" class="hover:text-slate-300 transition-colors">Pricing</a>
+                <span>&middot;</span>
+                <a href="/contact" class="hover:text-slate-300 transition-colors">Contact</a>
             </div>
         </div>
     </div>

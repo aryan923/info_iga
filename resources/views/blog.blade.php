@@ -9,7 +9,6 @@
     <section class="pt-8 space-y-8 border-b border-white/[0.07] pb-10">
         <div data-reveal="hero" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="space-y-2">
-                <span class="font-mono text-[11px] text-neon-indigo uppercase tracking-widest block">// ENGINEERING INSIGHTS</span>
                 <h1 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
                     Blog
                 </h1>
@@ -43,7 +42,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">// ARCHITECTURE</span>
+                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">Architecture</span>
                     <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white group-hover:text-neon-cyan transition-colors">
                         Building Sub-400ms Laravel + Vite Experiences
                     </h2>
@@ -72,7 +71,7 @@
                 </div>
 
                 <div class="space-y-2">
-                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">// PERFORMANCE</span>
+                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">Performance</span>
                     <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white group-hover:text-neon-cyan transition-colors">
                         Making Websites Load Instantly with Edge Caching
                     </h2>
@@ -99,7 +98,7 @@
                         <div class="w-8 h-8 rounded-full bg-neon-amber/80 shadow-neon-amber animate-pulse-slow"></div>
                     </div>
                 </div>
-                <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase font-semibold">// VISUAL UX</span>
+                <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase font-semibold">Visual UX</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
                     Why High-Contrast Glassmorphism Holds Attention
                 </h3>
@@ -118,7 +117,7 @@
                 <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-slate-400">
                     <span class="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03]">lerp: 0.09 &bull; 60 FPS</span>
                 </div>
-                <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">// MOTION ENGINEERING</span>
+                <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">Motion Engineering</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
                     Restrained Scroll Choreography with GSAP + Lenis
                 </h3>
@@ -137,7 +136,7 @@
                 <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-emerald-400">
                     <span class="px-3 py-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10">ROI +45% AVG</span>
                 </div>
-                <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">// CONVERSION SYSTEMS</span>
+                <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">Conversion Systems</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
                     Turning Passive Visitors Into Qualified Leads
                 </h3>

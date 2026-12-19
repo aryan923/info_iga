@@ -7,9 +7,6 @@
 
     <!-- Resend-Inspired Centered Header -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-4">
-        <div data-reveal="hero" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.09] font-mono text-[11px] text-neon-cyan tracking-wider uppercase">
-            <span>24h Proposal Turnaround &bull; NDA Ready</span>
-        </div>
         <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
             Prove your ROI, then ship.
         </h1>
@@ -26,7 +23,6 @@
                 <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
                     <div>
                         <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Estimated Revenue Uplift</h2>
-                        <span class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">// Interactive ROI Calculator</span>
                     </div>
                     <span class="font-mono text-[10px] text-emerald-400 bg-emerald-500/10 border border-emerald-500/20 px-2.5 py-1 rounded-full">+45% Benchmark</span>
                 </div>
@@ -90,9 +86,8 @@
 
             <!-- Direct Channels -->
             <div class="glass-panel rounded-3xl p-6 md:p-8 space-y-5">
-                <div class="border-b border-white/[0.07] pb-3 flex items-center justify-between">
+                <div class="border-b border-white/[0.07] pb-3">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Direct Communication</h3>
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest">// CHANNELS</span>
                 </div>
 
                 <div class="space-y-4 font-mono text-xs text-slate-300">
@@ -121,12 +116,9 @@
         <!-- Right Column: Resend-Style Minimal Inquiry Form -->
         <div data-reveal="up" class="lg:col-span-6">
             <div class="glass-panel glass-glow-cyan rounded-3xl p-6 md:p-8 space-y-6">
-                <div class="border-b border-white/[0.07] pb-4 flex items-center justify-between">
-                    <div>
-                        <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Start Your Project</h3>
-                        <p class="text-xs text-[#A1A8B8] mt-0.5">Tell us what you are building and we will reply within 24 hours.</p>
-                    </div>
-                    <span class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">// SUBMIT</span>
+                <div class="border-b border-white/[0.07] pb-4">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Start Your Project</h3>
+                    <p class="text-xs text-[#A1A8B8] mt-0.5">Tell us what you are building and we will reply within 24 hours.</p>
                 </div>
 
                 <form action="{{ route('enquiry.store') }}" method="POST" class="space-y-4">

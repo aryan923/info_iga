@@ -9,7 +9,6 @@
     <section class="pt-8 space-y-8 border-b border-white/[0.07] pb-12">
         <div data-reveal="hero" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="space-y-3">
-                <span class="font-mono text-[11px] text-neon-cyan uppercase tracking-widest block">// CASE STUDIES &amp; METRICS</span>
                 <div class="flex items-start gap-3">
                     <h1 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-6xl lg:text-7xl tracking-[-0.04em] text-gradient-hero">
                         Projects
@@ -100,7 +99,7 @@
         <!-- Breakdown 1 -->
         <div id="breakdown-speed" data-reveal="up" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
             <div class="space-y-5">
-                <span class="font-mono text-xs text-neon-indigo tracking-widest uppercase font-semibold">// CASE STUDY #01</span>
+                <span class="font-mono text-xs text-neon-indigo tracking-widest uppercase font-semibold">Case Study 01</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-3xl text-white">SaaS Dashboard Speed Boost</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
                     A data-heavy application was losing users due to slow initial loads. By refactoring Eloquent queries, adding response caching, and bundling assets cleanly with Vite, we cut page load time by 87.5%.
@@ -118,7 +117,7 @@
             </div>
 
             <div class="glass-panel glass-glow-indigo rounded-3xl p-6 md:p-8 space-y-6">
-                <div class="font-mono text-xs text-white tracking-widest uppercase">// Loading Performance Comparison</div>
+                <div class="font-mono text-xs text-white tracking-widest uppercase">Loading Performance Comparison</div>
                 <div class="space-y-5">
                     <div class="space-y-2">
                         <div class="flex justify-between text-xs font-mono">
@@ -145,7 +144,7 @@
         <!-- Breakdown 2 -->
         <div id="breakdown-funnel" data-reveal="up" class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center pt-10 border-t border-white/[0.06]">
             <div class="space-y-5 lg:order-2">
-                <span class="font-mono text-xs text-neon-cyan tracking-widest uppercase font-semibold">// CASE STUDY #02</span>
+                <span class="font-mono text-xs text-neon-cyan tracking-widest uppercase font-semibold">Case Study 02</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-3xl text-white">E-Commerce Checkout Funnel</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
                     An online brand suffered high cart abandonment from a multi-step payment flow. We redesigned the storefront into a fast one-page glassmorphic checkout with crisp visual feedback, multiplying completions 4&times;.
@@ -163,7 +162,7 @@
             </div>
 
             <div class="glass-panel glass-glow-cyan rounded-3xl p-6 md:p-8 space-y-6 lg:order-1">
-                <div class="font-mono text-xs text-white tracking-widest uppercase text-center">// Checkout Completion Rate</div>
+                <div class="font-mono text-xs text-white tracking-widest uppercase text-center">Checkout Completion Rate</div>
                 <div class="flex items-end justify-center space-x-12 h-48 pt-4">
                     <div class="flex flex-col items-center space-y-2 h-full justify-end">
                         <span class="font-mono text-xs text-rose-400">1.2%</span>

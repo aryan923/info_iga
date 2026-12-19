@@ -7,9 +7,6 @@
 
     <!-- Header -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-5">
-        <div data-reveal="hero" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.03] border border-white/[0.09] font-mono text-[11px] text-neon-cyan tracking-wider uppercase">
-            <span>Solutions // Architecture &amp; Pricing</span>
-        </div>
         <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
             How Your Website Works
         </h1>
@@ -44,7 +41,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase">01 // UI LAYER</span>
+                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase">Frontend</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Visual Interface</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">Tailwind + Vite</span>
                 </div>
@@ -58,7 +55,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase">02 // ENGINE</span>
+                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase">Backend</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Server Core</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">Laravel 10 + PHP</span>
                 </div>
@@ -72,7 +69,7 @@
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase">03 // STORAGE</span>
+                    <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase">Database</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Data Layer</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">MySQL 8.0</span>
                 </div>
@@ -82,8 +79,7 @@
         <!-- Sticky Detail Panel -->
         <div class="glass-panel glass-glow-cyan rounded-3xl p-6 lg:p-8 space-y-6 lg:sticky lg:top-24">
             <div class="border-b border-white/[0.07] pb-4">
-                <span class="font-mono text-[10px] text-neon-cyan uppercase tracking-widest">// SYSTEM INSPECTOR</span>
-                <h3 id="eco-details-title" class="font-[family-name:var(--font-display)] font-bold text-2xl text-white mt-1">Front-End Design</h3>
+                <h3 id="eco-details-title" class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Front-End Design</h3>
             </div>
 
             <p id="eco-details-desc" class="text-[#A1A8B8] text-sm leading-relaxed">
@@ -93,7 +89,7 @@
             <div class="space-y-3.5 pt-4 border-t border-white/[0.07] font-mono text-xs">
                 <div class="flex justify-between items-center">
                     <span class="text-slate-500">CONNECTION HEALTH</span>
-                    <span class="text-emerald-400 font-semibold">// OPTIMAL</span>
+                    <span class="text-emerald-400 font-semibold">Optimal</span>
                 </div>
                 <div class="flex justify-between items-center">
                     <span class="text-slate-500">ENCRYPTION</span>
@@ -110,7 +106,6 @@
     <!-- Resend-Inspired Pricing Section -->
     <section id="pricing" class="space-y-12 pt-16 border-t border-white/[0.07]">
         <div data-reveal="up" class="text-center max-w-3xl mx-auto space-y-5">
-            <span class="font-mono text-[11px] text-neon-indigo uppercase tracking-widest block">// TRANSPARENT PRICING</span>
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
                 Start fast and scale cleanly.
             </h2>

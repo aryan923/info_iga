@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'System Access Port // Login')
+@section('title', 'Admin Login')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 min-h-[75vh] flex items-center justify-center py-12">
@@ -17,8 +17,8 @@
                     <path d="M50 38 L20 20 M50 38 L80 25 M50 62 L50 85" class="stroke-neon-indigo/55 stroke-[3] animate-cyber-flow" />
                 </svg>
             </div>
-            <h1 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">System Access Port</h1>
-            <span class="font-mono text-[11px] text-neon-cyan uppercase tracking-widest block">// Secured Admin Login</span>
+            <h1 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Admin Login</h1>
+            <span class="font-mono text-[11px] text-slate-400 tracking-wide block">Sign in to manage Info IGA</span>
         </div>
 
         @if ($errors->any())
