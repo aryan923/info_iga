@@ -245,13 +245,15 @@ function initObsidianGyroscope() {
 
     window.addEventListener('pointermove', (e) => {
         const rect = container.getBoundingClientRect();
-        if (rect.width > 0 && rect.height > 0) {
+        if (rect.width > 0 && rect.height > 0 && e.clientX >= rect.left - 80 && e.clientX <= rect.right + 80 && e.clientY >= rect.top - 80 && e.clientY <= rect.bottom + 80) {
             const insideX = (e.clientX - rect.left) / rect.width;
             const insideY = (e.clientY - rect.top) / rect.height;
-            if (insideX >= -0.3 && insideX <= 1.3 && insideY >= -0.3 && insideY <= 1.3) {
-                pointer.nx = THREE.MathUtils.clamp(insideX * 2 - 1, -1.2, 1.2);
-                pointer.ny = THREE.MathUtils.clamp(-(insideY * 2 - 1), -1.2, 1.2);
-            }
+            pointer.nx = THREE.MathUtils.clamp(insideX * 2 - 1, -1.25, 1.25);
+            pointer.ny = THREE.MathUtils.clamp(-(insideY * 2 - 1), -1.25, 1.25);
+        } else {
+            // Subtle global cursor tracking anywhere on the hero viewport
+            pointer.nx = THREE.MathUtils.clamp((e.clientX / window.innerWidth) * 2 - 1, -1, 1) * 0.65;
+            pointer.ny = THREE.MathUtils.clamp(-((e.clientY / window.innerHeight) * 2 - 1), -1, 1) * 0.65;
         }
 
         if (isDragging) {
@@ -259,8 +261,8 @@ function initObsidianGyroscope() {
             const dy = e.clientY - prevY;
             prevX = e.clientX;
             prevY = e.clientY;
-            dragVelY = dx * 0.0085;
-            dragVelX = dy * 0.0085;
+            dragVelY = dx * 0.01;
+            dragVelX = dy * 0.01;
             manualRotY += dragVelY;
             manualRotX += dragVelX;
         }
@@ -276,72 +278,78 @@ function initObsidianGyroscope() {
     );
     visibilityObserver.observe(container);
 
-    const clock = new THREE.Clock();
+    let lastTime = performance.now();
+    let elapsed = 0;
 
-    function animate() {
+    function animate(now = performance.now()) {
         requestAnimationFrame(animate);
-        if (!isVisible) return;
-
-        const dt = Math.min(clock.getDelta(), 0.05);
-        const elapsed = clock.elapsedTime;
-
-        if (!prefersReducedMotion) {
-            // Smooth hover & click energy decay
-            hoverBoost = THREE.MathUtils.lerp(hoverBoost, pointer.hovered ? 1 : 0, 0.06);
-            pulseBoost = THREE.MathUtils.lerp(pulseBoost, 0, 0.08);
-            const speedMult = 1 + hoverBoost * 0.65 + pulseBoost * 1.4;
-
-            // Continuous gyroscopic precession
-            outerRing.rotation.x += dt * 0.16 * speedMult;
-            outerRing.rotation.y += dt * 0.24 * speedMult;
-
-            middleRing.rotation.y -= dt * 0.34 * speedMult;
-            middleRing.rotation.z += dt * 0.18 * speedMult;
-
-            innerRing.rotation.x -= dt * 0.42 * speedMult;
-            innerRing.rotation.z -= dt * 0.26 * speedMult;
-
-            coreGroup.rotation.y += dt * 0.55 * speedMult;
-            coreGroup.rotation.x = Math.sin(elapsed * 0.7) * 0.25;
-
-            particles.rotation.y += dt * 0.06;
-
-            // Gentle hover breath + Z-depth separation
-            const breath = 1 + Math.sin(elapsed * 1.8) * 0.015 + pulseBoost * 0.05;
-            coreGroup.scale.setScalar(breath);
-            outerRing.position.z = THREE.MathUtils.lerp(outerRing.position.z, hoverBoost * -0.18, 0.08);
-            innerRing.position.z = THREE.MathUtils.lerp(innerRing.position.z, hoverBoost * 0.22, 0.08);
-
-            // Drag inertia
-            if (!isDragging) {
-                manualRotY += dragVelY;
-                manualRotX += dragVelX;
-                dragVelX *= 0.93;
-                dragVelY *= 0.93;
-            }
-
-            // Scroll influence + cursor parallax tilt
-            const scrollAngle = Math.min(window.scrollY / 900, 1) * 0.45;
-            const targetRotX = -pointer.ny * 0.28 + manualRotX + scrollAngle;
-            const targetRotY = pointer.nx * 0.36 + manualRotY;
-
-            rootGroup.rotation.x = THREE.MathUtils.lerp(rootGroup.rotation.x, targetRotX, 0.075);
-            rootGroup.rotation.y = THREE.MathUtils.lerp(rootGroup.rotation.y, targetRotY, 0.075);
-
-            // Cursor-swept studio lights
-            indigoCursorLight.position.x = THREE.MathUtils.lerp(indigoCursorLight.position.x, 1.4 + pointer.nx * 2.4, 0.08);
-            indigoCursorLight.position.y = THREE.MathUtils.lerp(indigoCursorLight.position.y, 1.0 + pointer.ny * 2.0, 0.08);
-            cyanCursorLight.position.x = THREE.MathUtils.lerp(cyanCursorLight.position.x, -1.4 - pointer.nx * 2.0, 0.08);
-            cyanCursorLight.position.y = THREE.MathUtils.lerp(cyanCursorLight.position.y, -1.0 - pointer.ny * 1.8, 0.08);
-
-            // Subtle core glow pulse
-            energyCore.scale.setScalar(1 + Math.sin(elapsed * 2.5) * 0.08 + hoverBoost * 0.14);
+        if (!isVisible) {
+            lastTime = now;
+            return;
         }
+
+        const dt = Math.min((now - lastTime) / 1000, 0.05);
+        lastTime = now;
+        elapsed += dt;
+
+        // Keep motion alive even if OS reduced-motion is enabled (calmer idle speed, full cursor/drag)
+        const baseIdleMult = prefersReducedMotion ? 0.45 : 1.0;
+
+        // Smooth hover & click energy decay
+        hoverBoost = THREE.MathUtils.lerp(hoverBoost, pointer.hovered ? 1 : 0, 0.07);
+        pulseBoost = THREE.MathUtils.lerp(pulseBoost, 0, 0.08);
+        const speedMult = baseIdleMult * (1 + hoverBoost * 0.75 + pulseBoost * 1.5);
+
+        // Continuous gyroscopic precession
+        outerRing.rotation.x += dt * 0.22 * speedMult;
+        outerRing.rotation.y += dt * 0.30 * speedMult;
+
+        middleRing.rotation.y -= dt * 0.42 * speedMult;
+        middleRing.rotation.z += dt * 0.24 * speedMult;
+
+        innerRing.rotation.x -= dt * 0.52 * speedMult;
+        innerRing.rotation.z -= dt * 0.34 * speedMult;
+
+        coreGroup.rotation.y += dt * 0.68 * speedMult;
+        coreGroup.rotation.x = Math.sin(elapsed * 0.85) * 0.28;
+
+        particles.rotation.y += dt * 0.08 * baseIdleMult;
+
+        // Gentle hover breath + Z-depth separation
+        const breath = 1 + Math.sin(elapsed * 2.0) * 0.02 + pulseBoost * 0.06;
+        coreGroup.scale.setScalar(breath);
+        outerRing.position.z = THREE.MathUtils.lerp(outerRing.position.z, hoverBoost * -0.22, 0.08);
+        innerRing.position.z = THREE.MathUtils.lerp(innerRing.position.z, hoverBoost * 0.26, 0.08);
+
+        // Drag inertia
+        if (!isDragging) {
+            manualRotY += dragVelY;
+            manualRotX += dragVelX;
+            dragVelX *= 0.93;
+            dragVelY *= 0.93;
+        }
+
+        // Scroll influence + responsive cursor parallax tilt
+        const scrollAngle = Math.min(window.scrollY / 800, 1) * 0.55;
+        const targetRotX = -pointer.ny * 0.42 + manualRotX + scrollAngle;
+        const targetRotY = pointer.nx * 0.52 + manualRotY;
+
+        rootGroup.rotation.x = THREE.MathUtils.lerp(rootGroup.rotation.x, targetRotX, 0.085);
+        rootGroup.rotation.y = THREE.MathUtils.lerp(rootGroup.rotation.y, targetRotY, 0.085);
+
+        // Cursor-swept studio lights
+        indigoCursorLight.position.x = THREE.MathUtils.lerp(indigoCursorLight.position.x, 1.4 + pointer.nx * 2.8, 0.09);
+        indigoCursorLight.position.y = THREE.MathUtils.lerp(indigoCursorLight.position.y, 1.0 + pointer.ny * 2.4, 0.09);
+        cyanCursorLight.position.x = THREE.MathUtils.lerp(cyanCursorLight.position.x, -1.4 - pointer.nx * 2.4, 0.09);
+        cyanCursorLight.position.y = THREE.MathUtils.lerp(cyanCursorLight.position.y, -1.0 - pointer.ny * 2.0, 0.09);
+
+        // Subtle core glow pulse
+        energyCore.scale.setScalar(1 + Math.sin(elapsed * 2.6) * 0.1 + hoverBoost * 0.16);
 
         renderer.render(scene, camera);
     }
 
-    animate();
+    requestAnimationFrame(animate);
 }
 
 document.addEventListener('DOMContentLoaded', initObsidianGyroscope);
