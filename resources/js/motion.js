@@ -311,82 +311,9 @@ function initContactPackagePreselect() {
     }
 }
 
-function initHeroGlassPreview() {
-    const preview = document.getElementById('hero-glass-preview');
-    const tabBtns = document.querySelectorAll('[data-hero-tab]');
-    const tabPanels = document.querySelectorAll('[data-hero-panel]');
-    const swatches = document.querySelectorAll('[data-hero-accent]');
-    const accentGlow = document.getElementById('hero-preview-glow');
-    const accentBar = document.getElementById('hero-preview-accent-bar');
-
-    if (tabBtns.length && tabPanels.length) {
-        tabBtns.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const target = btn.dataset.heroTab;
-                tabBtns.forEach((b) => {
-                    b.classList.remove('bg-white/12', 'text-white', 'border-white/20');
-                    b.classList.add('text-slate-400', 'border-transparent');
-                });
-                btn.classList.add('bg-white/12', 'text-white', 'border-white/20');
-                btn.classList.remove('text-slate-400', 'border-transparent');
-
-                tabPanels.forEach((panel) => {
-                    panel.classList.toggle('hidden', panel.dataset.heroPanel !== target);
-                });
-            });
-        });
-    }
-
-    if (swatches.length && accentGlow && accentBar) {
-        const themes = {
-            indigo: {
-                glow: 'rgba(99, 102, 241, 0.28)',
-                bar: 'linear-gradient(90deg, #6366F1, #06B6D4)',
-            },
-            cyan: {
-                glow: 'rgba(6, 182, 212, 0.28)',
-                bar: 'linear-gradient(90deg, #06B6D4, #38BDF8)',
-            },
-            amber: {
-                glow: 'rgba(245, 158, 11, 0.24)',
-                bar: 'linear-gradient(90deg, #F59E0B, #6366F1)',
-            },
-        };
-
-        swatches.forEach((sw) => {
-            sw.addEventListener('click', () => {
-                const key = sw.dataset.heroAccent;
-                const cfg = themes[key];
-                if (!cfg) return;
-                swatches.forEach((s) => s.classList.remove('ring-2', 'ring-white/60'));
-                sw.classList.add('ring-2', 'ring-white/60');
-                accentGlow.style.background = `radial-gradient(circle at 75% 20%, ${cfg.glow}, transparent 65%)`;
-                accentBar.style.background = cfg.bar;
-            });
-        });
-    }
-
-    if (preview && !prefersReducedMotion() && window.matchMedia('(pointer: fine)').matches) {
-        const heroSection = preview.closest('section') || preview.parentElement;
-        if (!heroSection) return;
-
-        heroSection.addEventListener('pointermove', (e) => {
-            const rect = heroSection.getBoundingClientRect();
-            const nx = (e.clientX - rect.left) / rect.width - 0.5;
-            const ny = (e.clientY - rect.top) / rect.height - 0.5;
-            preview.style.transform = `perspective(1100px) rotateX(${(-ny * 5.5).toFixed(2)}deg) rotateY(${(nx * 6.5).toFixed(2)}deg)`;
-        }, { passive: true });
-
-        heroSection.addEventListener('pointerleave', () => {
-            preview.style.transform = 'perspective(1100px) rotateX(0deg) rotateY(0deg)';
-        });
-    }
-}
-
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initGlassSpotlights();
-    initHeroGlassPreview();
     initScrollReveals();
     initProjectCursorPill();
     initInteractiveTabsAndFilters();
