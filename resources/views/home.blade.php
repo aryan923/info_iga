@@ -3,173 +3,223 @@
 @section('title', 'Fast, Interactive Web Engineering')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8">
+<!-- Fixed Viewport Cosmic Black Hole Canvas (Hero Horizon -> Scroll Zoom -> Orbital Work Stage) -->
+<canvas id="cosmic-blackhole" class="fixed inset-0 w-full h-full pointer-events-none z-0 block"></canvas>
 
-    <!-- 1. HERO SECTION (Centered in Initial Viewport + Fanned Smoked-Glass Blades) -->
-    <section class="min-h-[calc(100svh-7.5rem)] py-4 md:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-        <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-5 lg:-mt-4">
-            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
-                Websites built to explain, move, and convert.
-            </h1>
+<div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
-            <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg max-w-lg leading-relaxed">
-                We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
-            </p>
+    <!-- 1. HERO SECTION + INTEGRATED STACK STRIP -->
+    <section id="hero-section" class="min-h-[calc(100svh-6rem)] flex flex-col justify-between gap-8 pt-2 pb-6">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+            <!-- Left Copy -->
+            <div class="lg:col-span-6 space-y-5 lg:-mt-4">
+                <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
+                    Websites built to explain, move, and convert.
+                </h1>
 
-            <div data-reveal="hero" class="flex flex-wrap items-center gap-4 pt-2">
-                <a href="/contact" class="px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
-                    Start a Project
-                </a>
-                <a href="#work" class="glass-pill px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
-                    <span>Explore Work</span>
-                    <span class="text-slate-400">&rarr;</span>
-                </a>
-            </div>
-        </div>
-
-        <!-- Right Visual: Raymarched Gargantua Black Hole & Accretion Disk (GLSL Shader on #000000) -->
-        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-blackhole-container" class="relative w-full h-[360px] sm:h-[450px] lg:h-[520px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle deep cosmic halo behind event horizon -->
-                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_42%,transparent_72%)] blur-2xl pointer-events-none"></div>
-
-                <canvas id="hero-blackhole" class="relative z-10 w-full h-full block"></canvas>
-            </div>
-        </div>
-    </section>
-
-    <!-- 2. CORE STACK STRIP -->
-    <section data-reveal="up" class="relative py-8 border-y border-white/[0.07]">
-        <span class="hidden md:block absolute -top-2.5 left-0 font-mono text-xs text-slate-600 select-none">+</span>
-        <span class="hidden md:block absolute -top-2.5 right-0 font-mono text-xs text-slate-600 select-none">+</span>
-        <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
-            <span class="text-xs text-slate-500 uppercase tracking-widest shrink-0">
-                Built with modern tools
-            </span>
-            <div class="flex flex-wrap items-center gap-x-8 gap-y-3 text-xs font-mono text-slate-400">
-                <span class="hover:text-white transition-colors">LARAVEL 10</span>
-                <span class="hover:text-white transition-colors">TAILWIND V4</span>
-                <span class="hover:text-white transition-colors">VITE</span>
-                <span class="hover:text-white transition-colors">THREE.JS</span>
-                <span class="hover:text-white transition-colors">GSAP + LENIS</span>
-                <span class="hover:text-white transition-colors">MYSQL 8</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- 3. FEATURED WORK -->
-    <section id="work" class="py-24 md:py-28 space-y-14">
-        <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="space-y-2">
-                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
-                    Featured Work
-                </h2>
-            </div>
-            <div class="max-w-sm space-y-3">
-                <p class="text-sm text-[#A1A8B8] leading-relaxed">
-                    Selected web platforms, interactive dashboards, and conversion-focused storefronts.
+                <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg max-w-lg leading-relaxed">
+                    We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
                 </p>
-                <a href="/case-studies" class="inline-flex items-center gap-2 text-xs font-mono text-white hover:text-neon-cyan transition-colors uppercase tracking-wider">
-                    <span>Explore all case studies</span>
-                    <span>&rarr;</span>
-                </a>
+
+                <div data-reveal="hero" class="flex flex-wrap items-center gap-4 pt-2">
+                    <a href="/contact" class="px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                        Start a Project
+                    </a>
+                    <a href="#work" class="glass-pill px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
+                        <span>Explore Work</span>
+                        <span class="text-slate-400">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Right Interactive Anchor for Fixed Black Hole Shader -->
+            <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
+                <div id="hero-blackhole-anchor" aria-label="Interactive black hole visual" class="relative w-full h-[270px] sm:h-[380px] lg:h-[490px] cursor-grab select-none flex items-center justify-center">
+                    <div class="w-3/4 h-3/4 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.08)_0%,rgba(99,102,241,0.05)_48%,transparent_72%)] blur-2xl pointer-events-none"></div>
+                </div>
             </div>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14 items-start">
-            <!-- Left Column -->
-            <div class="space-y-14">
-                <!-- Project 1 -->
-                <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
-                        <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">
-                            +310% Engagement
-                        </div>
-                    </div>
-                    <div class="space-y-1.5 px-1">
-                        <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">
-                            Web &bull; Data Viz &bull; Laravel &bull; Motion
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white group-hover:text-neon-cyan transition-colors">
-                                PulseFin Analytics
-                            </h3>
-                            <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-xl">&#8599;</span>
-                        </div>
-                    </div>
-                </a>
+        <!-- Integrated Core Stack Footer inside Hero Viewport -->
+        <div data-reveal="up" class="relative py-5 border-t border-white/[0.07]">
+            <span class="hidden md:block absolute -top-2.5 left-0 font-mono text-xs text-slate-600 select-none">+</span>
+            <span class="hidden md:block absolute -top-2.5 right-0 font-mono text-xs text-slate-600 select-none">+</span>
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <span class="text-xs text-slate-500 uppercase tracking-widest shrink-0">
+                    Built with modern tools
+                </span>
+                <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-mono text-slate-400">
+                    <span class="hover:text-white transition-colors">LARAVEL 10</span>
+                    <span class="hover:text-white transition-colors">TAILWIND V4</span>
+                    <span class="hover:text-white transition-colors">VITE</span>
+                    <span class="hover:text-white transition-colors">THREE.JS</span>
+                    <span class="hover:text-white transition-colors">GSAP + LENIS</span>
+                    <span class="hover:text-white transition-colors">MYSQL 8</span>
+                </div>
+            </div>
+        </div>
+    </section>
 
-                <!-- Project 3 -->
-                <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
-                        <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">
-                            4.8% Checkout Rate
-                        </div>
+    <!-- 2. FEATURED WORK — KEPLERIAN ORBITAL CAROUSEL AROUND EXPANDED BLACK HOLE -->
+    <section id="work" class="relative pt-12 md:pt-0 pb-20 md:pb-24">
+        <div id="work-pin-stage" class="relative md:h-screen flex flex-col justify-between py-8 md:pt-20 md:pb-8">
+
+            <!-- Header + Orbital Navigation HUD -->
+            <div class="relative z-30 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-2">
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-3">
+                        <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                            Featured Work
+                        </h2>
+                        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/[0.1] bg-black/70 font-mono text-xs text-sky-300">
+                            <span id="orbit-active-index">01</span>&nbsp;/&nbsp;04
+                        </span>
                     </div>
-                    <div class="space-y-1.5 px-1">
-                        <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">
-                            E-Commerce &bull; Checkout &bull; Speed &bull; SEO
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white group-hover:text-neon-amber transition-colors">
-                                Veloce Commerce
-                            </h3>
-                            <span class="project-card-arrow text-slate-400 group-hover:text-neon-amber text-xl">&#8599;</span>
-                        </div>
+                    <p class="text-sm text-[#A1A8B8] max-w-md leading-relaxed">
+                        Scroll to orbit selected platforms, dashboards, and high-converting digital products.
+                    </p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 sm:gap-3">
+                    <!-- Orbital Jump Pills (Desktop) -->
+                    <div class="hidden md:flex items-center gap-1.5 p-1 rounded-full border border-white/[0.08] bg-black/75 backdrop-blur-md">
+                        <button type="button" data-orbit-jump="0" aria-current="true"
+                                class="px-3 py-1 rounded-full text-[11px] font-mono border border-indigo-400/50 bg-indigo-500/20 text-white cursor-pointer">
+                            01 PulseFin
+                        </button>
+                        <button type="button" data-orbit-jump="1" aria-current="false"
+                                class="px-3 py-1 rounded-full text-[11px] font-mono border border-white/[0.08] text-slate-400 hover:text-white cursor-pointer">
+                            02 Aether
+                        </button>
+                        <button type="button" data-orbit-jump="2" aria-current="false"
+                                class="px-3 py-1 rounded-full text-[11px] font-mono border border-white/[0.08] text-slate-400 hover:text-white cursor-pointer">
+                            03 Veloce
+                        </button>
+                        <button type="button" data-orbit-jump="3" aria-current="false"
+                                class="px-3 py-1 rounded-full text-[11px] font-mono border border-white/[0.08] text-slate-400 hover:text-white cursor-pointer">
+                            04 Nexus
+                        </button>
                     </div>
-                </a>
+
+                    <a href="/case-studies" class="inline-flex items-center gap-2 text-xs font-mono text-white hover:text-neon-cyan transition-colors uppercase tracking-wider px-2 py-1">
+                        <span>All cases</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
             </div>
 
-            <!-- Right Column (Subtle Lusion-style Parallax Offset on Desktop) -->
-            <div data-parallax-col class="space-y-14 md:pt-10">
-                <!-- Project 2 -->
-                <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
-                        <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console Architecture" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">
-                            350ms Load Time
+            <!-- Center Orbital Stage (3D Orbit on Desktop, Clean Stack on Mobile) -->
+            <div id="work-orbital-stage" class="relative flex-1 flex flex-col md:block gap-8 my-6 md:my-0">
+
+                <!-- Subtle Hairline Orbital Guide Ellipse on Desktop -->
+                <div class="hidden md:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] lg:w-[860px] h-[220px] rounded-[50%] border border-sky-400/[0.08] -rotate-6"></div>
+
+                <!-- Project 1: PulseFin Analytics -->
+                <a href="/case-studies" data-orbit-card="0" data-cursor-label="VIEW CASE"
+                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[20px] border border-indigo-400/45 bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(56,189,248,0.16)] space-y-3">
+                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                            <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
+                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">
+                                +310% Engagement
+                            </div>
                         </div>
-                    </div>
-                    <div class="space-y-1.5 px-1">
-                        <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">
-                            Systems &bull; UI/UX &bull; Architecture &bull; API
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white group-hover:text-neon-cyan transition-colors">
-                                Aether Cloud Console
-                            </h3>
-                            <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-xl">&#8599;</span>
+                        <div class="space-y-1 px-2 pb-1">
+                            <div class="font-mono text-[10px] text-slate-400 uppercase tracking-[0.14em]">
+                                Web &bull; Data Viz &bull; Laravel &bull; Motion
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-cyan transition-colors">
+                                    PulseFin Analytics
+                                </h3>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-lg">&#8599;</span>
+                            </div>
                         </div>
                     </div>
                 </a>
 
-                <!-- Project 4 -->
-                <a href="/case-studies" data-reveal="up" data-cursor-label="VIEW CASE" class="project-card group block space-y-4">
-                    <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
-                        <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Operations Pipeline" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                        <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">
-                            -64% Manual Ops
+                <!-- Project 2: Aether Cloud Console -->
+                <a href="/case-studies" data-orbit-card="1" data-cursor-label="VIEW CASE"
+                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
+                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                            <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console Architecture" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
+                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">
+                                350ms Load Time
+                            </div>
                         </div>
-                    </div>
-                    <div class="space-y-1.5 px-1">
-                        <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">
-                            Automation &bull; Pipeline &bull; Full-Stack
-                        </div>
-                        <div class="flex items-center justify-between gap-4">
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white group-hover:text-neon-indigo transition-colors">
-                                Nexus AI Ops
-                            </h3>
-                            <span class="project-card-arrow text-slate-400 group-hover:text-neon-indigo text-xl">&#8599;</span>
+                        <div class="space-y-1 px-2 pb-1">
+                            <div class="font-mono text-[10px] text-slate-400 uppercase tracking-[0.14em]">
+                                Systems &bull; UI/UX &bull; Architecture &bull; API
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-cyan transition-colors">
+                                    Aether Cloud Console
+                                </h3>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-lg">&#8599;</span>
+                            </div>
                         </div>
                     </div>
                 </a>
+
+                <!-- Project 3: Veloce Commerce -->
+                <a href="/case-studies" data-orbit-card="2" data-cursor-label="VIEW CASE"
+                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
+                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                            <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
+                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">
+                                4.8% Checkout Rate
+                            </div>
+                        </div>
+                        <div class="space-y-1 px-2 pb-1">
+                            <div class="font-mono text-[10px] text-slate-400 uppercase tracking-[0.14em]">
+                                E-Commerce &bull; Checkout &bull; Speed &bull; SEO
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-amber transition-colors">
+                                    Veloce Commerce
+                                </h3>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-amber text-lg">&#8599;</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+                <!-- Project 4: Nexus AI Ops -->
+                <a href="/case-studies" data-orbit-card="3" data-cursor-label="VIEW CASE"
+                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
+                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                            <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Operations Pipeline" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                            <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
+                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">
+                                -64% Manual Ops
+                            </div>
+                        </div>
+                        <div class="space-y-1 px-2 pb-1">
+                            <div class="font-mono text-[10px] text-slate-400 uppercase tracking-[0.14em]">
+                                Automation &bull; Pipeline &bull; Full-Stack
+                            </div>
+                            <div class="flex items-center justify-between gap-4">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-indigo transition-colors">
+                                    Nexus AI Ops
+                                </h3>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-indigo text-lg">&#8599;</span>
+                            </div>
+                        </div>
+                    </div>
+                </a>
+
+            </div>
+
+            <!-- Subtle Bottom Orbital Cue -->
+            <div class="hidden md:flex items-center justify-between text-[11px] font-mono text-slate-500 pt-2">
+                <span>Orbiting event horizon</span>
+                <span>Scroll or select project</span>
             </div>
         </div>
     </section>
