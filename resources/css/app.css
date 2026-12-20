@@ -150,6 +150,36 @@
   transform: translate(4px, -4px);
 }
 
+/* Progressive enhancement: #work stays a clean relative grid until JS mounts the desktop orbital pin */
+#work-pin-stage.is-orbital-active {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-top: 5.75rem;
+  padding-bottom: 1.75rem;
+}
+
+#work-pin-stage.is-orbital-active #orbit-counter-badge {
+  display: inline-flex;
+}
+
+#work-pin-stage.is-orbital-active #work-orbital-stage {
+  display: block;
+  position: relative;
+  flex: 1 1 0%;
+  min-height: 0;
+  margin: 0;
+}
+
+#work-pin-stage.is-orbital-active .orbital-card {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: clamp(310px, 26vw, 375px);
+  will-change: transform, opacity;
+}
+
 /* Custom animations */
 @keyframes cyber-flow {
   0% {

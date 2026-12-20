@@ -277,17 +277,15 @@ void main() {
 
 function initCosmicJourney() {
     const canvas = document.getElementById('cosmic-blackhole');
-    const journeySection = document.getElementById('cosmic-journey');
+    const heroSection = document.getElementById('hero-section');
     const heroCopyWrap = document.getElementById('hero-copy-wrap');
     const heroStackWrap = document.getElementById('hero-stack-wrap');
     const anchor = document.getElementById('hero-blackhole-anchor');
-    const workLayer = document.getElementById('work');
-    const workHeader = document.getElementById('work-header');
-    const workFooterHint = document.getElementById('work-footer-hint');
+    const workSection = document.getElementById('work');
+    const workPinStage = document.getElementById('work-pin-stage');
     const orbitalStage = document.getElementById('work-orbital-stage');
     const capabilitiesSection = document.getElementById('capabilities');
     const orbitCards = Array.from(document.querySelectorAll('[data-orbit-card]'));
-    const orbitNavBtns = Array.from(document.querySelectorAll('[data-orbit-jump]'));
     const orbitCounter = document.getElementById('orbit-active-index');
 
     if (!canvas) return;
@@ -372,19 +370,12 @@ function initCosmicJourney() {
         if (orbitCounter) {
             orbitCounter.textContent = `0${activeIdx + 1}`;
         }
-        orbitNavBtns.forEach((btn, idx) => {
-            const isActive = idx === activeIdx;
-            btn.style.backgroundColor = isActive ? 'rgba(99, 102, 241, 0.22)' : 'transparent';
-            btn.style.borderColor = isActive ? 'rgba(129, 140, 248, 0.65)' : 'rgba(255, 255, 255, 0.08)';
-            btn.style.color = isActive ? '#ffffff' : '#94a3b8';
-            btn.setAttribute('aria-current', isActive ? 'true' : 'false');
-        });
     }
 
     function layoutOrbitalCards(progress) {
         if (!orbitCards.length || !orbitalStage) return;
 
-        if (!isDesktopViewport() || prefersReducedMotion) {
+        if (!isDesktopViewport()) {
             orbitCards.forEach((card) => {
                 card.style.transform = '';
                 card.style.opacity = '';
@@ -395,7 +386,10 @@ function initCosmicJourney() {
         }
 
         const stageW = orbitalStage.clientWidth || 1100;
+        const stageH = orbitalStage.clientHeight || 520;
         const rx = Math.min(stageW * 0.33, 395);
+        const frontY = Math.min(stageH * 0.14, 72);
+        const yRise = Math.min(stageH * 0.09, 44);
 
         let bestFront = -2;
         let bestIdx = 0;
@@ -410,13 +404,12 @@ function initCosmicJourney() {
                 bestIdx = i;
             }
 
-            // Smoothly vanish behind the event horizon (cosT <= -0.50) so NO back card peeks under front card!
+            // Smoothly vanish behind the event horizon (cosT <= -0.50) so NO back card peeks under front card
             const sideVis = THREE.MathUtils.smoothstep(cosT, -0.50, 0.02);
             const frontVis = THREE.MathUtils.smoothstep(cosT, 0.02, 0.94);
 
             const x = sinT * rx;
-            // Lower-arc focus: front spotlight sits at y = +74px so the sapphire-blue upper arch shines cleanly above
-            const y = 74 - (1.0 - cosT) * 44;
+            const y = frontY - (1.0 - cosT) * yRise;
             const scale = 0.52 + sideVis * 0.18 + frontVis * 0.28;
             const opacity = sideVis * (0.52 + 0.48 * frontVis);
             const zIndex = Math.round(10 + ((cosT + 1) * 0.5) * 30);
@@ -430,7 +423,7 @@ function initCosmicJourney() {
             if (frame) {
                 const isFocused = frontVis > 0.82;
                 frame.classList.toggle('border-indigo-400/50', isFocused);
-                frame.classList.toggle('border-white/[0.09]', !isFocused);
+                frame.classList.toggle('border-white/[0.10]', !isFocused);
                 frame.classList.toggle('shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_38px_rgba(56,189,248,0.16)]', isFocused);
             }
         });
@@ -441,16 +434,15 @@ function initCosmicJourney() {
         }
     }
 
-    let journeyTrigger = null;
+    let workPinTrigger = null;
 
-    function setupUnifiedJourney() {
+    function setupScrollChoreography() {
         ScrollTrigger.getAll().forEach((t) => {
             if (t.vars?.id?.startsWith('cosmic-')) t.kill();
         });
-        journeyTrigger = null;
+        workPinTrigger = null;
 
-        // Clear any inline opacity/transforms when switching modes
-        [heroCopyWrap, heroStackWrap, workLayer, workHeader, workFooterHint].forEach((el) => {
+        [heroCopyWrap, heroStackWrap, workPinStage].forEach((el) => {
             if (el) {
                 el.style.opacity = '';
                 el.style.transform = '';
@@ -458,117 +450,133 @@ function initCosmicJourney() {
             }
         });
 
-        if (!journeySection || !workLayer) return;
+        if (!heroSection || !workSection || !workPinStage) return;
 
-        if (isDesktopViewport() && !prefersReducedMotion) {
-            // Single pinned continuous scene: Hero -> Empty Space Expansion -> Settled Work Orbit -> Exit
-            const tl = gsap.timeline({
-                scrollTrigger: {
-                    id: 'cosmic-journey-pin',
-                    trigger: journeySection,
-                    start: 'top top',
-                    end: '+=3400',
-                    pin: true,
-                    scrub: 0.55,
-                    anticipatePin: 1,
-                    onUpdate: (self) => {
-                        if (workLayer) {
-                            workLayer.style.pointerEvents = self.progress > 0.28 && self.progress < 0.96 ? 'auto' : 'none';
-                        }
-                        if (heroCopyWrap) {
-                            heroCopyWrap.style.pointerEvents = self.progress < 0.14 ? 'auto' : 'none';
-                        }
-                        if (heroStackWrap) {
-                            heroStackWrap.style.pointerEvents = self.progress < 0.14 ? 'auto' : 'none';
-                        }
-                        if (anchor) {
-                            anchor.style.pointerEvents = self.progress < 0.18 ? 'auto' : 'none';
-                        }
+        if (isDesktopViewport()) {
+            // Enable orbital CSS layout ONLY when JS + WebGL + desktop viewport are active
+            workPinStage.classList.add('is-orbital-active');
+
+            // Phase 1a: Fade Hero copy & stack strip cleanly BEFORE the black hole crosses center
+            if (heroCopyWrap) {
+                gsap.to(heroCopyWrap, {
+                    opacity: 0,
+                    y: -32,
+                    ease: 'power2.inOut',
+                    scrollTrigger: {
+                        id: 'cosmic-hero-copy',
+                        trigger: heroSection,
+                        start: 'top top',
+                        end: 'bottom 38%',
+                        scrub: 0.35,
                     },
+                });
+            }
+            if (heroStackWrap) {
+                gsap.to(heroStackWrap, {
+                    opacity: 0,
+                    y: -18,
+                    ease: 'power2.inOut',
+                    scrollTrigger: {
+                        id: 'cosmic-hero-stack',
+                        trigger: heroSection,
+                        start: 'top top',
+                        end: 'bottom 48%',
+                        scrub: 0.3,
+                    },
+                });
+            }
+
+            // Phase 1b: Smoothly glide & expand the black hole across the empty #space-transition corridor
+            gsap.to(sceneState, {
+                zoomProgress: 1,
+                ease: 'power1.inOut',
+                scrollTrigger: {
+                    id: 'cosmic-zoom',
+                    trigger: heroSection,
+                    start: 'top top',
+                    endTrigger: workSection,
+                    end: 'top top',
+                    scrub: 0.45,
                 },
             });
 
-            journeyTrigger = tl.scrollTrigger;
-
-            // Beat 1 (0.00 -> 0.15): Hero copy & stack strip clear cleanly BEFORE black hole expands
-            if (heroCopyWrap) {
-                tl.to(heroCopyWrap, { opacity: 0, y: -44, ease: 'power2.inOut', duration: 0.15 }, 0.0);
-            }
-            if (heroStackWrap) {
-                tl.to(heroStackWrap, { opacity: 0, y: -24, ease: 'power2.inOut', duration: 0.12 }, 0.0);
-            }
-
-            // Beat 2 (0.08 -> 0.30): Empty cosmic space glide & radial zoom to screen center
-            tl.to(sceneState, { zoomProgress: 1, ease: 'power2.inOut', duration: 0.22 }, 0.08);
-
-            // Beat 3 (0.28 -> 0.37): Featured Work fades smoothly in AFTER space transition settles
-            if (workLayer) {
-                tl.fromTo(
-                    workLayer,
-                    { opacity: 0, y: 20 },
-                    { opacity: 1, y: 0, ease: 'power2.out', duration: 0.09 },
-                    0.28
-                );
-            }
-
-            // Beat 4 (0.37 -> 0.91): Smooth Keplerian orbit across 4 featured projects
-            tl.to(
-                sceneState,
+            // Phase 2a: Featured Work fades softly in out of empty starry space as #work arrives
+            gsap.fromTo(
+                workPinStage,
+                { opacity: 0, y: 24 },
                 {
-                    orbitProgress: 1,
-                    ease: 'none',
-                    duration: 0.54,
-                    onUpdate: () => layoutOrbitalCards(sceneState.orbitProgress),
-                },
-                0.37
+                    opacity: 1,
+                    y: 0,
+                    ease: 'power2.out',
+                    scrollTrigger: {
+                        id: 'cosmic-work-enter',
+                        trigger: workSection,
+                        start: 'top 62%',
+                        end: 'top 8%',
+                        scrub: 0.35,
+                    },
+                }
             );
 
-            // Beat 5 (0.91 -> 1.00): Gentle fade out into #000000 before unpinning to #capabilities
-            if (workLayer) {
-                tl.to(workLayer, { opacity: 0, y: -16, ease: 'power2.in', duration: 0.08 }, 0.92);
-            }
-            tl.to(sceneState, { sceneFadeOut: 1, ease: 'power2.in', duration: 0.09 }, 0.91);
+            // Phase 2b: Pin #work-pin-stage cleanly at top: 0 and orbit all 4 project cards
+            workPinTrigger = ScrollTrigger.create({
+                id: 'cosmic-orbit-pin',
+                trigger: workPinStage,
+                start: 'top top',
+                end: '+=2400',
+                pin: true,
+                scrub: 0.45,
+                anticipatePin: 1,
+                onUpdate: (self) => {
+                    sceneState.orbitProgress = self.progress;
+                    layoutOrbitalCards(self.progress);
+                },
+            });
 
-            layoutOrbitalCards(0);
+            layoutOrbitalCards(sceneState.orbitProgress);
         } else {
-            // Mobile / Reduced Motion: clean stacked vertical flow with gentle fade before #capabilities
-            if (workLayer) workLayer.style.opacity = '1';
+            // Mobile (< 768px): clean sequential vertical sections — never overlapping
+            workPinStage.classList.remove('is-orbital-active');
+
+            gsap.to(sceneState, {
+                zoomProgress: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    id: 'cosmic-zoom-mobile',
+                    trigger: heroSection,
+                    start: 'top top',
+                    endTrigger: workSection,
+                    end: 'top 30%',
+                    scrub: 0.4,
+                },
+            });
+
             layoutOrbitalCards(0);
         }
 
         ScrollTrigger.refresh();
     }
 
-    // Scroll cleanly to any project slot inside the pinned timeline (or smooth scroll to #work on click)
     function scrollToOrbitIndex(idx) {
-        if (!journeyTrigger) return;
-        const progressStart = 0.37;
-        const progressEnd = 0.91;
-        const targetProgress = progressStart + (idx / Math.max(orbitCards.length - 1, 1)) * (progressEnd - progressStart);
-        const targetY = journeyTrigger.start + (journeyTrigger.end - journeyTrigger.start) * targetProgress;
+        if (!workPinTrigger) return;
+        const targetProgress = idx / Math.max(orbitCards.length - 1, 1);
+        const targetY = workPinTrigger.start + (workPinTrigger.end - workPinTrigger.start) * targetProgress;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
 
-    // Handle clicking Hero "Explore Work" link so it glides smoothly straight to Project 1 settled view
+    // Hero "Explore Work" smoothly scrolls straight to the settled #work orbital showcase
     document.querySelectorAll('a[href="#work"]').forEach((link) => {
         link.addEventListener('click', (e) => {
-            if (journeyTrigger && isDesktopViewport() && !prefersReducedMotion) {
+            if (workPinTrigger && isDesktopViewport()) {
                 e.preventDefault();
                 scrollToOrbitIndex(0);
             }
         });
     });
 
-    orbitNavBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const idx = parseInt(btn.dataset.orbitJump || '0', 10);
-            scrollToOrbitIndex(idx);
-        });
-    });
-
     orbitCards.forEach((card, idx) => {
         card.addEventListener('click', (e) => {
-            if (isDesktopViewport() && !prefersReducedMotion && idx !== activeCardIndex) {
+            if (isDesktopViewport() && idx !== activeCardIndex) {
                 e.preventDefault();
                 scrollToOrbitIndex(idx);
             }
@@ -592,7 +600,7 @@ function initCosmicJourney() {
             sceneState.zoomProgress = 0;
             sceneState.orbitProgress = 0;
             sceneState.sceneFadeOut = 0;
-            setupUnifiedJourney();
+            setupScrollChoreography();
         }
 
         layoutOrbitalCards(sceneState.orbitProgress);
@@ -600,7 +608,7 @@ function initCosmicJourney() {
         restHeroState = computeRestHeroState();
     }
 
-    setupUnifiedJourney();
+    setupScrollChoreography();
     resize();
     window.addEventListener('resize', resize);
 

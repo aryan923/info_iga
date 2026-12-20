@@ -28,7 +28,7 @@ function initSmoothScroll() {
         anchor.addEventListener('click', (e) => {
             const targetId = anchor.getAttribute('href');
             if (!targetId || targetId === '#') return;
-            if (targetId === '#work' && window.innerWidth >= 768 && document.getElementById('cosmic-journey')) return;
+            if (targetId === '#work' && window.innerWidth >= 768 && document.getElementById('work-pin-stage')) return;
             const targetEl = document.querySelector(targetId);
             if (!targetEl) return;
             e.preventDefault();
