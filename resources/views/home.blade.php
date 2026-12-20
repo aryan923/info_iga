@@ -28,13 +28,132 @@
             </div>
         </div>
 
-        <!-- Right Visual: 3D Stepped Obsidian Glass Totem & Orbits (Three.js on #000000) -->
-        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-totem-container" class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the monolith -->
-                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
+        <!-- Right Visual: Perspective-Tilted 3D Obsidian Product Canvas (Linear/Raycast Style on #000000) -->
+        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-2">
+            <div id="hero-canvas-container" class="hero-canvas-stage relative w-full py-6 sm:py-8 px-2 sm:px-4 cursor-grab select-none flex items-center justify-center">
+                <!-- Soft studio glow behind the tilted slab -->
+                <div class="absolute inset-8 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.16)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <canvas id="hero-totem" class="relative z-10 w-full h-full block"></canvas>
+                <!-- 3D Preserve-3D Assembly -->
+                <div id="hero-canvas-3d" class="hero-canvas-3d relative w-full max-w-[500px] sm:max-w-[540px]">
+
+                    <!-- Layer 0: Deep Recessed Architectural Chassis -->
+                    <div data-depth="-0.5" data-base-z="-34" class="hero-depth-layer absolute inset-0 rounded-2xl border border-white/[0.06] bg-[#050508] pointer-events-none shadow-[0_40px_90px_rgba(0,0,0,0.95)]"
+                         style="background-image: radial-gradient(rgba(255,255,255,0.08) 1px, transparent 1px); background-size: 18px 18px;">
+                    </div>
+
+                    <!-- Layer 1: Primary Smoked-Obsidian Product Frame -->
+                    <div data-depth="0.15" data-base-z="0" class="hero-depth-layer relative rounded-2xl border border-white/[0.14] bg-[#090A0F]/92 backdrop-blur-xl overflow-hidden shadow-[0_30px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.18)]">
+                        <!-- Dynamic Specular Glare Overlay -->
+                        <div id="hero-canvas-sheen" class="absolute inset-0 pointer-events-none transition-opacity duration-300"></div>
+
+                        <!-- Minimal Window Chrome -->
+                        <div class="relative z-10 flex items-center justify-between px-4 py-3 border-b border-white/[0.07] bg-white/[0.02]">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                                <span class="w-2 h-2 rounded-full bg-white/15"></span>
+                            </div>
+                            <div class="px-3 py-0.5 rounded-full bg-black/50 border border-white/[0.07] text-[10px] font-mono text-slate-400 tracking-wide">
+                                studio / architecture
+                            </div>
+                            <div class="w-8"></div>
+                        </div>
+
+                        <!-- Clean Product Interior (Code Architecture + Live Kinetic Spline) -->
+                        <div class="relative z-10 grid grid-cols-12 gap-2.5 sm:gap-3 p-3.5 sm:p-5 items-stretch">
+                            <!-- Left: Clean Component Layer -->
+                            <div class="col-span-6 rounded-xl bg-black/55 border border-white/[0.07] p-2.5 sm:p-3.5 font-mono text-[9px] sm:text-[11px] leading-relaxed text-slate-400 overflow-hidden whitespace-nowrap">
+                                <div class="text-slate-500">export function App() {</div>
+                                <div class="pl-2 sm:pl-3"><span class="text-indigo-400">return</span> (</div>
+                                <div class="pl-3.5 sm:pl-6 text-slate-200">&lt;Surface</div>
+                                <div class="pl-5 sm:pl-9"><span class="text-cyan-400">tone</span>=<span class="text-slate-300">"obsidian"</span></div>
+                                <div class="pl-5 sm:pl-9"><span class="text-cyan-400">ease</span>=<span class="text-slate-300">"spring"</span></div>
+                                <div class="pl-5 sm:pl-9"><span class="text-cyan-400">depth</span>=&#123;<span class="text-indigo-300">3</span>&#125;</div>
+                                <div class="pl-3.5 sm:pl-6 text-slate-200">/&gt;</div>
+                                <div class="pl-2 sm:pl-3">);</div>
+                                <div class="text-slate-500">}</div>
+                            </div>
+
+                            <!-- Right: Live Kinetic Curve Canvas -->
+                            <div class="col-span-6 rounded-xl bg-[#06070B] border border-white/[0.07] p-2.5 sm:p-3.5 flex flex-col justify-between relative overflow-hidden">
+                                <div class="flex items-center justify-between text-[10px] font-mono text-slate-500">
+                                    <span>Motion Path</span>
+                                    <span class="w-1.5 h-1.5 rounded-full bg-cyan-400"></span>
+                                </div>
+                                <svg viewBox="0 0 200 110" class="w-full h-24 sm:h-28 overflow-visible my-1">
+                                    <defs>
+                                        <linearGradient id="heroCurveGrad" x1="0" y1="0" x2="1" y2="0">
+                                            <stop offset="0%" stop-color="#6366f1" />
+                                            <stop offset="100%" stop-color="#22d3ee" />
+                                        </linearGradient>
+                                    </defs>
+                                    <!-- Subtle coordinate grid lines -->
+                                    <line x1="0" y1="55" x2="200" y2="55" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3" />
+                                    <line x1="100" y1="5" x2="100" y2="105" stroke="rgba(255,255,255,0.05)" stroke-dasharray="3 3" />
+                                    <!-- Base curve -->
+                                    <path d="M 8 88 C 52 88, 66 20, 104 52 C 138 80, 152 18, 192 22"
+                                          fill="none" stroke="rgba(255,255,255,0.12)" stroke-width="2" stroke-linecap="round" />
+                                    <!-- Travelling light pulse -->
+                                    <path d="M 8 88 C 52 88, 66 20, 104 52 C 138 80, 152 18, 192 22"
+                                          fill="none" stroke="url(#heroCurveGrad)" stroke-width="2.5" stroke-linecap="round"
+                                          class="animate-bezier-travel" />
+                                    <!-- Control handles -->
+                                    <circle cx="8" cy="88" r="3" fill="#6366f1" />
+                                    <circle cx="104" cy="52" r="3" fill="#818cf8" />
+                                    <circle cx="192" cy="22" r="3" fill="#22d3ee" />
+                                </svg>
+                                <div class="flex items-center justify-between text-[9px] font-mono text-slate-500">
+                                    <span>cubic-bezier</span>
+                                    <span class="text-slate-400">ease-out</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Bottom Clean Layer Strip -->
+                        <div class="relative z-10 px-4 sm:px-5 pb-4">
+                            <div class="rounded-xl border border-white/[0.06] bg-white/[0.02] px-3.5 py-2.5 flex items-center justify-between">
+                                <div class="flex items-center gap-2.5">
+                                    <span class="w-2 h-2 rounded-full bg-indigo-400"></span>
+                                    <span class="text-[11px] font-medium text-slate-300">Interactive Interface Layer</span>
+                                </div>
+                                <div class="flex items-center gap-1.5">
+                                    <span class="h-1.5 w-6 rounded-full bg-indigo-500/60"></span>
+                                    <span class="h-1.5 w-3 rounded-full bg-cyan-400/60"></span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 2: Floating Top-Right Obsidian Glass Chip (Connected Node Graph) -->
+                    <div data-depth="0.95" data-base-z="38" class="hero-depth-layer hidden sm:flex items-center gap-3 absolute -top-5 -right-4 rounded-xl border border-white/[0.16] bg-[#10121B]/90 backdrop-blur-xl px-3.5 py-2.5 shadow-[0_24px_48px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.22)]">
+                        <svg viewBox="0 0 36 32" class="w-7 h-6 shrink-0">
+                            <line x1="7" y1="8" x2="29" y2="8" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+                            <line x1="7" y1="8" x2="18" y2="25" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+                            <line x1="29" y1="8" x2="18" y2="25" stroke="rgba(255,255,255,0.25)" stroke-width="1.5" />
+                            <circle cx="7" cy="8" r="3" fill="#22d3ee" />
+                            <circle cx="29" cy="8" r="3" fill="#818cf8" />
+                            <circle cx="18" cy="25" r="3" fill="#f59e0b" />
+                        </svg>
+                        <div>
+                            <div class="text-[11px] font-medium text-white leading-tight">System Graph</div>
+                            <div class="text-[10px] font-mono text-slate-400">3 linked nodes</div>
+                        </div>
+                    </div>
+
+                    <!-- Layer 3: Floating Bottom-Left Obsidian Glass Chip (Surface & Easing) -->
+                    <div data-depth="1.25" data-base-z="54" class="hero-depth-layer hidden sm:flex items-center gap-3 absolute -bottom-5 -left-4 rounded-xl border border-indigo-400/25 bg-[#0D0F18]/92 backdrop-blur-xl px-3.5 py-2.5 shadow-[0_28px_54px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.22)]">
+                        <div class="flex items-center -space-x-1">
+                            <span class="w-4 h-4 rounded-full bg-black border border-white/25"></span>
+                            <span class="w-4 h-4 rounded-full bg-indigo-500 border border-white/25"></span>
+                            <span class="w-4 h-4 rounded-full bg-cyan-400 border border-white/25"></span>
+                        </div>
+                        <div class="text-[11px] font-medium text-slate-200">
+                            Obsidian Glass
+                        </div>
+                    </div>
+
+                </div>
             </div>
         </div>
     </section>
