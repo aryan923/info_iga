@@ -4381,48 +4381,53 @@ vec4 sampleDisk(vec3 pos, vec3 dir, float time) {
         sin(spinAngle) * r * 1.45
     );
 
-    float filaments = fbmDisk(sampleCoord * 1.75);
-    float rings = 0.65 + 0.35 * sin(r * 14.0 - time * 1.4 + filaments * 3.0);
-    float density = radialIn * radialOut * vertical * smoothstep(0.24, 0.85, filaments) * rings;
+    float filaments = fbmDisk(sampleCoord * 2.85);
+    float fineGrain = noise3(vec3(cos(spinAngle * 2.0) * r * 13.0, pos.y * 20.0, sin(spinAngle * 2.0) * r * 13.0));
+    float microSpecks = smoothstep(0.68, 0.95, noise3(vec3(r * 24.0, spinAngle * 10.0, pos.y * 26.0)));
+    float lanes = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(r * 22.0 - time * 1.15 + filaments * 4.2), 1.6);
 
-    // Relativistic Doppler beaming: left-approaching side glows cooler/brighter
+    float density = radialIn * radialOut * vertical *
+        (smoothstep(0.28, 0.88, filaments) * (0.45 + 0.72 * fineGrain) * lanes + microSpecks * 0.55);
+
+    // Relativistic Doppler beaming kept textured (avoids flat white blowout on approaching edge)
     vec3 tangentVel = normalize(vec3(-pos.z, 0.0, pos.x) + 1e-4);
     float doppler = dot(tangentVel, normalize(dir));
-    float beam = pow(clamp(1.0 - doppler * 0.52, 0.35, 1.85), 1.9);
+    float beam = pow(clamp(1.0 - doppler * 0.40, 0.45, 1.48), 1.35);
 
     // Gravitational pulse ripple on click
     float shock = 0.0;
     if (uPulse > 0.001) {
         float pulseRadius = mix(R_DISK_IN, R_DISK_OUT, 1.0 - uPulse);
-        shock = exp(-pow((r - pulseRadius) * 4.2, 2.0)) * uPulse * 0.9;
+        shock = exp(-pow((r - pulseRadius) * 4.5, 2.0)) * uPulse * 0.85;
     }
 
     float tNorm = clamp((r - R_DISK_IN) / (R_DISK_OUT - R_DISK_IN), 0.0, 1.0);
 
-    // Luxury Info IGA palette: icy silver-white inner photon core -> indigo/cyan mid -> muted amber-violet outer dust
-    vec3 innerCore = vec3(0.90, 0.95, 1.00);
-    vec3 midIndigo = vec3(0.42, 0.46, 0.98);
-    vec3 midCyan   = vec3(0.14, 0.78, 0.92);
-    vec3 outerWarm = vec3(0.78, 0.52, 0.28);
+    // Signature icy sapphire-blue horizon core -> electric indigo/cyan filaments -> deep violet-amber outer dust
+    vec3 innerCore = vec3(0.46, 0.82, 1.00);
+    vec3 midIndigo = vec3(0.25, 0.40, 0.98);
+    vec3 midCyan   = vec3(0.08, 0.76, 0.96);
+    vec3 outerDust = vec3(0.32, 0.36, 0.78);
 
-    vec3 col = mix(innerCore, mix(midIndigo, midCyan, clamp(0.5 + doppler * 0.5, 0.0, 1.0)), smoothstep(0.0, 0.42, tNorm));
-    col = mix(col, outerWarm, smoothstep(0.42, 1.0, tNorm) * 0.65);
-    col += vec3(0.45, 0.68, 1.0) * shock;
+    vec3 col = mix(innerCore, mix(midIndigo, midCyan, clamp(0.5 + doppler * 0.5, 0.0, 1.0)), smoothstep(0.0, 0.38, tNorm));
+    col = mix(col, outerDust, smoothstep(0.48, 1.0, tNorm) * 0.72);
+    col += vec3(0.58, 0.88, 1.0) * microSpecks * 0.65;
+    col += vec3(0.42, 0.72, 1.0) * shock;
 
-    float intensity = density * beam * (2.35 + uHover * 0.45) + shock * radialOut * vertical * 0.8;
-    return vec4(col * intensity, clamp(density * 1.4, 0.0, 1.0));
+    float intensity = density * beam * (2.05 + uHover * 0.42) + shock * radialOut * vertical * 0.75;
+    return vec4(col * intensity, clamp(density * 1.45, 0.0, 1.0));
 }
 
 vec3 sampleStars(vec3 dir) {
-    vec3 p = dir * 52.0;
+    vec3 p = dir * 56.0;
     vec3 cell = floor(p);
     vec3 f = fract(p) - 0.5;
     float rnd = hash31(cell);
-    if (rnd < 0.975) return vec3(0.0);
+    if (rnd < 0.968) return vec3(0.0);
     float d = length(f);
-    float spark = smoothstep(0.24, 0.02, d);
-    vec3 starTint = mix(vec3(0.75, 0.84, 1.0), vec3(0.98, 0.90, 0.78), fract(rnd * 37.0));
-    return starTint * spark * (0.28 + 0.55 * fract(rnd * 19.0));
+    float spark = smoothstep(0.22, 0.02, d);
+    vec3 starTint = mix(vec3(0.65, 0.82, 1.0), vec3(0.95, 0.90, 0.82), fract(rnd * 37.0));
+    return starTint * spark * (0.26 + 0.58 * fract(rnd * 19.0));
 }
 
 void main() {
@@ -4455,7 +4460,7 @@ void main() {
     float minR = 100.0;
     bool hitHorizon = false;
 
-    for (int i = 0; i < 80; i++) {
+    for (int i = 0; i < 88; i++) {
         float r = length(pos);
         minR = min(minR, r);
 
@@ -4471,17 +4476,17 @@ void main() {
         float r5 = r * r * r * r * r + 0.0005;
         vec3 accel = -1.5 * RS * h2 * pos / r5;
 
-        float stepLen = clamp(r * 0.075, 0.022, 0.22);
-        // Finer integration when crossing the equatorial accretion plane
-        if (abs(pos.y) < 0.22 && r < R_DISK_OUT) {
-            stepLen = min(stepLen, 0.042);
+        float stepLen = clamp(r * 0.072, 0.020, 0.22);
+        // Finer integration when crossing the equatorial accretion plane for crisp granular strands
+        if (abs(pos.y) < 0.20 && r < R_DISK_OUT) {
+            stepLen = min(stepLen, 0.032);
         }
 
         vec4 disk = sampleDisk(pos, dir, uTime);
         if (disk.a > 0.001) {
             float transmit = 1.0 - accumAlpha;
-            accumColor += disk.rgb * stepLen * 5.2 * transmit;
-            accumAlpha += disk.a * stepLen * 2.2 * transmit;
+            accumColor += disk.rgb * stepLen * 5.8 * transmit;
+            accumAlpha += disk.a * stepLen * 2.4 * transmit;
             if (accumAlpha > 0.98) break;
         }
 
@@ -4489,10 +4494,12 @@ void main() {
         pos += dir * stepLen;
     }
 
-    // Crisp relativistic photon ring tightly hugging the Schwarzschild shadow
-    float photonRing = exp(-pow((minR - (R_HORIZON + 0.14)) * 12.5, 2.0));
-    vec3 photonCol = mix(vec3(0.50, 0.62, 1.0), vec3(0.86, 0.95, 1.0), clamp(photonRing, 0.0, 1.0));
-    accumColor += photonCol * photonRing * (0.48 + uHover * 0.18 + uPulse * 0.35) * (1.0 - accumAlpha * 0.5);
+    // Crisp sapphire-blue relativistic photon ring + faint outer Einstein halo hugging the shadow
+    float photonRing = exp(-pow((minR - (R_HORIZON + 0.13)) * 15.0, 2.0));
+    float blueAura   = exp(-pow((minR - (R_HORIZON + 0.18)) * 7.5, 2.0));
+    float grainMod   = 0.84 + 0.32 * hash31(dir * 68.0 + uTime * 0.35);
+    vec3 photonCol   = mix(vec3(0.18, 0.46, 1.0), vec3(0.55, 0.86, 1.0), clamp(photonRing, 0.0, 1.0));
+    accumColor += photonCol * (photonRing * 0.72 + blueAura * 0.28) * grainMod * (1.0 + uHover * 0.28 + uPulse * 0.45) * (1.0 - accumAlpha * 0.42);
 
     // Distant lensed starfield only outside the black hole shadow
     if (!hitHorizon) {
