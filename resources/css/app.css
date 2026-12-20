@@ -150,14 +150,14 @@
   transform: translate(4px, -4px);
 }
 
-/* Progressive enhancement: #work stays a clean relative grid until JS mounts the desktop orbital pin */
+/* Progressive enhancement: #work stays a clean relative grid until JS mounts the desktop perimeter orbit */
 #work-pin-stage.is-orbital-active {
   height: 100vh;
+  position: relative;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding-top: 5.75rem;
-  padding-bottom: 1.75rem;
+  padding-top: 5.5rem;
+  padding-bottom: 1.5rem;
 }
 
 #work-pin-stage.is-orbital-active #orbit-counter-badge {
@@ -166,18 +166,37 @@
 
 #work-pin-stage.is-orbital-active #work-orbital-stage {
   display: block;
-  position: relative;
-  flex: 1 1 0%;
-  min-height: 0;
+  position: absolute;
+  inset: 0;
   margin: 0;
+  pointer-events: none;
 }
 
 #work-pin-stage.is-orbital-active .orbital-card {
   position: absolute;
   left: 50%;
   top: 50%;
-  width: clamp(310px, 26vw, 375px);
+  width: clamp(184px, 15.2vw, 214px);
   will-change: transform, opacity;
+}
+
+#work-pin-stage.is-orbital-active .orbital-frame {
+  padding: 0.375rem;
+  border-radius: 14px;
+}
+
+#work-pin-stage.is-orbital-active .orbital-card-index {
+  display: inline-block;
+}
+
+#work-pin-stage.is-orbital-active .orbital-card-metric,
+#work-pin-stage.is-orbital-active .orbital-card-tags {
+  display: none;
+}
+
+#work-pin-stage.is-orbital-active .orbital-card-title {
+  font-size: 0.875rem;
+  line-height: 1.25;
 }
 
 /* Custom animations */

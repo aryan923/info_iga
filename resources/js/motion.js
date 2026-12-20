@@ -11,9 +11,9 @@ function initSmoothScroll() {
     if (prefersReducedMotion()) return null;
 
     const lenis = new Lenis({
-        lerp: 0.09,
+        lerp: 0.068,
         smoothWheel: true,
-        wheelMultiplier: 0.95,
+        wheelMultiplier: 0.85,
     });
 
     lenis.on('scroll', ScrollTrigger.update);
