@@ -25,12 +25,14 @@ uniform vec2 uPointer;
 uniform float uHover;
 uniform float uPulse;
 uniform float uScale;
+uniform float uStarBoost;
+uniform float uZoomed;
 uniform float uGlobalAlpha;
 
 const float RS = 0.34;
 const float R_HORIZON = 0.39;
 const float R_DISK_IN = 0.64;
-const float R_DISK_OUT = 2.42;
+const float R_DISK_OUT = 2.45;
 
 float hash21(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -71,10 +73,10 @@ float noise3(vec3 x) {
 
 float fbmDisk(vec3 p) {
     float v = 0.0;
-    float a = 0.55;
+    float a = 0.54;
     for (int i = 0; i < 4; i++) {
         v += a * noise3(p);
-        p = p * 2.08 + vec3(1.7, 9.2, 4.3);
+        p = p * 2.06 + vec3(1.7, 9.2, 4.3);
         a *= 0.5;
     }
     return v;
@@ -106,14 +108,14 @@ vec4 sampleDisk(vec3 pos, vec3 dir, float time) {
     float r = length(pos.xz);
     if (r < R_DISK_IN || r > R_DISK_OUT) return vec4(0.0);
 
-    float radialIn = smoothstep(R_DISK_IN, R_DISK_IN + 0.24, r);
-    float radialOut = 1.0 - smoothstep(R_DISK_OUT - 0.85, R_DISK_OUT, r);
-    float thickness = mix(0.035, 0.085, (r - R_DISK_IN) / (R_DISK_OUT - R_DISK_IN));
+    float radialIn = smoothstep(R_DISK_IN, R_DISK_IN + 0.26, r);
+    float radialOut = 1.0 - smoothstep(R_DISK_OUT - 0.90, R_DISK_OUT, r);
+    float thickness = mix(0.052, 0.095, (r - R_DISK_IN) / (R_DISK_OUT - R_DISK_IN));
     float vertical = exp(-(pos.y * pos.y) / (thickness * thickness));
     if (vertical < 0.01) return vec4(0.0);
 
     float angle = atan(pos.z, pos.x);
-    float omega = 1.35 / pow(max(r, 0.45), 1.05);
+    float omega = 1.25 / pow(max(r, 0.45), 1.05);
     float spinAngle = angle + time * omega + 1.8 / max(r, 0.45);
 
     vec3 sampleCoord = vec3(
@@ -122,50 +124,68 @@ vec4 sampleDisk(vec3 pos, vec3 dir, float time) {
         sin(spinAngle) * r * 1.45
     );
 
-    float filaments = fbmDisk(sampleCoord * 2.85);
-    float fineGrain = noise3(vec3(cos(spinAngle * 2.0) * r * 13.0, pos.y * 20.0, sin(spinAngle * 2.0) * r * 13.0));
-    float microSpecks = smoothstep(0.68, 0.95, noise3(vec3(r * 24.0, spinAngle * 10.0, pos.y * 26.0)));
-    float lanes = 0.42 + 0.58 * pow(0.5 + 0.5 * sin(r * 22.0 - time * 1.15 + filaments * 4.2), 1.6);
+    float filaments = fbmDisk(sampleCoord * 2.65);
+    float fineGrain = noise3(vec3(cos(spinAngle * 2.0) * r * 11.0, pos.y * 16.0, sin(spinAngle * 2.0) * r * 11.0));
+    float microSpecks = smoothstep(0.72, 0.96, noise3(vec3(r * 22.0, spinAngle * 9.0, pos.y * 22.0)));
+    float lanes = 0.48 + 0.52 * pow(0.5 + 0.5 * sin(r * 19.0 - time * 1.05 + filaments * 3.8), 1.5);
 
     float density = radialIn * radialOut * vertical *
-        (smoothstep(0.28, 0.88, filaments) * (0.45 + 0.72 * fineGrain) * lanes + microSpecks * 0.55);
+        (smoothstep(0.28, 0.88, filaments) * (0.48 + 0.62 * fineGrain) * lanes + microSpecks * 0.42);
 
     vec3 tangentVel = normalize(vec3(-pos.z, 0.0, pos.x) + 1e-4);
     float doppler = dot(tangentVel, normalize(dir));
-    float beam = pow(clamp(1.0 - doppler * 0.40, 0.45, 1.48), 1.35);
+    float beam = pow(clamp(1.0 - doppler * 0.36, 0.48, 1.42), 1.3);
 
     float shock = 0.0;
     if (uPulse > 0.001) {
         float pulseRadius = mix(R_DISK_IN, R_DISK_OUT, 1.0 - uPulse);
-        shock = exp(-pow((r - pulseRadius) * 4.5, 2.0)) * uPulse * 0.85;
+        shock = exp(-pow((r - pulseRadius) * 4.5, 2.0)) * uPulse * 0.8;
     }
 
     float tNorm = clamp((r - R_DISK_IN) / (R_DISK_OUT - R_DISK_IN), 0.0, 1.0);
 
     vec3 innerCore = vec3(0.46, 0.82, 1.00);
-    vec3 midIndigo = vec3(0.25, 0.40, 0.98);
-    vec3 midCyan   = vec3(0.08, 0.76, 0.96);
-    vec3 outerDust = vec3(0.32, 0.36, 0.78);
+    vec3 midIndigo = vec3(0.24, 0.42, 0.98);
+    vec3 midCyan   = vec3(0.08, 0.74, 0.95);
+    vec3 outerDust = vec3(0.24, 0.30, 0.70);
 
     vec3 col = mix(innerCore, mix(midIndigo, midCyan, clamp(0.5 + doppler * 0.5, 0.0, 1.0)), smoothstep(0.0, 0.38, tNorm));
-    col = mix(col, outerDust, smoothstep(0.48, 1.0, tNorm) * 0.72);
-    col += vec3(0.58, 0.88, 1.0) * microSpecks * 0.65;
+    col = mix(col, outerDust, smoothstep(0.48, 1.0, tNorm) * 0.76);
+    col += vec3(0.55, 0.86, 1.0) * microSpecks * 0.55;
     col += vec3(0.42, 0.72, 1.0) * shock;
 
-    float intensity = density * beam * (2.05 + uHover * 0.42) + shock * radialOut * vertical * 0.75;
-    return vec4(col * intensity, clamp(density * 1.45, 0.0, 1.0));
+    // Calm intensity slightly when zoomed full-stage so foreground cards read crisply
+    float stageAtten = mix(1.0, 0.74, uZoomed);
+    float intensity = density * beam * (1.95 + uHover * 0.38) * stageAtten + shock * radialOut * vertical * 0.75;
+    return vec4(col * intensity, clamp(density * 1.35, 0.0, 1.0));
 }
 
-vec3 sampleStars(vec3 dir) {
-    vec3 p = dir * 56.0;
-    vec3 cell = floor(p);
-    vec3 f = fract(p) - 0.5;
-    float rnd = hash31(cell);
-    if (rnd < 0.968) return vec3(0.0);
-    float d = length(f);
-    float spark = smoothstep(0.22, 0.02, d);
-    vec3 starTint = mix(vec3(0.65, 0.82, 1.0), vec3(0.95, 0.90, 0.82), fract(rnd * 37.0));
-    return starTint * spark * (0.26 + 0.58 * fract(rnd * 19.0));
+vec3 sampleCosmicField(vec3 dir, float boost) {
+    vec3 p1 = dir * 54.0;
+    vec3 cell1 = floor(p1);
+    vec3 f1 = fract(p1) - 0.5;
+    float rnd1 = hash31(cell1);
+    vec3 col = vec3(0.0);
+
+    if (rnd1 > 0.964) {
+        float spark = smoothstep(0.20, 0.02, length(f1));
+        vec3 starTint = mix(vec3(0.65, 0.82, 1.0), vec3(0.95, 0.90, 0.82), fract(rnd1 * 37.0));
+        col += starTint * spark * (0.28 + 0.58 * fract(rnd1 * 19.0)) * boost;
+    }
+
+    // Finer deep-field cosmic dust stars revealed during empty-space flight
+    if (boost > 1.05) {
+        vec3 p2 = dir * 92.0;
+        vec3 cell2 = floor(p2);
+        vec3 f2 = fract(p2) - 0.5;
+        float rnd2 = hash31(cell2 + 13.7);
+        if (rnd2 > 0.972) {
+            float spark2 = smoothstep(0.18, 0.02, length(f2));
+            col += vec3(0.55, 0.76, 1.0) * spark2 * 0.38 * (boost - 1.0);
+        }
+    }
+
+    return col;
 }
 
 void main() {
@@ -178,19 +198,19 @@ void main() {
     vec2 centeredUv = vUv - uCenter;
     vec2 p = vec2(centeredUv.x * aspect, centeredUv.y) * 2.0 * uScale;
 
-    // Early bailout in full-viewport mode saves ~75% fragment shader work outside disk halo
-    float localRadius = length(p) / 1.15;
-    float vignette = 1.0 - smoothstep(0.74, 1.08, localRadius);
+    // Wide soft vignette in cosmic zoom mode so distant stars fill empty space cleanly
+    float localRadius = length(p) / mix(1.16, 1.85, uZoomed);
+    float vignette = 1.0 - smoothstep(0.72, 1.06, localRadius);
     if (vignette <= 0.001) {
         gl_FragColor = vec4(0.0);
         return;
     }
 
-    mat3 viewRot = rotY(uTilt.x) * rotX(uTilt.y) * rotZ(-0.18 + uPointer.x * 0.05);
+    mat3 viewRot = rotY(uTilt.x) * rotX(uTilt.y) * rotZ(-0.14 * (1.0 - uZoomed * 0.65) + uPointer.x * 0.04);
     vec3 ro = viewRot * vec3(0.0, 0.0, -5.6);
     vec3 rd = normalize(viewRot * normalize(vec3(p * 0.43, 1.0)));
 
-    float jitter = hash21(gl_FragCoord.xy + fract(uTime) * 17.0) * 0.032;
+    float jitter = hash21(gl_FragCoord.xy + fract(uTime) * 11.0) * 0.036;
     vec3 pos = ro + rd * jitter;
     vec3 dir = rd;
     vec3 h = cross(pos, dir);
@@ -201,7 +221,7 @@ void main() {
     float minR = 100.0;
     bool hitHorizon = false;
 
-    for (int i = 0; i < 88; i++) {
+    for (int i = 0; i < 96; i++) {
         float r = length(pos);
         minR = min(minR, r);
 
@@ -216,16 +236,14 @@ void main() {
         float r5 = r * r * r * r * r + 0.0005;
         vec3 accel = -1.5 * RS * h2 * pos / r5;
 
-        float stepLen = clamp(r * 0.072, 0.020, 0.22);
-        if (abs(pos.y) < 0.20 && r < R_DISK_OUT) {
-            stepLen = min(stepLen, 0.032);
-        }
+        // Smooth continuous step length (no conditional cliff at y=0.20, eliminating horizontal contour ripples)
+        float stepLen = clamp(r * 0.038, 0.022, 0.13);
 
         vec4 disk = sampleDisk(pos, dir, uTime);
         if (disk.a > 0.001) {
             float transmit = 1.0 - accumAlpha;
-            accumColor += disk.rgb * stepLen * 5.8 * transmit;
-            accumAlpha += disk.a * stepLen * 2.4 * transmit;
+            accumColor += disk.rgb * stepLen * 4.4 * transmit;
+            accumAlpha += disk.a * stepLen * 1.9 * transmit;
             if (accumAlpha > 0.98) break;
         }
 
@@ -233,23 +251,24 @@ void main() {
         pos += dir * stepLen;
     }
 
-    float photonRing = exp(-pow((minR - (R_HORIZON + 0.13)) * 15.0, 2.0));
-    float blueAura   = exp(-pow((minR - (R_HORIZON + 0.18)) * 7.5, 2.0));
-    float grainMod   = 0.84 + 0.32 * hash31(dir * 68.0 + uTime * 0.35);
-    vec3 photonCol   = mix(vec3(0.18, 0.46, 1.0), vec3(0.55, 0.86, 1.0), clamp(photonRing, 0.0, 1.0));
-    accumColor += photonCol * (photonRing * 0.72 + blueAura * 0.28) * grainMod * (1.0 + uHover * 0.28 + uPulse * 0.45) * (1.0 - accumAlpha * 0.42);
+    // Silky dual sapphire-blue photon ring without harsh pixel grain aliasing
+    float photonRing = exp(-pow((minR - (R_HORIZON + 0.13)) * 16.0, 2.0));
+    float blueAura   = exp(-pow((minR - (R_HORIZON + 0.19)) * 6.5, 2.0));
+    vec3 photonCol   = mix(vec3(0.16, 0.44, 1.0), vec3(0.56, 0.88, 1.0), clamp(photonRing, 0.0, 1.0));
+    float rimAtten   = mix(1.0, 0.82, uZoomed);
+    accumColor += photonCol * (photonRing * 0.68 + blueAura * 0.26) * rimAtten * (1.0 + uHover * 0.25 + uPulse * 0.45) * (1.0 - accumAlpha * 0.45);
 
     if (!hitHorizon) {
-        vec3 stars = sampleStars(dir);
+        vec3 stars = sampleCosmicField(dir, uStarBoost);
         accumColor += stars * (1.0 - accumAlpha) * smoothstep(R_HORIZON + 0.05, R_HORIZON + 0.35, minR);
     }
 
-    vec3 finalRgb = acesFilm(accumColor * 1.15);
+    vec3 finalRgb = acesFilm(accumColor * 1.12);
     float luma = dot(finalRgb, vec3(0.299, 0.587, 0.114));
-    float finalAlpha = clamp(max(accumAlpha, smoothstep(0.015, 0.28, luma)) * vignette, 0.0, 1.0) * uGlobalAlpha;
+    float finalAlpha = clamp(max(accumAlpha, smoothstep(0.012, 0.26, luma)) * vignette, 0.0, 1.0) * uGlobalAlpha;
 
     if (hitHorizon) {
-        finalAlpha = max(finalAlpha, 0.95 * vignette * uGlobalAlpha);
+        finalAlpha = max(finalAlpha, 0.96 * vignette * uGlobalAlpha);
     }
 
     gl_FragColor = vec4(finalRgb * vignette * uGlobalAlpha, finalAlpha);
@@ -258,11 +277,15 @@ void main() {
 
 function initCosmicJourney() {
     const canvas = document.getElementById('cosmic-blackhole');
-    const heroSection = document.getElementById('hero-section');
+    const journeySection = document.getElementById('cosmic-journey');
+    const heroCopyWrap = document.getElementById('hero-copy-wrap');
+    const heroStackWrap = document.getElementById('hero-stack-wrap');
     const anchor = document.getElementById('hero-blackhole-anchor');
-    const workSection = document.getElementById('work');
-    const workPinStage = document.getElementById('work-pin-stage');
+    const workLayer = document.getElementById('work');
+    const workHeader = document.getElementById('work-header');
+    const workFooterHint = document.getElementById('work-footer-hint');
     const orbitalStage = document.getElementById('work-orbital-stage');
+    const capabilitiesSection = document.getElementById('capabilities');
     const orbitCards = Array.from(document.querySelectorAll('[data-orbit-card]'));
     const orbitNavBtns = Array.from(document.querySelectorAll('[data-orbit-jump]'));
     const orbitCounter = document.getElementById('orbit-active-index');
@@ -285,7 +308,7 @@ function initCosmicJourney() {
     }
 
     const updatePixelRatio = () => {
-        const cap = window.innerWidth > 1440 ? 1.15 : 1.25;
+        const cap = window.innerWidth > 1440 ? 1.25 : 1.4;
         renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, cap));
     };
     updatePixelRatio();
@@ -301,7 +324,9 @@ function initCosmicJourney() {
         uPointer: { value: new THREE.Vector2(0, 0) },
         uHover: { value: 0 },
         uPulse: { value: 0 },
-        uScale: { value: 1.9 },
+        uScale: { value: 1.95 },
+        uStarBoost: { value: 1.0 },
+        uZoomed: { value: 0.0 },
         uGlobalAlpha: { value: 1.0 },
     };
 
@@ -316,9 +341,6 @@ function initCosmicJourney() {
 
     scene.add(new THREE.Mesh(new THREE.PlaneGeometry(2, 2), material));
 
-    const capabilitiesSection = document.getElementById('capabilities');
-
-    // Measure Hero anchor coordinates cleanly at scrollY = 0
     function computeRestHeroState() {
         const vw = window.innerWidth || 1440;
         const vh = window.innerHeight || 900;
@@ -337,14 +359,13 @@ function initCosmicJourney() {
     }
     let restHeroState = computeRestHeroState();
 
-    // Shared Scroll Choreography State
-    const scrollState = {
-        zoomProgress: 0,   // 0 = Hero, 1 = Expanded centered in #work
-        orbitProgress: 0,  // 0..1 rotating across 4 projects
-        exitProgress: 0,   // 0 = active, 1 = warped past camera into Capabilities
+    // Unified single-scene timeline state driven directly by ScrollTrigger (no competing lerp lag)
+    const sceneState = {
+        zoomProgress: 0,    // 0 -> 1 during empty cosmic space transition
+        orbitProgress: 0,   // 0 -> 1 rotating 4 projects in settled stage
+        sceneFadeOut: 0,    // 0 -> 1 clean exit fade at end of #cosmic-journey
     };
 
-    // --- Orbital Project Carousel Layout Engine (Desktop Only) ---
     let activeCardIndex = 0;
 
     function updateOrbitUI(activeIdx) {
@@ -368,49 +389,49 @@ function initCosmicJourney() {
                 card.style.transform = '';
                 card.style.opacity = '';
                 card.style.zIndex = '';
-                card.style.filter = '';
+                card.style.pointerEvents = '';
             });
             return;
         }
 
         const stageW = orbitalStage.clientWidth || 1100;
-        const stageH = orbitalStage.clientHeight || 560;
-        const rx = Math.min(stageW * 0.34, 420);
-        const ry = Math.min(stageH * 0.14, 92);
+        const rx = Math.min(stageW * 0.33, 395);
 
         let bestFront = -2;
         let bestIdx = 0;
 
         orbitCards.forEach((card, i) => {
-            // 4 cards placed 90deg apart; sweeping progress 0..1 brings index 0 -> 1 -> 2 -> 3 to front (theta = 0)
             const theta = (i * Math.PI * 0.5) - progress * (Math.PI * 1.5);
             const sinT = Math.sin(theta);
             const cosT = Math.cos(theta);
-
-            // Match the black hole's subtle -0.18 Z-roll inclination
-            const x = sinT * rx;
-            const y = -cosT * ry + sinT * 22 + 12;
-            const tFront = (cosT + 1) * 0.5; // 0 = back, 1 = front
 
             if (cosT > bestFront) {
                 bestFront = cosT;
                 bestIdx = i;
             }
 
-            const scale = 0.58 + Math.pow(tFront, 1.45) * 0.46;
-            const opacity = 0.24 + Math.pow(tFront, 1.65) * 0.76;
-            const zIndex = Math.round(10 + tFront * 30);
+            // Smoothly vanish behind the event horizon (cosT <= -0.50) so NO back card peeks under front card!
+            const sideVis = THREE.MathUtils.smoothstep(cosT, -0.50, 0.02);
+            const frontVis = THREE.MathUtils.smoothstep(cosT, 0.02, 0.94);
+
+            const x = sinT * rx;
+            // Lower-arc focus: front spotlight sits at y = +74px so the sapphire-blue upper arch shines cleanly above
+            const y = 74 - (1.0 - cosT) * 44;
+            const scale = 0.52 + sideVis * 0.18 + frontVis * 0.28;
+            const opacity = sideVis * (0.52 + 0.48 * frontVis);
+            const zIndex = Math.round(10 + ((cosT + 1) * 0.5) * 30);
 
             card.style.transform = `translate(-50%, -50%) translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
             card.style.opacity = opacity.toFixed(3);
             card.style.zIndex = String(zIndex);
+            card.style.pointerEvents = opacity > 0.15 ? 'auto' : 'none';
 
             const frame = card.querySelector('[data-orbit-frame]');
             if (frame) {
-                const isFocused = tFront > 0.88;
-                frame.classList.toggle('border-indigo-400/45', isFocused);
+                const isFocused = frontVis > 0.82;
+                frame.classList.toggle('border-indigo-400/50', isFocused);
                 frame.classList.toggle('border-white/[0.09]', !isFocused);
-                frame.classList.toggle('shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(56,189,248,0.16)]', isFocused);
+                frame.classList.toggle('shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_38px_rgba(56,189,248,0.16)]', isFocused);
             }
         });
 
@@ -420,60 +441,123 @@ function initCosmicJourney() {
         }
     }
 
-    // Build GSAP ScrollTrigger choreography
-    let workPinTrigger = null;
+    let journeyTrigger = null;
 
-    function setupScrollChoreography() {
+    function setupUnifiedJourney() {
         ScrollTrigger.getAll().forEach((t) => {
             if (t.vars?.id?.startsWith('cosmic-')) t.kill();
         });
-        workPinTrigger = null;
+        journeyTrigger = null;
 
-        if (!heroSection || !workSection) return;
-
-        // Phase 1: Hero -> Work expansion & centering
-        gsap.to(scrollState, {
-            zoomProgress: 1,
-            ease: 'none',
-            scrollTrigger: {
-                id: 'cosmic-zoom',
-                trigger: heroSection,
-                start: 'top top',
-                endTrigger: workSection,
-                end: 'top top',
-                scrub: 0.75,
-            },
+        // Clear any inline opacity/transforms when switching modes
+        [heroCopyWrap, heroStackWrap, workLayer, workHeader, workFooterHint].forEach((el) => {
+            if (el) {
+                el.style.opacity = '';
+                el.style.transform = '';
+                el.style.pointerEvents = '';
+            }
         });
 
-        if (isDesktopViewport() && !prefersReducedMotion && workPinStage) {
-            // Phase 2: Pinned Keplerian Orbital Carousel inside #work
-            workPinTrigger = ScrollTrigger.create({
-                id: 'cosmic-orbit-pin',
-                trigger: workPinStage,
-                start: 'top top',
-                end: '+=2400',
-                pin: true,
-                scrub: 0.85,
-                anticipatePin: 1,
-                onUpdate: (self) => {
-                    scrollState.orbitProgress = self.progress;
-                    layoutOrbitalCards(self.progress);
+        if (!journeySection || !workLayer) return;
+
+        if (isDesktopViewport() && !prefersReducedMotion) {
+            // Single pinned continuous scene: Hero -> Empty Space Expansion -> Settled Work Orbit -> Exit
+            const tl = gsap.timeline({
+                scrollTrigger: {
+                    id: 'cosmic-journey-pin',
+                    trigger: journeySection,
+                    start: 'top top',
+                    end: '+=3400',
+                    pin: true,
+                    scrub: 0.55,
+                    anticipatePin: 1,
+                    onUpdate: (self) => {
+                        if (workLayer) {
+                            workLayer.style.pointerEvents = self.progress > 0.28 && self.progress < 0.96 ? 'auto' : 'none';
+                        }
+                        if (heroCopyWrap) {
+                            heroCopyWrap.style.pointerEvents = self.progress < 0.14 ? 'auto' : 'none';
+                        }
+                        if (heroStackWrap) {
+                            heroStackWrap.style.pointerEvents = self.progress < 0.14 ? 'auto' : 'none';
+                        }
+                        if (anchor) {
+                            anchor.style.pointerEvents = self.progress < 0.18 ? 'auto' : 'none';
+                        }
+                    },
                 },
             });
+
+            journeyTrigger = tl.scrollTrigger;
+
+            // Beat 1 (0.00 -> 0.15): Hero copy & stack strip clear cleanly BEFORE black hole expands
+            if (heroCopyWrap) {
+                tl.to(heroCopyWrap, { opacity: 0, y: -44, ease: 'power2.inOut', duration: 0.15 }, 0.0);
+            }
+            if (heroStackWrap) {
+                tl.to(heroStackWrap, { opacity: 0, y: -24, ease: 'power2.inOut', duration: 0.12 }, 0.0);
+            }
+
+            // Beat 2 (0.08 -> 0.30): Empty cosmic space glide & radial zoom to screen center
+            tl.to(sceneState, { zoomProgress: 1, ease: 'power2.inOut', duration: 0.22 }, 0.08);
+
+            // Beat 3 (0.28 -> 0.37): Featured Work fades smoothly in AFTER space transition settles
+            if (workLayer) {
+                tl.fromTo(
+                    workLayer,
+                    { opacity: 0, y: 20 },
+                    { opacity: 1, y: 0, ease: 'power2.out', duration: 0.09 },
+                    0.28
+                );
+            }
+
+            // Beat 4 (0.37 -> 0.91): Smooth Keplerian orbit across 4 featured projects
+            tl.to(
+                sceneState,
+                {
+                    orbitProgress: 1,
+                    ease: 'none',
+                    duration: 0.54,
+                    onUpdate: () => layoutOrbitalCards(sceneState.orbitProgress),
+                },
+                0.37
+            );
+
+            // Beat 5 (0.91 -> 1.00): Gentle fade out into #000000 before unpinning to #capabilities
+            if (workLayer) {
+                tl.to(workLayer, { opacity: 0, y: -16, ease: 'power2.in', duration: 0.08 }, 0.92);
+            }
+            tl.to(sceneState, { sceneFadeOut: 1, ease: 'power2.in', duration: 0.09 }, 0.91);
+
+            layoutOrbitalCards(0);
         } else {
+            // Mobile / Reduced Motion: clean stacked vertical flow with gentle fade before #capabilities
+            if (workLayer) workLayer.style.opacity = '1';
             layoutOrbitalCards(0);
         }
 
         ScrollTrigger.refresh();
     }
 
-    // Click HUD pill or recessed side card to rotate smoothly to that project
+    // Scroll cleanly to any project slot inside the pinned timeline (or smooth scroll to #work on click)
     function scrollToOrbitIndex(idx) {
-        if (!workPinTrigger) return;
-        const targetProgress = idx / Math.max(orbitCards.length - 1, 1);
-        const targetY = workPinTrigger.start + (workPinTrigger.end - workPinTrigger.start) * targetProgress;
+        if (!journeyTrigger) return;
+        const progressStart = 0.37;
+        const progressEnd = 0.91;
+        const targetProgress = progressStart + (idx / Math.max(orbitCards.length - 1, 1)) * (progressEnd - progressStart);
+        const targetY = journeyTrigger.start + (journeyTrigger.end - journeyTrigger.start) * targetProgress;
         window.scrollTo({ top: targetY, behavior: 'smooth' });
     }
+
+    // Handle clicking Hero "Explore Work" link so it glides smoothly straight to Project 1 settled view
+    document.querySelectorAll('a[href="#work"]').forEach((link) => {
+        link.addEventListener('click', (e) => {
+            if (journeyTrigger && isDesktopViewport() && !prefersReducedMotion) {
+                e.preventDefault();
+                scrollToOrbitIndex(0);
+            }
+        });
+    });
 
     orbitNavBtns.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -505,26 +589,26 @@ function initCosmicJourney() {
         const nowDesktop = isDesktopViewport();
         if (nowDesktop !== lastIsDesktop) {
             lastIsDesktop = nowDesktop;
-            scrollState.orbitProgress = 0;
-            scrollState.exitProgress = 0;
-            setupScrollChoreography();
+            sceneState.zoomProgress = 0;
+            sceneState.orbitProgress = 0;
+            sceneState.sceneFadeOut = 0;
+            setupUnifiedJourney();
         }
 
-        layoutOrbitalCards(scrollState.orbitProgress);
+        layoutOrbitalCards(sceneState.orbitProgress);
         ScrollTrigger.refresh();
         restHeroState = computeRestHeroState();
     }
 
-    setupScrollChoreography();
+    setupUnifiedJourney();
     resize();
     window.addEventListener('resize', resize);
 
-    // Re-measure anchor after hero GSAP entrance settle (~900ms)
     setTimeout(() => {
         restHeroState = computeRestHeroState();
     }, 900);
 
-    // Interactive cursor tilt, click pulse & drag-to-orbit on Hero anchor
+    // Interactive cursor tilt, click pulse & drag-to-orbit
     const pointer = { nx: 0, ny: 0, hovered: false };
     let isDragging = false;
     let prevX = 0;
@@ -537,16 +621,12 @@ function initCosmicJourney() {
     let pulseIntensity = 0;
 
     if (anchor) {
-        anchor.addEventListener('pointerenter', () => {
-            pointer.hovered = true;
-        });
-
+        anchor.addEventListener('pointerenter', () => { pointer.hovered = true; });
         anchor.addEventListener('pointerleave', () => {
             pointer.hovered = false;
             isDragging = false;
             anchor.classList.remove('cursor-grabbing');
         });
-
         anchor.addEventListener('pointerdown', (e) => {
             isDragging = true;
             prevX = e.clientX;
@@ -586,19 +666,16 @@ function initCosmicJourney() {
     function animate(now = performance.now()) {
         requestAnimationFrame(animate);
 
-        // Phase 3 deterministic exit fade driven by #capabilities entering viewport
-        let ep = 0;
+        // Compute clean exit visibility on both desktop (timeline end) and mobile (#capabilities top)
+        let exitFade = sceneState.sceneFadeOut;
         if (capabilitiesSection) {
             const vh = window.innerHeight || 900;
             const capTop = capabilitiesSection.getBoundingClientRect().top;
-            ep = THREE.MathUtils.clamp((vh * 0.96 - capTop) / (vh * 0.48), 0, 1);
+            const domExit = THREE.MathUtils.clamp((vh * 0.98 - capTop) / (vh * 0.42), 0, 1);
+            exitFade = Math.max(exitFade, domExit);
         }
-        scrollState.exitProgress = ep;
 
-        // Skip GPU raymarching completely when scrolled past #work into lower sections
-        const zp = scrollState.zoomProgress;
-        const op = scrollState.orbitProgress;
-        const alpha = 1.0 - THREE.MathUtils.smoothstep(ep, 0.0, 0.95);
+        const alpha = 1.0 - THREE.MathUtils.smoothstep(exitFade, 0.0, 0.95);
         if (alpha <= 0.004) {
             if (uniforms.uGlobalAlpha.value > 0) {
                 uniforms.uGlobalAlpha.value = 0;
@@ -627,35 +704,36 @@ function initCosmicJourney() {
             dragVelY *= 0.92;
         }
 
-        // Compute interpolated center, zoom scale, and inclination across Hero -> Work -> Exit
+        const zp = sceneState.zoomProgress;
+        const op = sceneState.orbitProgress;
         const heroState = restHeroState;
-        const zoomEase = THREE.MathUtils.smoothstep(zp, 0.0, 1.0);
-        const exitEase = THREE.MathUtils.smoothstep(ep, 0.0, 1.0);
 
-        const targetCenterX = THREE.MathUtils.lerp(heroState.cx, 0.5, zoomEase);
-        const targetCenterY = THREE.MathUtils.lerp(heroState.cy, isDesktopViewport() ? 0.43 : 0.62, zoomEase);
+        // Track scroll timeline cleanly with zero sluggish chase lag
+        const centerX = THREE.MathUtils.lerp(heroState.cx, 0.50, zp);
+        const centerY = THREE.MathUtils.lerp(heroState.cy, isDesktopViewport() ? 0.49 : 0.62, zp);
 
-        const workScale = isDesktopViewport() ? 0.86 - op * 0.06 : 1.15;
-        const exitScale = workScale * (1.0 - exitEase * 0.45);
-        const targetScale = THREE.MathUtils.lerp(heroState.scale, exitScale, zoomEase);
+        // Refined expanded scale (1.06 keeps the blue horizon arch + singularity cleanly balanced behind cards)
+        const targetZoomScale = isDesktopViewport() ? 1.06 - op * 0.06 : 1.24;
+        const scale = THREE.MathUtils.lerp(heroState.scale, targetZoomScale, zp) * (1.0 - exitFade * 0.35);
 
-        const scrollOrbitYaw = op * 0.72;
-        const scrollPitch = zoomEase * (isDesktopViewport() ? 0.22 : 0.12);
+        const scrollOrbitYaw = op * 0.68;
+        const scrollPitch = zp * (isDesktopViewport() ? 0.16 : 0.10);
 
-        const targetYaw = manualYaw + pointer.nx * 0.24 + Math.sin(elapsed * 0.28) * 0.05 + scrollOrbitYaw;
+        const targetYaw = manualYaw + pointer.nx * 0.22 * (1.0 - zp * 0.5) + Math.sin(elapsed * 0.28) * 0.05 + scrollOrbitYaw;
         const targetPitch = THREE.MathUtils.clamp(
-            manualPitch - pointer.ny * 0.14 + Math.cos(elapsed * 0.34) * 0.025 + scrollPitch,
+            manualPitch - pointer.ny * 0.12 * (1.0 - zp * 0.5) + Math.cos(elapsed * 0.34) * 0.02 + scrollPitch,
             -0.85,
             0.85
         );
 
         uniforms.uTime.value = elapsed;
-        uniforms.uCenter.value.x = THREE.MathUtils.lerp(uniforms.uCenter.value.x, targetCenterX, 0.14);
-        uniforms.uCenter.value.y = THREE.MathUtils.lerp(uniforms.uCenter.value.y, targetCenterY, 0.14);
-        uniforms.uScale.value = THREE.MathUtils.lerp(uniforms.uScale.value, targetScale, 0.14);
+        uniforms.uCenter.value.set(centerX, centerY);
+        uniforms.uScale.value = scale;
+        uniforms.uZoomed.value = zp;
+        uniforms.uStarBoost.value = 1.0 + zp * 1.15;
         uniforms.uGlobalAlpha.value = alpha;
-        uniforms.uTilt.value.x = THREE.MathUtils.lerp(uniforms.uTilt.value.x, targetYaw, 0.09);
-        uniforms.uTilt.value.y = THREE.MathUtils.lerp(uniforms.uTilt.value.y, targetPitch, 0.09);
+        uniforms.uTilt.value.x = THREE.MathUtils.lerp(uniforms.uTilt.value.x, targetYaw, 0.12);
+        uniforms.uTilt.value.y = THREE.MathUtils.lerp(uniforms.uTilt.value.y, targetPitch, 0.12);
         uniforms.uPointer.value.x = THREE.MathUtils.lerp(uniforms.uPointer.value.x, pointer.nx, 0.08);
         uniforms.uPointer.value.y = THREE.MathUtils.lerp(uniforms.uPointer.value.y, pointer.ny, 0.08);
         uniforms.uHover.value = hoverBoost;
@@ -664,7 +742,6 @@ function initCosmicJourney() {
         renderer.render(scene, camera);
     }
 
-    // Initialize immediately at hero rest state so frame 1 is perfectly positioned
     uniforms.uCenter.value.set(restHeroState.cx, restHeroState.cy);
     uniforms.uScale.value = restHeroState.scale;
     updateOrbitUI(0);

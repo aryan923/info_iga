@@ -8,81 +8,83 @@
 
 <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
-    <!-- 1. HERO SECTION + INTEGRATED STACK STRIP -->
-    <section id="hero-section" class="min-h-[calc(100svh-6rem)] flex flex-col justify-between gap-8 pt-2 pb-6">
-        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            <!-- Left Copy -->
-            <div class="lg:col-span-6 space-y-5 lg:-mt-4">
-                <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
-                    Websites built to explain, move, and convert.
-                </h1>
+    <!-- 1 & 2. UNIFIED COSMIC JOURNEY (Hero -> Empty Space Black Hole Expansion -> Orbital Projects) -->
+    <section id="cosmic-journey" class="relative -mt-24 md:-mt-28 md:h-screen">
 
-                <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg max-w-lg leading-relaxed">
-                    We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
-                </p>
+        <!-- HERO LAYER -->
+        <div id="hero-section" class="relative md:absolute md:inset-0 z-20 min-h-svh md:h-full flex flex-col justify-between gap-8 pt-24 md:pt-28 pb-6">
+            <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+                <!-- Left Copy -->
+                <div id="hero-copy-wrap" class="lg:col-span-6 space-y-5 lg:-mt-4">
+                    <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
+                        Websites built to explain, move, and convert.
+                    </h1>
 
-                <div data-reveal="hero" class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="/contact" class="px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
-                        Start a Project
-                    </a>
-                    <a href="#work" class="glass-pill px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
-                        <span>Explore Work</span>
-                        <span class="text-slate-400">&rarr;</span>
-                    </a>
+                    <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg max-w-lg leading-relaxed">
+                        We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
+                    </p>
+
+                    <div data-reveal="hero" class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="/contact" class="px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                            Start a Project
+                        </a>
+                        <a href="#work" class="glass-pill px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
+                            <span>Explore Work</span>
+                            <span class="text-slate-400">&rarr;</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Anchor for Fixed Black Hole Shader -->
+                <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
+                    <div id="hero-blackhole-anchor" aria-label="Interactive black hole visual" class="relative w-full h-[270px] sm:h-[380px] lg:h-[490px] cursor-grab select-none flex items-center justify-center">
+                        <div class="w-3/4 h-3/4 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.08)_0%,rgba(99,102,241,0.05)_48%,transparent_72%)] blur-2xl pointer-events-none"></div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Interactive Anchor for Fixed Black Hole Shader -->
-            <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-                <div id="hero-blackhole-anchor" aria-label="Interactive black hole visual" class="relative w-full h-[270px] sm:h-[380px] lg:h-[490px] cursor-grab select-none flex items-center justify-center">
-                    <div class="w-3/4 h-3/4 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.08)_0%,rgba(99,102,241,0.05)_48%,transparent_72%)] blur-2xl pointer-events-none"></div>
+            <!-- Integrated Core Stack Footer inside Hero Viewport -->
+            <div id="hero-stack-wrap" class="relative py-5 border-t border-white/[0.07]">
+                <span class="hidden md:block absolute -top-2.5 left-0 font-mono text-xs text-slate-600 select-none">+</span>
+                <span class="hidden md:block absolute -top-2.5 right-0 font-mono text-xs text-slate-600 select-none">+</span>
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <span class="text-xs text-slate-500 uppercase tracking-widest shrink-0">
+                        Built with modern tools
+                    </span>
+                    <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-mono text-slate-400">
+                        <span class="hover:text-white transition-colors">LARAVEL 10</span>
+                        <span class="hover:text-white transition-colors">TAILWIND V4</span>
+                        <span class="hover:text-white transition-colors">VITE</span>
+                        <span class="hover:text-white transition-colors">THREE.JS</span>
+                        <span class="hover:text-white transition-colors">GSAP + LENIS</span>
+                        <span class="hover:text-white transition-colors">MYSQL 8</span>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Integrated Core Stack Footer inside Hero Viewport -->
-        <div data-reveal="up" class="relative py-5 border-t border-white/[0.07]">
-            <span class="hidden md:block absolute -top-2.5 left-0 font-mono text-xs text-slate-600 select-none">+</span>
-            <span class="hidden md:block absolute -top-2.5 right-0 font-mono text-xs text-slate-600 select-none">+</span>
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
-                <span class="text-xs text-slate-500 uppercase tracking-widest shrink-0">
-                    Built with modern tools
-                </span>
-                <div class="flex flex-wrap items-center gap-x-8 gap-y-2 text-xs font-mono text-slate-400">
-                    <span class="hover:text-white transition-colors">LARAVEL 10</span>
-                    <span class="hover:text-white transition-colors">TAILWIND V4</span>
-                    <span class="hover:text-white transition-colors">VITE</span>
-                    <span class="hover:text-white transition-colors">THREE.JS</span>
-                    <span class="hover:text-white transition-colors">GSAP + LENIS</span>
-                    <span class="hover:text-white transition-colors">MYSQL 8</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- 2. FEATURED WORK — KEPLERIAN ORBITAL CAROUSEL AROUND EXPANDED BLACK HOLE -->
-    <section id="work" class="relative pt-12 md:pt-0 pb-20 md:pb-24">
-        <div id="work-pin-stage" class="relative md:h-screen flex flex-col justify-between py-8 md:pt-20 md:pb-8">
+        <!-- FEATURED WORK LAYER (Fades in smoothly AFTER empty cosmic space transition completes) -->
+        <div id="work" class="relative md:absolute md:inset-0 z-30 pt-12 md:pt-24 pb-20 md:pb-8 flex flex-col justify-between md:opacity-0 md:pointer-events-none">
 
             <!-- Header + Orbital Navigation HUD -->
-            <div class="relative z-30 flex flex-col lg:flex-row lg:items-end justify-between gap-5 pt-2">
-                <div class="space-y-1.5">
+            <div id="work-header" class="relative z-30 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+                <div class="space-y-1">
                     <div class="flex items-center gap-3">
                         <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
                             Featured Work
                         </h2>
-                        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/[0.1] bg-black/70 font-mono text-xs text-sky-300">
+                        <span class="hidden md:inline-flex items-center px-2.5 py-0.5 rounded-full border border-white/[0.1] bg-black/75 font-mono text-xs text-sky-300">
                             <span id="orbit-active-index">01</span>&nbsp;/&nbsp;04
                         </span>
                     </div>
                     <p class="text-sm text-[#A1A8B8] max-w-md leading-relaxed">
-                        Scroll to orbit selected platforms, dashboards, and high-converting digital products.
+                        Selected platforms, dashboards, and high-converting digital products.
                     </p>
                 </div>
 
                 <div class="flex flex-wrap items-center gap-2 sm:gap-3">
                     <!-- Orbital Jump Pills (Desktop) -->
-                    <div class="hidden md:flex items-center gap-1.5 p-1 rounded-full border border-white/[0.08] bg-black/75 backdrop-blur-md">
+                    <div class="hidden md:flex items-center gap-1.5 p-1 rounded-full border border-white/[0.08] bg-black/80 backdrop-blur-md">
                         <button type="button" data-orbit-jump="0" aria-current="true"
                                 class="px-3 py-1 rounded-full text-[11px] font-mono border border-indigo-400/50 bg-indigo-500/20 text-white cursor-pointer">
                             01 PulseFin
@@ -108,20 +110,17 @@
                 </div>
             </div>
 
-            <!-- Center Orbital Stage (3D Orbit on Desktop, Clean Stack on Mobile) -->
+            <!-- Balanced Cosmic Orbital Stage (3-Visible-Slot Arc on Desktop, Vertical Stack on Mobile) -->
             <div id="work-orbital-stage" class="relative flex-1 flex flex-col md:block gap-8 my-6 md:my-0">
-
-                <!-- Subtle Hairline Orbital Guide Ellipse on Desktop -->
-                <div class="hidden md:block pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[760px] lg:w-[860px] h-[220px] rounded-[50%] border border-sky-400/[0.08] -rotate-6"></div>
 
                 <!-- Project 1: PulseFin Analytics -->
                 <a href="/case-studies" data-orbit-card="0" data-cursor-label="VIEW CASE"
-                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
-                    <div data-orbit-frame class="rounded-[20px] border border-indigo-400/45 bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_40px_rgba(56,189,248,0.16)] space-y-3">
-                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                   class="project-card group block w-full md:w-[340px] lg:w-[375px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[18px] border border-indigo-400/50 bg-[#06070D]/90 backdrop-blur-md p-2 transition-[border-color,box-shadow] duration-300 shadow-[0_32px_90px_rgba(0,0,0,0.95),0_0_38px_rgba(56,189,248,0.16)] space-y-2.5">
+                        <div class="relative aspect-video rounded-[13px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                             <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
-                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">
+                            <div class="absolute top-2.5 right-2.5 glass-pill px-2.5 py-0.5 rounded-full font-mono text-[10px] text-emerald-300">
                                 +310% Engagement
                             </div>
                         </div>
@@ -130,10 +129,10 @@
                                 Web &bull; Data Viz &bull; Laravel &bull; Motion
                             </div>
                             <div class="flex items-center justify-between gap-4">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-cyan transition-colors">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white group-hover:text-neon-cyan transition-colors">
                                     PulseFin Analytics
                                 </h3>
-                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-lg">&#8599;</span>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-base">&#8599;</span>
                             </div>
                         </div>
                     </div>
@@ -141,12 +140,12 @@
 
                 <!-- Project 2: Aether Cloud Console -->
                 <a href="/case-studies" data-orbit-card="1" data-cursor-label="VIEW CASE"
-                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
-                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
-                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                   class="project-card group block w-full md:w-[340px] lg:w-[375px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[18px] border border-white/[0.09] bg-[#06070D]/90 backdrop-blur-md p-2 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-2.5">
+                        <div class="relative aspect-video rounded-[13px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                             <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console Architecture" class="project-card-media w-full h-full object-cover" loading="lazy" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
-                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">
+                            <div class="absolute top-2.5 right-2.5 glass-pill px-2.5 py-0.5 rounded-full font-mono text-[10px] text-cyan-300">
                                 350ms Load Time
                             </div>
                         </div>
@@ -155,10 +154,10 @@
                                 Systems &bull; UI/UX &bull; Architecture &bull; API
                             </div>
                             <div class="flex items-center justify-between gap-4">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-cyan transition-colors">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white group-hover:text-neon-cyan transition-colors">
                                     Aether Cloud Console
                                 </h3>
-                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-lg">&#8599;</span>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-cyan text-base">&#8599;</span>
                             </div>
                         </div>
                     </div>
@@ -166,12 +165,12 @@
 
                 <!-- Project 3: Veloce Commerce -->
                 <a href="/case-studies" data-orbit-card="2" data-cursor-label="VIEW CASE"
-                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
-                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
-                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                   class="project-card group block w-full md:w-[340px] lg:w-[375px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[18px] border border-white/[0.09] bg-[#06070D]/90 backdrop-blur-md p-2 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-2.5">
+                        <div class="relative aspect-video rounded-[13px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                             <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
-                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">
+                            <div class="absolute top-2.5 right-2.5 glass-pill px-2.5 py-0.5 rounded-full font-mono text-[10px] text-amber-300">
                                 4.8% Checkout Rate
                             </div>
                         </div>
@@ -180,10 +179,10 @@
                                 E-Commerce &bull; Checkout &bull; Speed &bull; SEO
                             </div>
                             <div class="flex items-center justify-between gap-4">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-amber transition-colors">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white group-hover:text-neon-amber transition-colors">
                                     Veloce Commerce
                                 </h3>
-                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-amber text-lg">&#8599;</span>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-amber text-base">&#8599;</span>
                             </div>
                         </div>
                     </div>
@@ -191,12 +190,12 @@
 
                 <!-- Project 4: Nexus AI Ops -->
                 <a href="/case-studies" data-orbit-card="3" data-cursor-label="VIEW CASE"
-                   class="project-card group block w-full md:w-[390px] lg:w-[440px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
-                    <div data-orbit-frame class="rounded-[20px] border border-white/[0.09] bg-[#07080E]/88 backdrop-blur-md p-2.5 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-3">
-                        <div class="relative aspect-video rounded-[14px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+                   class="project-card group block w-full md:w-[340px] lg:w-[375px] md:absolute md:left-1/2 md:top-1/2 will-change-transform">
+                    <div data-orbit-frame class="rounded-[18px] border border-white/[0.09] bg-[#06070D]/90 backdrop-blur-md p-2 transition-[border-color,box-shadow] duration-300 shadow-[0_28px_70px_rgba(0,0,0,0.92)] space-y-2.5">
+                        <div class="relative aspect-video rounded-[13px] overflow-hidden border border-white/[0.08] bg-[#070709]">
                             <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Operations Pipeline" class="project-card-media w-full h-full object-cover" loading="lazy" />
                             <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/80 via-transparent to-transparent pointer-events-none"></div>
-                            <div class="absolute top-3 right-3 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">
+                            <div class="absolute top-2.5 right-2.5 glass-pill px-2.5 py-0.5 rounded-full font-mono text-[10px] text-indigo-300">
                                 -64% Manual Ops
                             </div>
                         </div>
@@ -205,10 +204,10 @@
                                 Automation &bull; Pipeline &bull; Full-Stack
                             </div>
                             <div class="flex items-center justify-between gap-4">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white group-hover:text-neon-indigo transition-colors">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white group-hover:text-neon-indigo transition-colors">
                                     Nexus AI Ops
                                 </h3>
-                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-indigo text-lg">&#8599;</span>
+                                <span class="project-card-arrow text-slate-400 group-hover:text-neon-indigo text-base">&#8599;</span>
                             </div>
                         </div>
                     </div>
@@ -217,7 +216,7 @@
             </div>
 
             <!-- Subtle Bottom Orbital Cue -->
-            <div class="hidden md:flex items-center justify-between text-[11px] font-mono text-slate-500 pt-2">
+            <div id="work-footer-hint" class="hidden md:flex items-center justify-between text-[11px] font-mono text-slate-500 pt-2">
                 <span>Orbiting event horizon</span>
                 <span>Scroll or select project</span>
             </div>
