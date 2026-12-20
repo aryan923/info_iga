@@ -28,13 +28,13 @@
             </div>
         </div>
 
-        <!-- Right Visual: 3D Twisted Chrome-Obsidian Ribbon (Three.js on #000000) -->
+        <!-- Right Visual: 3D Stepped Obsidian Glass Totem & Orbits (Three.js on #000000) -->
         <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-ribbon-container" class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the ribbon -->
+            <div id="hero-totem-container" class="relative w-full h-[360px] sm:h-[440px] lg:h-[500px] cursor-grab select-none flex items-center justify-center">
+                <!-- Subtle radial glow behind the monolith -->
                 <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <canvas id="hero-ribbon" class="relative z-10 w-full h-full block"></canvas>
+                <canvas id="hero-totem" class="relative z-10 w-full h-full block"></canvas>
             </div>
         </div>
     </section>
