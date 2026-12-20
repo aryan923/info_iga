@@ -150,50 +150,6 @@
   transform: translate(4px, -4px);
 }
 
-/* Perspective-Tilted 3D Obsidian Product Canvas */
-.hero-canvas-stage {
-  perspective: 1350px;
-}
-
-.hero-canvas-3d {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-.hero-depth-layer {
-  transform-style: preserve-3d;
-  will-change: transform;
-}
-
-@keyframes bezier-travel {
-  0% {
-    stroke-dashoffset: 320;
-  }
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-.animate-bezier-travel {
-  stroke-dasharray: 56 264;
-  animation: bezier-travel 3.6s linear infinite;
-}
-
-@keyframes hero-panel-fade {
-  0% {
-    opacity: 0;
-    transform: translateY(6px);
-  }
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.hero-panel-enter {
-  animation: hero-panel-fade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
-
 /* Custom animations */
 @keyframes cyber-flow {
   0% {
@@ -225,7 +181,6 @@
 @media (prefers-reduced-motion: reduce) {
   .animate-cyber-flow,
   .animate-pulse-slow,
-  .animate-bezier-travel,
   .animate-ping {
     animation: none !important;
   }
