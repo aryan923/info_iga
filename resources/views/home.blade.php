@@ -28,13 +28,13 @@
             </div>
         </div>
 
-        <!-- Right Visual: Liquid Obsidian Ferrofluid Sphere (Three.js GLSL on #000000) -->
+        <!-- Right Visual: 3D Kinetic Wave Field (Three.js GLSL on #000000) -->
         <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-liquid-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the liquid sphere -->
-                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.14)_0%,rgba(6,182,212,0.06)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
+            <div id="hero-wave-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
+                <!-- Subtle radial glow behind the 3D wave -->
+                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
 
-                <canvas id="hero-liquid" class="relative z-10 w-full h-full block"></canvas>
+                <canvas id="hero-wave" class="relative z-10 w-full h-full block"></canvas>
             </div>
         </div>
     </section>

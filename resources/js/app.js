@@ -1,4 +1,4 @@
 import './bootstrap';
 import './cyber';
 import './motion';
-import './hero-liquid';
+import './hero-wave';
