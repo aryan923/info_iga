@@ -3,12 +3,21 @@
 @section('title', 'Fast, Interactive Web Engineering')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8">
+<!-- 1. FULL-BLEED HERO WITH 3D WAVE BACKDROP + FLOATING SMOKED-GLASS UI PREVIEW -->
+<section class="relative w-full overflow-hidden border-b border-white/[0.06]">
+    <!-- Subtle Resend-style diagonal studio light beam -->
+    <div class="absolute -top-36 right-[-8%] w-[62%] h-[420px] -rotate-12 bg-gradient-to-r from-transparent via-white/[0.03] to-transparent blur-3xl pointer-events-none"></div>
 
-    <!-- 1. HERO SECTION (Centered in Initial Viewport) -->
-    <section class="min-h-[calc(100svh-7.5rem)] py-4 md:py-6 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
+    <!-- Full-Hero Bleed 3D Kinetic Wave Backdrop -->
+    <div id="hero-wave-container" class="absolute inset-0 pointer-events-none z-0">
+        <canvas id="hero-wave" class="w-full h-full block"></canvas>
+        <!-- Soft left fade so left headline remains razor-sharp -->
+        <div class="hidden lg:block absolute inset-y-0 left-0 w-[44%] bg-gradient-to-r from-black via-black/75 to-transparent pointer-events-none"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 min-h-[calc(100svh-7.5rem)] py-10 md:py-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-10 items-center">
         <!-- Left Copy -->
-        <div class="lg:col-span-6 space-y-5 lg:-mt-4">
+        <div class="lg:col-span-6 space-y-5">
             <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
                 Websites built to explain, move, and convert.
             </h1>
@@ -28,19 +37,139 @@
             </div>
         </div>
 
-        <!-- Right Visual: 3D Kinetic Wave Field (Three.js GLSL on #000000) -->
-        <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-            <div id="hero-wave-container" class="relative w-full h-[340px] sm:h-[420px] lg:h-[460px] cursor-grab select-none flex items-center justify-center">
-                <!-- Subtle radial glow behind the 3D wave -->
-                <div class="absolute inset-12 rounded-full bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.12)_0%,rgba(6,182,212,0.05)_45%,transparent_72%)] blur-2xl pointer-events-none"></div>
+        <!-- Right Visual: Floating Smoked-Glass Interactive Preview Over Living Wave -->
+        <div data-reveal="hero" class="lg:col-span-6 relative">
+            <div id="hero-glass-preview" class="glass-spotlight rounded-[24px] p-5 sm:p-6 bg-black/50 backdrop-blur-2xl border border-white/[0.11] shadow-[0_32px_70px_-15px_rgba(0,0,0,0.85),inset_0_1px_0_rgba(255,255,255,0.14)] transition-transform duration-200 ease-out relative overflow-hidden">
+                <!-- Dynamic internal studio glow -->
+                <div id="hero-preview-glow" class="absolute inset-0 pointer-events-none transition-all duration-500" style="background: radial-gradient(circle at 75% 20%, rgba(99, 102, 241, 0.24), transparent 65%);"></div>
 
-                <canvas id="hero-wave" class="relative z-10 w-full h-full block"></canvas>
+                <!-- Minimal Top Chrome & Mode Tabs -->
+                <div class="relative z-10 flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.08]">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-white/20"></span>
+                        <span class="font-mono text-[11px] text-slate-400 ml-2">infoiga.studio</span>
+                    </div>
+
+                    <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.04] border border-white/[0.08]">
+                        <button type="button" data-hero-tab="design" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white/12 text-white border border-white/20 transition-all">Design</button>
+                        <button type="button" data-hero-tab="speed" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 border border-transparent hover:text-white transition-all">Performance</button>
+                        <button type="button" data-hero-tab="motion" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-slate-400 border border-transparent hover:text-white transition-all">Motion</button>
+                    </div>
+                </div>
+
+                <!-- Panel 1: Interactive Design Preview -->
+                <div data-hero-panel="design" class="relative z-10 pt-5 space-y-5">
+                    <div class="rounded-2xl bg-black/55 border border-white/[0.07] p-4 sm:p-5 space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <div class="text-xs font-medium text-slate-300">Modular Interface System</div>
+                                <div class="text-[11px] text-slate-500 mt-0.5">Live accent &amp; surface preview</div>
+                            </div>
+                            <div class="flex items-center gap-2">
+                                <button type="button" data-hero-accent="indigo" aria-label="Indigo accent" class="w-4 h-4 rounded-full bg-neon-indigo ring-2 ring-white/60 transition-transform hover:scale-110"></button>
+                                <button type="button" data-hero-accent="cyan" aria-label="Cyan accent" class="w-4 h-4 rounded-full bg-neon-cyan transition-transform hover:scale-110"></button>
+                                <button type="button" data-hero-accent="amber" aria-label="Amber accent" class="w-4 h-4 rounded-full bg-neon-amber transition-transform hover:scale-110"></button>
+                            </div>
+                        </div>
+
+                        <div id="hero-preview-accent-bar" class="h-1.5 w-full rounded-full transition-all duration-500" style="background: linear-gradient(90deg, #6366F1, #06B6D4);"></div>
+
+                        <div class="grid grid-cols-3 gap-3 pt-1">
+                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 space-y-2">
+                                <div class="w-6 h-6 rounded-lg bg-neon-indigo/20 border border-neon-indigo/40"></div>
+                                <div class="h-2 w-12 rounded bg-white/20"></div>
+                                <div class="h-1.5 w-16 rounded bg-white/10"></div>
+                            </div>
+                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 space-y-2">
+                                <div class="w-6 h-6 rounded-lg bg-neon-cyan/20 border border-neon-cyan/40"></div>
+                                <div class="h-2 w-14 rounded bg-white/20"></div>
+                                <div class="h-1.5 w-12 rounded bg-white/10"></div>
+                            </div>
+                            <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] p-3 space-y-2">
+                                <div class="w-6 h-6 rounded-lg bg-white/10 border border-white/20"></div>
+                                <div class="h-2 w-10 rounded bg-white/20"></div>
+                                <div class="h-1.5 w-14 rounded bg-white/10"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5 flex items-center justify-between">
+                            <span class="text-slate-400">Responsive</span>
+                            <span class="text-white font-medium">Mobile &rarr; Desktop</span>
+                        </div>
+                        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5 flex items-center justify-between">
+                            <span class="text-slate-400">Glass Layer</span>
+                            <span class="text-neon-cyan font-medium">Backdrop Blur</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Performance Curve -->
+                <div data-hero-panel="speed" class="hidden relative z-10 pt-5 space-y-4">
+                    <div class="rounded-2xl bg-black/55 border border-white/[0.07] p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-300 font-medium">Optimized Asset Delivery</span>
+                            <span class="font-mono text-emerald-400">Cached &amp; Bundled</span>
+                        </div>
+                        <svg class="w-full h-28" viewBox="0 0 360 100" fill="none">
+                            <path d="M 10 82 C 80 78, 120 38, 190 42 C 250 46, 290 16, 350 14" class="stroke-neon-cyan stroke-[2.5]" />
+                            <path d="M 10 82 C 80 78, 120 38, 190 42 C 250 46, 290 16, 350 14" class="stroke-white/40 stroke-[1] animate-cyber-flow" />
+                            <circle cx="190" cy="42" r="4.5" class="fill-neon-indigo" />
+                            <circle cx="350" cy="14" r="5" class="fill-neon-cyan" />
+                        </svg>
+                    </div>
+                    <div class="grid grid-cols-3 gap-2.5 text-[11px] text-center">
+                        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] py-2.5 text-slate-300">Vite Bundling</div>
+                        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] py-2.5 text-slate-300">Route Caching</div>
+                        <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] py-2.5 text-slate-300">Clean Queries</div>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Motion Architecture -->
+                <div data-hero-panel="motion" class="hidden relative z-10 pt-5 space-y-4">
+                    <div class="rounded-2xl bg-black/55 border border-white/[0.07] p-4 sm:p-5 space-y-3">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-slate-300 font-medium">GPU-Composited Choreography</span>
+                            <span class="font-mono text-neon-indigo">Lenis + GSAP</span>
+                        </div>
+                        <div class="space-y-2.5 pt-1">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-[10px] text-slate-500 w-16">Scroll</span>
+                                <div class="h-2 flex-1 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-4/5 rounded-full bg-gradient-to-r from-neon-indigo to-neon-cyan"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-[10px] text-slate-500 w-16">WebGL</span>
+                                <div class="h-2 flex-1 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-11/12 rounded-full bg-gradient-to-r from-neon-cyan to-emerald-400"></div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-[10px] text-slate-500 w-16">Pointer</span>
+                                <div class="h-2 flex-1 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-3/4 rounded-full bg-gradient-to-r from-indigo-400 to-neon-indigo"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="rounded-xl bg-white/[0.03] border border-white/[0.07] px-3.5 py-2.5 text-xs text-slate-300 flex items-center justify-between">
+                        <span>Reduced-motion fallback</span>
+                        <span class="text-emerald-400 font-mono">Enabled</span>
+                    </div>
+                </div>
             </div>
         </div>
-    </section>
+    </div>
+</section>
+
+<div class="max-w-7xl mx-auto px-4 md:px-8">
 
     <!-- 2. CORE STACK STRIP -->
-    <section data-reveal="up" class="relative py-8 border-y border-white/[0.07]">
+    <section data-reveal="up" class="relative py-8 border-b border-white/[0.07]">
         <span class="hidden md:block absolute -top-2.5 left-0 font-mono text-xs text-slate-600 select-none">+</span>
         <span class="hidden md:block absolute -top-2.5 right-0 font-mono text-xs text-slate-600 select-none">+</span>
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
