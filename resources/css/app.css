@@ -179,6 +179,21 @@
   animation: bezier-travel 3.6s linear infinite;
 }
 
+@keyframes hero-panel-fade {
+  0% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-panel-enter {
+  animation: hero-panel-fade 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
 /* Custom animations */
 @keyframes cyber-flow {
   0% {
