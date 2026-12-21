@@ -317,63 +317,17 @@ function initHorizonLightFlow() {
     if (!wrap) return;
 
     const sections = wrap.querySelectorAll('.horizon-section');
-    const conduitFill = document.getElementById('horizon-conduit-fill');
-    const comet = document.getElementById('horizon-comet');
 
     if (prefersReducedMotion()) {
         sections.forEach((sec) => sec.classList.add('is-horizon-lit'));
         return;
     }
 
-    // 1. Scroll-scrubbed vertical horizon conduit beam + traveling comet head
-    if (conduitFill) {
-        gsap.fromTo(
-            conduitFill,
-            { scaleY: 0 },
-            {
-                scaleY: 1,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: wrap,
-                    start: 'top 72%',
-                    end: 'bottom 82%',
-                    scrub: 0.45,
-                    onUpdate: (self) => {
-                        if (!comet) return;
-                        const h = wrap.offsetHeight || 1;
-                        const p = self.progress;
-                        comet.style.transform = `translate(-50%, ${Math.round(p * h) - 54}px)`;
-                        comet.style.opacity = p > 0.015 && p < 0.985 ? '1' : '0';
-                    },
-                },
-            }
-        );
-    }
-
-    // 2. Center-lit horizon dividers expand left/right + glass cards receive top-lit blue specular rim
+    // Activate volumetric blue section blooms & illuminated glass card rims as scroll enters each section
     sections.forEach((sec) => {
-        const dividerGlow = sec.querySelector('.horizon-divider-glow');
-        if (dividerGlow) {
-            gsap.fromTo(
-                dividerGlow,
-                { scaleX: 0, opacity: 0.25 },
-                {
-                    scaleX: 1,
-                    opacity: 1,
-                    ease: 'power2.out',
-                    scrollTrigger: {
-                        trigger: sec,
-                        start: 'top 80%',
-                        end: 'top 42%',
-                        scrub: 0.55,
-                    },
-                }
-            );
-        }
-
         ScrollTrigger.create({
             trigger: sec,
-            start: 'top 76%',
+            start: 'top 78%',
             onEnter: () => sec.classList.add('is-horizon-lit'),
             onLeaveBack: () => sec.classList.remove('is-horizon-lit'),
         });

@@ -197,25 +197,16 @@
 
 </div>
 
-<!-- Horizon Light Flow Wrapper: blue event-horizon glow cascades from #work into lower sections -->
+<!-- Volumetric Horizon Light Stream Wrapper: blue plasma light flows seamlessly out of #work -->
 <div id="horizon-flow-wrap" class="relative w-full overflow-x-clip">
-    <!-- Atmospheric sapphire spillover pouring directly out of the black hole onto #capabilities -->
-    <div class="horizon-spill-top" aria-hidden="true"></div>
-
-    <!-- Whisper-thin vertical conduit beam descending through the page spine on scroll -->
-    <div class="horizon-conduit" aria-hidden="true">
-        <div id="horizon-conduit-fill" class="horizon-conduit-fill"></div>
-        <div id="horizon-comet" class="horizon-comet"></div>
-    </div>
+    <!-- Dedicated Canvas 2D volumetric plasma ribbons + drifting starlight (soft edge mask removes any top seam) -->
+    <canvas id="horizon-stream-canvas" aria-hidden="true" class="pointer-events-none absolute -top-[280px] left-0 w-full z-0 block" style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 92%, transparent 100%);"></canvas>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
         <!-- 4. ENGINEERING CAPABILITIES BENTO -->
         <section id="capabilities" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-divider -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true">
-                <div class="horizon-divider-glow"></div>
-                <span class="horizon-divider-node"></span>
-            </div>
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
         <div data-reveal="up" class="max-w-3xl space-y-3">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
@@ -325,10 +316,7 @@
 
         <!-- 5. SPECIALIZED DIGITAL SERVICES -->
         <section id="services" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-divider -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true">
-                <div class="horizon-divider-glow"></div>
-                <span class="horizon-divider-node"></span>
-            </div>
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="space-y-3 max-w-2xl">
@@ -459,13 +447,10 @@
     </div>
 
     <!-- 6. QUICK ENQUIRY SECTION (Blue Horizon Finale) -->
-    <section id="quick-enquiry" class="horizon-section relative z-10 w-full bg-[#020306]/95 overflow-hidden mt-8">
-        <div class="horizon-divider" aria-hidden="true">
-            <div class="horizon-divider-glow"></div>
-            <span class="horizon-divider-node"></span>
-        </div>
+    <section id="quick-enquiry" class="horizon-section relative z-10 w-full bg-transparent overflow-hidden mt-8">
+        <div class="horizon-band-glow" aria-hidden="true"></div>
         <div class="horizon-section-wash" aria-hidden="true"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_60%_60%_at_25%_50%,rgba(56,189,248,0.10),transparent_70%),radial-gradient(ellipse_50%_50%_at_80%_30%,rgba(99,102,241,0.11),transparent_65%)] pointer-events-none"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_65%_at_25%_50%,rgba(56,189,248,0.11),transparent_72%),radial-gradient(ellipse_52%_55%_at_78%_35%,rgba(99,102,241,0.13),transparent_68%)] pointer-events-none"></div>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Copy -->
