@@ -197,10 +197,9 @@
 
 </div>
 
-<!-- Volumetric Horizon Light Stream Wrapper: blue plasma light flows seamlessly out of #work -->
+<!-- Twin Outer-Routed SVG Horizon Light Beams: emerge from black hole wings down outer gutters -->
 <div id="horizon-flow-wrap" class="relative w-full overflow-x-clip">
-    <!-- Dedicated Canvas 2D volumetric plasma ribbons + drifting starlight (soft edge mask removes any top seam) -->
-    <canvas id="horizon-stream-canvas" aria-hidden="true" class="pointer-events-none absolute -top-[280px] left-0 w-full z-0 block" style="-webkit-mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 92%, transparent 100%); mask-image: linear-gradient(180deg, transparent 0%, black 16%, black 92%, transparent 100%);"></canvas>
+    <svg id="horizon-svg-beams" aria-hidden="true" class="pointer-events-none absolute -top-[240px] left-0 w-full z-0 block overflow-visible"></svg>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
@@ -219,7 +218,7 @@
 
         <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
             <!-- Left Wide Interactive Tabbed Bento Card -->
-            <div data-reveal-item class="lg:col-span-7 glass-panel glass-spotlight rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+            <div data-reveal-item class="lg:col-span-7 glass-panel glass-spotlight border-beam rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
                 <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
                     <div>
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">How Info IGA Elevates Your Stack</h3>
@@ -288,7 +287,7 @@
             </div>
 
             <!-- Right Standards Card -->
-            <div data-reveal-item class="lg:col-span-5 glass-panel glass-spotlight rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+            <div data-reveal-item class="lg:col-span-5 glass-panel glass-spotlight border-beam border-beam-delay rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
                 <div class="space-y-2">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Delivered Production-Ready</h3>
                     <p class="text-sm text-[#A1A8B8]">
@@ -334,7 +333,7 @@
 
         <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             <!-- Service 1 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-indigo/10 border border-neon-indigo/25 flex items-center justify-center text-neon-indigo">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" /></svg>
@@ -350,7 +349,7 @@
             </div>
 
             <!-- Service 2 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-cyan/10 border border-neon-cyan/25 flex items-center justify-center text-neon-cyan">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" /></svg>
@@ -366,7 +365,7 @@
             </div>
 
             <!-- Service 3 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay-2 rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-amber/10 border border-neon-amber/25 flex items-center justify-center text-neon-amber">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01" /></svg>
@@ -382,7 +381,7 @@
             </div>
 
             <!-- Service 4 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-indigo/10 border border-neon-indigo/25 flex items-center justify-center text-neon-indigo">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" /></svg>
@@ -398,7 +397,7 @@
             </div>
 
             <!-- Service 5 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay-2 rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-cyan/10 border border-neon-cyan/25 flex items-center justify-center text-neon-cyan">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>
@@ -414,7 +413,7 @@
             </div>
 
             <!-- Service 6 -->
-            <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
+            <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
                 <div class="space-y-4">
                     <div class="w-11 h-11 rounded-xl bg-neon-amber/10 border border-neon-amber/25 flex items-center justify-center text-neon-amber">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" /></svg>
@@ -430,7 +429,7 @@
             </div>
 
             <!-- Service 7 Full Width Managed Care -->
-            <div data-reveal-item class="lg:col-span-3 glass-panel glass-spotlight rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div data-reveal-item class="lg:col-span-3 glass-panel glass-spotlight border-beam rounded-3xl p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
                 <div class="space-y-3 max-w-2xl">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Website Maintenance &amp; Managed Support</h3>
                     <p class="text-sm text-[#A1A8B8] leading-relaxed">
@@ -476,7 +475,7 @@
 
         <!-- Right Minimal Glass Form -->
         <div data-reveal="up" class="lg:col-span-6">
-            <div class="glass-panel rounded-3xl p-6 md:p-8 space-y-5">
+            <div class="glass-panel border-beam border-beam-strong rounded-3xl p-6 md:p-8 space-y-5">
                 <div class="border-b border-white/[0.07] pb-4">
                     <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Request a Project Quote</h3>
                     <p class="text-xs text-[#A1A8B8] mt-0.5">Select any service above or fill in your requirements below.</p>

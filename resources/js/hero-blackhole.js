@@ -905,9 +905,9 @@ function initCosmicJourney() {
 
         const vh = window.innerHeight || 900;
         const capViewportTop = capTopCache - window.scrollY;
-        // Fade the sharp photon ring gracefully above #capabilities heading while feeding the blue light stream seamlessly
-        const exitFade = THREE.MathUtils.clamp((vh * 0.78 - capViewportTop) / (vh * 0.56), 0, 1);
-        const alpha = 1.0 - THREE.MathUtils.smoothstep(exitFade, 0.0, 0.96);
+        // Bow out cleanly above #capabilities so the event horizon stays pure velvet #000000 with zero blue washout
+        const exitFade = THREE.MathUtils.clamp((vh * 0.94 - capViewportTop) / (vh * 0.50), 0, 1);
+        const alpha = 1.0 - THREE.MathUtils.smoothstep(exitFade, 0.0, 0.95);
 
         if (alpha <= 0.004) {
             if (uniforms.uGlobalAlpha.value > 0) {
