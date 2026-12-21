@@ -150,9 +150,9 @@
   transform: translate(4px, -4px);
 }
 
-/* Progressive enhancement: #work stays a clean relative grid until JS mounts the desktop perimeter orbit */
+/* Progressive enhancement: #work stays a clean relative grid until JS mounts the autonomous horizon orbit */
 #work-pin-stage.is-orbital-active {
-  height: 100vh;
+  min-height: 100svh;
   position: relative;
   display: flex;
   flex-direction: column;

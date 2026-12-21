@@ -60,10 +60,10 @@
         </div>
     </section>
 
-    <!-- 2. EMPTY COSMIC SPACE TRANSITION (Zero Text — Black Hole Glides & Expands Gradually Here) -->
-    <div id="space-transition" aria-hidden="true" class="hidden md:block relative z-10 h-[115vh] pointer-events-none"></div>
+    <!-- 2. EMPTY COSMIC SPACE TRANSITION (Zero Text — Black Hole Glides & Levels Edge-On Here) -->
+    <div id="space-transition" aria-hidden="true" class="hidden md:block relative z-10 h-[75vh] pointer-events-none"></div>
 
-    <!-- 3. FEATURED WORK (Separate Section — Clean 2-Col Grid Fallback, Compact Perimeter Orbit on Desktop JS) -->
+    <!-- 3. FEATURED WORK (Separate Full-Viewport Section — Autonomous Horizon Orbit, No Extra Pin Runway) -->
     <section id="work" class="relative z-20 pt-12 md:pt-0 pb-20 md:pb-12">
         <div id="work-pin-stage" class="relative">
 
