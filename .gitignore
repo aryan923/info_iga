@@ -16,6 +16,7 @@ yarn-error.log
 /.fleet
 /.idea
 /.vscode
-/public/build
+# Tracked intentionally for Hostinger shared hosting deploy (no Node build on server)
+# /public/build
 playwright-report/
 test-results/

@@ -284,19 +284,19 @@
                         </div>
                         <div class="grid grid-cols-2 gap-3 text-xs font-mono">
                             <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
-                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-emerald-400">&#10003;</span>
                                 <span class="text-slate-300">SSL / HSTS Active</span>
                             </div>
                             <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
-                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-emerald-400">&#10003;</span>
                                 <span class="text-slate-300">RBAC Permissions</span>
                             </div>
                             <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
-                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-emerald-400">&#10003;</span>
                                 <span class="text-slate-300">Zero .env Exposure</span>
                             </div>
                             <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
-                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-emerald-400">&#10003;</span>
                                 <span class="text-slate-300">Daily Backups</span>
                             </div>
                         </div>
