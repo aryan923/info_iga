@@ -202,12 +202,20 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
-        <!-- 4. HOW WE SHIP (4-Step Delivery Cadence) -->
+        <!-- 4. HOW WE SHIP (Centered Resend-style Neon Emblem + Heading) -->
         <section id="process" class="horizon-section relative py-20 md:py-24 space-y-12">
             <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
 
-            <div data-reveal="up" class="max-w-3xl space-y-3">
+            <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
+                <div class="resend-emblem-wrap mx-auto">
+                    <div class="resend-emblem-aura bg-sky-500/25"></div>
+                    <div class="resend-emblem text-sky-300">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                </div>
                 <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
                     How We Ship
                 </h2>
@@ -401,12 +409,20 @@
         </div>
     </section>
 
-        <!-- 6. CLIENT TESTIMONIALS -->
+        <!-- 6. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
         <section id="testimonials" class="horizon-section relative py-20 md:py-24 space-y-12">
             <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
 
-            <div data-reveal="up" class="max-w-3xl space-y-3">
+            <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
+                <div class="resend-emblem-wrap mx-auto">
+                    <div class="resend-emblem-aura bg-emerald-500/22"></div>
+                    <div class="resend-emblem text-emerald-300">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                        </svg>
+                    </div>
+                </div>
                 <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
                     Trusted by Teams Who Ship Fast
                 </h2>
@@ -466,7 +482,120 @@
             </div>
         </section>
 
-        <!-- 7. FREQUENTLY ASKED QUESTIONS -->
+        <!-- 7. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (Centered Neon Emblem + Interactive Card) -->
+        <section id="scope-estimator" class="horizon-section relative py-20 md:py-24 space-y-12">
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
+            <div class="horizon-section-wash" aria-hidden="true"></div>
+
+            <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
+                <div class="resend-emblem-wrap mx-auto">
+                    <div class="resend-emblem-aura bg-indigo-500/28"></div>
+                    <div class="resend-emblem text-indigo-300">
+                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Estimate Your Project Scope
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Configure your build type, motion level, and integrations to preview timeline and deliverables.
+                </p>
+            </div>
+
+            <div data-reveal="up" class="glass-panel border-beam rounded-3xl p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+                <!-- Left Controls -->
+                <div class="lg:col-span-7 space-y-6">
+                    <div class="space-y-2.5">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">1. Build Type</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-scope-type="marketing" data-weeks="2" data-service="Website Development"
+                                class="scope-btn px-3.5 py-2.5 rounded-xl border border-sky-400/50 bg-sky-500/15 text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                Brand &amp; Marketing
+                            </button>
+                            <button type="button" data-scope-type="webapp" data-weeks="4" data-service="Website Development"
+                                class="scope-btn px-3.5 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-300 hover:text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                Custom Web App
+                            </button>
+                            <button type="button" data-scope-type="ecommerce" data-weeks="4" data-service="E-Commerce Website Development"
+                                class="scope-btn px-3.5 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-300 hover:text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                E-Commerce Store
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">2. Motion &amp; 3D Craft</div>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                            <button type="button" data-scope-motion="clean" data-extra-weeks="0"
+                                class="scope-motion-btn px-3.5 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-300 hover:text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                Clean &amp; Fast
+                            </button>
+                            <button type="button" data-scope-motion="scroll" data-extra-weeks="1"
+                                class="scope-motion-btn px-3.5 py-2.5 rounded-xl border border-sky-400/50 bg-sky-500/15 text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                Interactive Scroll
+                            </button>
+                            <button type="button" data-scope-motion="webgl" data-extra-weeks="2"
+                                class="scope-motion-btn px-3.5 py-2.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-300 hover:text-white text-xs font-medium text-left transition-all cursor-pointer">
+                                Full 3D / WebGL
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="space-y-2.5">
+                        <div class="font-mono text-[11px] uppercase tracking-wider text-slate-400">3. Optional Modules</div>
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" data-scope-addon="CMS &amp; Blog" data-addon-weeks="0.5"
+                                class="scope-addon-btn px-3 py-1.5 rounded-full border border-white/[0.10] bg-white/[0.03] text-slate-300 hover:text-white font-mono text-[11px] transition-all cursor-pointer">
+                                + CMS &amp; Blog
+                            </button>
+                            <button type="button" data-scope-addon="Admin &amp; Auth" data-addon-weeks="1"
+                                class="scope-addon-btn px-3 py-1.5 rounded-full border border-white/[0.10] bg-white/[0.03] text-slate-300 hover:text-white font-mono text-[11px] transition-all cursor-pointer">
+                                + Admin &amp; Auth
+                            </button>
+                            <button type="button" data-scope-addon="Payment Gateway" data-addon-weeks="1"
+                                class="scope-addon-btn px-3 py-1.5 rounded-full border border-white/[0.10] bg-white/[0.03] text-slate-300 hover:text-white font-mono text-[11px] transition-all cursor-pointer">
+                                + Payments
+                            </button>
+                            <button type="button" data-scope-addon="Technical SEO" data-addon-weeks="0.5"
+                                class="scope-addon-btn px-3 py-1.5 rounded-full border border-sky-400/50 bg-sky-500/15 text-white font-mono text-[11px] transition-all cursor-pointer">
+                                &#10003; Technical SEO
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Live Summary -->
+                <div class="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-6 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between border-b border-white/[0.07] pb-4">
+                            <div>
+                                <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Estimated Timeline</div>
+                                <div id="scope-timeline-output" class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white mt-0.5">3&ndash;4 Weeks</div>
+                            </div>
+                            <span class="glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-sky-300">24h Quote</span>
+                        </div>
+
+                        <div class="space-y-2">
+                            <div class="font-mono text-[10px] uppercase tracking-wider text-slate-500">Included Deliverables</div>
+                            <ul id="scope-deliverables-list" class="space-y-1.5 text-xs text-[#A1A8B8]">
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span>Custom Tailwind v4 &amp; Laravel build</span></li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span>Interactive Scroll choreography</span></li>
+                                <li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span>Technical SEO &amp; speed tuning</span></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button type="button" id="scope-apply-btn"
+                        class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                        Use This Scope &amp; Request Quote &rarr;
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. FREQUENTLY ASKED QUESTIONS -->
         <section id="faq" class="horizon-section relative py-20 md:py-24">
             <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>

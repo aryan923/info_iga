@@ -372,12 +372,131 @@ function initFaqAccordion() {
     });
 }
 
+function initScopeEstimator() {
+    const section = document.getElementById('scope-estimator');
+    if (!section) return;
+
+    const typeBtns = section.querySelectorAll('[data-scope-type]');
+    const motionBtns = section.querySelectorAll('[data-scope-motion]');
+    const addonBtns = section.querySelectorAll('[data-scope-addon]');
+    const timelineOut = document.getElementById('scope-timeline-output');
+    const listOut = document.getElementById('scope-deliverables-list');
+    const applyBtn = document.getElementById('scope-apply-btn');
+
+    let selectedType = { label: 'Brand & Marketing', weeks: 2, service: 'Website Development' };
+    let selectedMotion = { label: 'Interactive Scroll', weeks: 1 };
+    const selectedAddons = new Map([['Technical SEO', 0.5]]);
+
+    const activeBtnClasses = ['border-sky-400/50', 'bg-sky-500/15', 'text-white'];
+    const inactiveBtnClasses = ['border-white/[0.09]', 'bg-white/[0.03]', 'text-slate-300'];
+
+    const setGroupState = (buttons, activeBtn) => {
+        buttons.forEach((b) => {
+            const isActive = b === activeBtn;
+            b.dataset.active = isActive ? 'true' : 'false';
+            b.classList.remove(...(isActive ? inactiveBtnClasses : activeBtnClasses));
+            b.classList.add(...(isActive ? activeBtnClasses : inactiveBtnClasses));
+        });
+    };
+
+    // Initialize default active flags cleanly
+    if (typeBtns[0]) setGroupState(typeBtns, typeBtns[0]);
+    if (motionBtns[1]) setGroupState(motionBtns, motionBtns[1]);
+    addonBtns.forEach((b) => {
+        b.dataset.active = selectedAddons.has(b.dataset.scopeAddon) ? 'true' : 'false';
+    });
+
+    const render = () => {
+        let addonWeeks = 0;
+        selectedAddons.forEach((w) => { addonWeeks += w; });
+        const minWeeks = Math.max(2, Math.round(selectedType.weeks + selectedMotion.weeks + addonWeeks));
+        const maxWeeks = minWeeks + 1;
+
+        if (timelineOut) {
+            timelineOut.textContent = `${minWeeks}–${maxWeeks} Weeks`;
+        }
+
+        if (listOut) {
+            const items = [
+                `${selectedType.label} Tailwind v4 + Laravel architecture`,
+                `${selectedMotion.label} UI & transitions`,
+                ...Array.from(selectedAddons.keys()),
+            ];
+            listOut.innerHTML = items
+                .map((txt) => `<li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span>${txt}</span></li>`)
+                .join('');
+        }
+    };
+
+    typeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setGroupState(typeBtns, btn);
+            selectedType = {
+                label: btn.textContent.trim(),
+                weeks: parseFloat(btn.dataset.weeks || '2'),
+                service: btn.dataset.service || 'Website Development',
+            };
+            render();
+        });
+    });
+
+    motionBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            setGroupState(motionBtns, btn);
+            selectedMotion = {
+                label: btn.textContent.trim(),
+                weeks: parseFloat(btn.dataset.extraWeeks || '0'),
+            };
+            render();
+        });
+    });
+
+    addonBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const name = btn.dataset.scopeAddon;
+            const w = parseFloat(btn.dataset.addonWeeks || '0.5');
+            if (selectedAddons.has(name)) {
+                selectedAddons.delete(name);
+                btn.dataset.active = 'false';
+                btn.classList.remove('border-sky-400/50', 'bg-sky-500/15', 'text-white');
+                btn.classList.add('border-white/[0.10]', 'bg-white/[0.03]', 'text-slate-300');
+                btn.textContent = `+ ${name}`;
+            } else {
+                selectedAddons.set(name, w);
+                btn.dataset.active = 'true';
+                btn.classList.add('border-sky-400/50', 'bg-sky-500/15', 'text-white');
+                btn.classList.remove('border-white/[0.10]', 'bg-white/[0.03]', 'text-slate-300');
+                btn.innerHTML = `&#10003; ${name}`;
+            }
+            render();
+        });
+    });
+
+    if (applyBtn) {
+        applyBtn.addEventListener('click', () => {
+            const select = document.getElementById('service_select');
+            const message = document.getElementById('message');
+            const enquiry = document.getElementById('quick-enquiry');
+            if (select) select.value = selectedType.service;
+            if (message) {
+                const addons = selectedAddons.size ? Array.from(selectedAddons.keys()).join(', ') : 'Core setup';
+                const tl = timelineOut ? timelineOut.textContent.trim() : '';
+                message.value = `Hi, I'm interested in a ${selectedType.label} build (${selectedMotion.label}, modules: ${addons}). Estimated timeline: ${tl}. Please share a quote and roadmap.`;
+            }
+            if (enquiry) enquiry.scrollIntoView({ behavior: 'smooth' });
+        });
+    }
+
+    render();
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initGlassSpotlights();
     initScrollReveals();
     initHorizonLightFlow();
     initFaqAccordion();
+    initScopeEstimator();
     initProjectCursorPill();
     initInteractiveTabsAndFilters();
     initMobileNavbar();

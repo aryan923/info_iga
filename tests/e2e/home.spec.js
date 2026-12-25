@@ -22,13 +22,18 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 
-  test('process, services, testimonials, and faq sections render and toggle', async ({ page }) => {
+  test('process, services, testimonials, scope estimator, and faq sections render and toggle', async ({ page }) => {
     test.setTimeout(60000);
     await page.goto('/', { waitUntil: 'load' });
 
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Services');
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
+
+    const scope = page.locator('#scope-estimator');
+    await expect(scope).toContainText('Estimate Your Project Scope');
+    await scope.locator('[data-scope-type="ecommerce"]').click();
+    await expect(scope.locator('#scope-timeline-output')).toContainText('Weeks');
 
     const faq = page.locator('#faq');
     await expect(faq).toContainText('Common Questions');
