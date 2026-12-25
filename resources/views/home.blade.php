@@ -197,9 +197,8 @@
 
 </div>
 
-<!-- Twin Outer-Routed SVG Horizon Light Beams: emerge from black hole wings down outer gutters -->
+<!-- Lower Sections Wrapper with Scroll-Lit Horizon Bands & Card Border Beams -->
 <div id="horizon-flow-wrap" class="relative w-full overflow-x-clip">
-    <svg id="horizon-svg-beams" aria-hidden="true" class="pointer-events-none absolute -top-[240px] left-0 w-full z-0 block overflow-visible"></svg>
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 

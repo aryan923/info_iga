@@ -514,7 +514,7 @@ function initCosmicJourney() {
         const fitDim = isDesktopViewport()
             ? Math.min(rect.width * 0.92, rect.height)
             : Math.min(rect.width * 0.88, rect.height * 0.92);
-        const scale = 1.24 * (vh / Math.max(fitDim, 240));
+        const scale = 1.06 * (vh / Math.max(fitDim, 240));
         return { cx, cy, scale };
     }
     let restHeroState = computeRestHeroState();
