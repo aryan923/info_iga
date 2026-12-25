@@ -22,19 +22,11 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 
-  test('capabilities section renders with 3-tier comparison', async ({ page }) => {
+  test('services section renders with service cards', async ({ page }) => {
     await page.goto('/', { waitUntil: 'networkidle' });
-    const capabilities = page.locator('#capabilities');
-    await expect(capabilities).toBeVisible();
-    await expect(capabilities).toContainText('Built for speed, clarity, and scale.');
-
-    // Check 3-tier headers
-    await expect(capabilities).toContainText('Speed');
-    await expect(capabilities).toContainText('Core Web Vitals');
-    await expect(capabilities).toContainText('Security');
-
-    // Check status badges
-    await expect(capabilities).toContainText('v4');
-    await expect(capabilities).toContainText('MySQL 8');
+    const services = page.locator('#services');
+    await expect(services).toBeVisible();
+    await expect(services).toContainText('Specialized Digital Services');
+    await expect(services).toContainText('Website Development');
   });
 });

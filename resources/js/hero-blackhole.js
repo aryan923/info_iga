@@ -426,7 +426,7 @@ function initCosmicJourney() {
     const workSection = document.getElementById('work');
     const workPinStage = document.getElementById('work-pin-stage');
     const orbitalStage = document.getElementById('work-orbital-stage');
-    const capabilitiesSection = document.getElementById('capabilities');
+    const capabilitiesSection = document.getElementById('horizon-flow-wrap') || document.getElementById('services');
     const orbitCards = Array.from(document.querySelectorAll('[data-orbit-card]'));
     const orbitCounter = document.getElementById('orbit-active-index');
 
