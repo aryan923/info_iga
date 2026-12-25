@@ -334,11 +334,50 @@ function initHorizonLightFlow() {
     });
 }
 
+function initFaqAccordion() {
+    const toggles = document.querySelectorAll('[data-faq-toggle]');
+    if (!toggles.length) return;
+
+    toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const panel = item?.querySelector('[data-faq-panel]');
+            const icon = btn.querySelector('[data-faq-icon]');
+            if (!panel) return;
+
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+
+            // Collapse all others for clean single-open rhythm
+            toggles.forEach((other) => {
+                const otherItem = other.closest('.faq-item');
+                const otherPanel = otherItem?.querySelector('[data-faq-panel]');
+                const otherIcon = other.querySelector('[data-faq-icon]');
+                other.setAttribute('aria-expanded', 'false');
+                if (otherPanel) otherPanel.classList.add('hidden');
+                if (otherIcon) {
+                    otherIcon.classList.remove('rotate-45', 'text-sky-300');
+                    otherIcon.classList.add('text-slate-400');
+                }
+            });
+
+            if (!isExpanded) {
+                btn.setAttribute('aria-expanded', 'true');
+                panel.classList.remove('hidden');
+                if (icon) {
+                    icon.classList.add('rotate-45', 'text-sky-300');
+                    icon.classList.remove('text-slate-400');
+                }
+            }
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initGlassSpotlights();
     initScrollReveals();
     initHorizonLightFlow();
+    initFaqAccordion();
     initProjectCursorPill();
     initInteractiveTabsAndFilters();
     initMobileNavbar();

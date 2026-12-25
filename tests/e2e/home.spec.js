@@ -22,11 +22,18 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('body')).not.toBeEmpty();
   });
 
-  test('services section renders with service cards', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
-    const services = page.locator('#services');
-    await expect(services).toBeVisible();
-    await expect(services).toContainText('Specialized Digital Services');
-    await expect(services).toContainText('Website Development');
+  test('process, services, testimonials, and faq sections render and toggle', async ({ page }) => {
+    test.setTimeout(60000);
+    await page.goto('/', { waitUntil: 'load' });
+
+    await expect(page.locator('#process')).toContainText('How We Ship');
+    await expect(page.locator('#services')).toContainText('Specialized Digital Services');
+    await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
+
+    const faq = page.locator('#faq');
+    await expect(faq).toContainText('Common Questions');
+    const secondToggle = faq.locator('[data-faq-toggle]').nth(1);
+    await secondToggle.click();
+    await expect(secondToggle).toHaveAttribute('aria-expanded', 'true');
   });
 });

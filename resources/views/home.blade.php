@@ -203,7 +203,76 @@
 
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
-        <!-- 4. SPECIALIZED DIGITAL SERVICES -->
+        <!-- 4. HOW WE SHIP (4-Step Delivery Cadence) -->
+        <section id="process" class="horizon-section relative py-20 md:py-24 space-y-12">
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
+            <div class="horizon-section-wash" aria-hidden="true"></div>
+
+            <div data-reveal="up" class="max-w-3xl space-y-3">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    How We Ship
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    From initial scope to production launch, every build follows a clear, predictable cadence.
+                </p>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300">01</span>
+                        <span class="text-slate-500">DAY 1&ndash;2</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Discovery</h3>
+                        <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                            Align on goals, user flows, technical architecture, and an itemized launch roadmap.
+                        </p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300">02</span>
+                        <span class="text-slate-500">WEEK 1</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Design &amp; Motion</h3>
+                        <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                            Craft responsive layouts, glassmorphic interfaces, and smooth scroll choreography.
+                        </p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay-2 rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300">03</span>
+                        <span class="text-slate-500">WEEK 2&ndash;3</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Full-Stack Build</h3>
+                        <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                            Engineer clean Laravel routes, fast queries, SEO structure, and interactive components.
+                        </p>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft rounded-3xl p-6 flex flex-col justify-between space-y-5">
+                    <div class="flex items-center justify-between font-mono text-xs">
+                        <span class="text-sky-300">04</span>
+                        <span class="text-slate-500">GO-LIVE</span>
+                    </div>
+                    <div class="space-y-2">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Launch &amp; Care</h3>
+                        <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                            Zero-downtime deploy, automated backups, speed verification, and full code ownership.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. SPECIALIZED DIGITAL SERVICES -->
         <section id="services" class="horizon-section relative py-20 md:py-24 space-y-12">
             <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
@@ -332,6 +401,144 @@
             </div>
         </div>
     </section>
+
+        <!-- 6. CLIENT TESTIMONIALS -->
+        <section id="testimonials" class="horizon-section relative py-20 md:py-24 space-y-12">
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
+            <div class="horizon-section-wash" aria-hidden="true"></div>
+
+            <div data-reveal="up" class="max-w-3xl space-y-3">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Trusted by Teams Who Ship Fast
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Measurable results from founders and product leads we have partnered with.
+                </p>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft rounded-3xl p-6 md:p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="text-slate-400 uppercase tracking-wider">PulseFin Analytics</span>
+                            <span class="glass-pill px-2.5 py-0.5 rounded-full text-emerald-300">+310% Engagement</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-[#D7DCE7] leading-relaxed">
+                            &ldquo;Info IGA rebuilt our heavy dashboard from scratch. Queries dropped under 120ms and users actually explore our live analytics now.&rdquo;
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/[0.07]">
+                        <div class="text-sm font-semibold text-white">Elena Vance</div>
+                        <div class="font-mono text-[11px] text-slate-500">Head of Product</div>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay rounded-3xl p-6 md:p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="text-slate-400 uppercase tracking-wider">Veloce Commerce</span>
+                            <span class="glass-pill px-2.5 py-0.5 rounded-full text-amber-300">4.8% Checkout Rate</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-[#D7DCE7] leading-relaxed">
+                            &ldquo;Our previous store felt sluggish on mobile. Their custom checkout flow and motion polish paid for the project within the first month.&rdquo;
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/[0.07]">
+                        <div class="text-sm font-semibold text-white">Marcus Thorne</div>
+                        <div class="font-mono text-[11px] text-slate-500">Co-Founder</div>
+                    </div>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight border-beam border-beam-soft border-beam-delay-2 rounded-3xl p-6 md:p-7 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between font-mono text-[11px]">
+                            <span class="text-slate-400 uppercase tracking-wider">Nexus AI Ops</span>
+                            <span class="glass-pill px-2.5 py-0.5 rounded-full text-cyan-300">-64% Manual Ops</span>
+                        </div>
+                        <p class="text-sm sm:text-base text-[#D7DCE7] leading-relaxed">
+                            &ldquo;Clean code, zero hand-holding, and clear weekly milestones. They turned a messy internal workflow into a calm, fast product.&rdquo;
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/[0.07]">
+                        <div class="text-sm font-semibold text-white">Priya Nair</div>
+                        <div class="font-mono text-[11px] text-slate-500">VP of Operations</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. FREQUENTLY ASKED QUESTIONS -->
+        <section id="faq" class="horizon-section relative py-20 md:py-24">
+            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
+            <div class="horizon-section-wash" aria-hidden="true"></div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+                <div data-reveal="up" class="lg:col-span-4 space-y-4">
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-gradient-hero">
+                        Common Questions
+                    </h2>
+                    <p class="text-sm sm:text-base text-[#A1A8B8] leading-relaxed">
+                        Straight answers on timelines, ownership, hosting, and post-launch support.
+                    </p>
+                    <a href="#quick-enquiry" class="inline-flex items-center gap-2 text-xs font-mono text-sky-300 hover:text-white transition-colors uppercase tracking-wider pt-1">
+                        <span>Ask something specific</span>
+                        <span>&rarr;</span>
+                    </a>
+                </div>
+
+                <div data-reveal="stagger" class="lg:col-span-8 space-y-3">
+                    <div data-reveal-item class="faq-item glass-panel rounded-2xl overflow-hidden">
+                        <button type="button" data-faq-toggle aria-expanded="true" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+                            <span class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">How long does a typical website or web app take?</span>
+                            <span data-faq-icon class="font-mono text-lg text-sky-300 shrink-0 transition-transform duration-200 rotate-45">+</span>
+                        </button>
+                        <div data-faq-panel class="px-6 pb-5 text-sm text-[#A1A8B8] leading-relaxed">
+                            Marketing and interactive brand sites typically ship in 2 to 3 weeks. Custom Laravel platforms, client portals, or e-commerce systems take 4 to 6 weeks depending on integrations.
+                        </div>
+                    </div>
+
+                    <div data-reveal-item class="faq-item glass-panel rounded-2xl overflow-hidden">
+                        <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+                            <span class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Do we own 100% of the source code and design assets?</span>
+                            <span data-faq-icon class="font-mono text-lg text-slate-400 shrink-0 transition-transform duration-200">+</span>
+                        </button>
+                        <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#A1A8B8] leading-relaxed">
+                            Yes. Once launched, you receive full ownership of the Git repository, custom UI components, database schema, and visual assets with zero recurring platform lock-in.
+                        </div>
+                    </div>
+
+                    <div data-reveal-item class="faq-item glass-panel rounded-2xl overflow-hidden">
+                        <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+                            <span class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Can you deploy onto our existing hosting or VPS?</span>
+                            <span data-faq-icon class="font-mono text-lg text-slate-400 shrink-0 transition-transform duration-200">+</span>
+                        </button>
+                        <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#A1A8B8] leading-relaxed">
+                            Yes. We configure automated Git deployments for Hostinger, AWS, DigitalOcean, or your own VPS, including SSL, environment setup, and database migrations.
+                        </div>
+                    </div>
+
+                    <div data-reveal-item class="faq-item glass-panel rounded-2xl overflow-hidden">
+                        <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+                            <span class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">How do revisions and progress updates work?</span>
+                            <span data-faq-icon class="font-mono text-lg text-slate-400 shrink-0 transition-transform duration-200">+</span>
+                        </button>
+                        <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#A1A8B8] leading-relaxed">
+                            You get a live staging preview from week one so you can test animations, copy, and mobile layouts directly in your browser with fast iteration loops.
+                        </div>
+                    </div>
+
+                    <div data-reveal-item class="faq-item glass-panel rounded-2xl overflow-hidden">
+                        <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
+                            <span class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Do you offer ongoing maintenance after launch?</span>
+                            <span data-faq-icon class="font-mono text-lg text-slate-400 shrink-0 transition-transform duration-200">+</span>
+                        </button>
+                        <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#A1A8B8] leading-relaxed">
+                            Every build includes post-launch stabilization support, and you can opt into a managed care plan for uptime monitoring, security patches, backups, and feature updates.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
 
     </div>
 
