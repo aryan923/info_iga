@@ -207,111 +207,128 @@
         <section id="capabilities" class="horizon-section relative py-20 md:py-24 space-y-12">
             <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
             <div class="horizon-section-wash" aria-hidden="true"></div>
-        <div data-reveal="up" class="max-w-3xl space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
-                Built for speed, clarity, and scale.
-            </h2>
-            <p class="text-[#A1A8B8] text-base leading-relaxed">
-                Every website we deliver combines clean backend engineering with smooth motion and interactive data storytelling.
-            </p>
-        </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-            <!-- Left Wide Interactive Tabbed Bento Card -->
-            <div data-reveal-item class="lg:col-span-7 glass-panel glass-spotlight border-beam rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-white/[0.07] pb-5">
-                    <div>
-                        <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">How Info IGA Elevates Your Stack</h3>
+            <div data-reveal="up" class="max-w-3xl space-y-3">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Built for speed, clarity, and scale.
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Every website we deliver combines clean backend engineering with smooth motion and interactive data storytelling.
+                </p>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Wide: 3-Tier Comparison Bento -->
+                <div data-reveal-item class="lg:col-span-7 glass-panel glass-spotlight border-beam rounded-3xl p-6 md:p-8 flex flex-col space-y-5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Performance Benchmarks</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Interactive comparison of legacy vs optimized builds.</p>
+
+                    <!-- Tier 1: Speed -->
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Speed</span>
+                                <span class="glass-pill px-2 py-0.5 rounded-full font-mono text-[10px] text-emerald-300">v4</span>
+                            </div>
+                            <span class="text-xs font-mono text-slate-300">350 ms</span>
+                        </div>
+                        <div class="flex items-end gap-3">
+                            <div class="flex-1">
+                                <div class="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-full bg-rose-500/60 rounded-full transition-[width] duration-700 ease-out" style="width: 100%"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Legacy Monolith</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-[14%] bg-gradient-to-r from-neon-indigo to-neon-cyan rounded-full transition-[width] duration-700 ease-out delay-100" style="width: 14%"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Info IGA Optimized</div>
+                            </div>
+                        </div>
                     </div>
-                    <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-white/[0.03] border border-white/[0.08]">
-                        <button type="button" data-bento-tab="speed" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-white/10 text-white border border-white/20 transition-all">Speed</button>
-                        <button type="button" data-bento-tab="visuals" class="px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 border border-transparent hover:text-white transition-all">Infographics</button>
-                        <button type="button" data-bento-tab="security" class="px-3 py-1.5 rounded-lg text-xs font-mono text-slate-400 border border-transparent hover:text-white transition-all">Security</button>
+
+                    <!-- Tier 2: Core Web Vitals -->
+                    <div class="pt-2 border-t border-white/[0.07] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Core Web Vitals</span>
+                                <span class="glass-pill px-2 py-0.5 rounded-full font-mono text-[10px] text-cyan-300">PHP 8.2+</span>
+                            </div>
+                            <span class="text-xs font-mono text-emerald-300">99+ Score</span>
+                        </div>
+                        <div class="flex items-end gap-3">
+                            <div class="flex-1">
+                                <div class="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-1/3 bg-slate-500/60 rounded-full"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Average Sites</div>
+                            </div>
+                            <div class="flex-1">
+                                <div class="h-1.5 rounded-full bg-white/[0.05] overflow-hidden">
+                                    <div class="h-full w-[95%] bg-gradient-to-r from-neon-indigo to-neon-cyan rounded-full"></div>
+                                </div>
+                                <div class="text-[10px] text-slate-600 mt-0.5">Info IGA Build</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Tier 3: Security -->
+                    <div class="pt-2 border-t border-white/[0.07] space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <span class="font-mono text-xs text-slate-400 uppercase tracking-wider">Security</span>
+                                <span class="glass-pill px-2 py-0.5 rounded-full font-mono text-[10px] text-amber-300">MySQL 8</span>
+                            </div>
+                            <span class="text-xs font-mono text-emerald-300">Zero Breaches</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 text-xs font-mono">
+                            <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
+                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-slate-300">SSL / HSTS Active</span>
+                            </div>
+                            <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
+                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-slate-300">RBAC Permissions</span>
+                            </div>
+                            <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
+                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-slate-300">Zero .env Exposure</span>
+                            </div>
+                            <div class="flex items-center gap-2 rounded-xl bg-[#000000]/75 border border-white/[0.06] px-3 py-2">
+                                <span class="text-emerald-400">.checkmark;</span>
+                                <span class="text-slate-300">Daily Backups</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Tab 1: Speed -->
-                <div data-bento-panel="speed" class="space-y-5">
-                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
-                        Route/config caching, optimized Eloquent queries, and lightweight Vite bundles eliminate bloated JS payloads—delivering sub-400ms interactions.
-                    </p>
-                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 space-y-3 font-mono text-xs">
-                        <div class="flex items-center justify-between text-slate-400">
-                            <span>Legacy Monolith</span>
-                            <span class="text-rose-400">2,840 ms</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-white/[0.05] overflow-hidden">
-                            <div class="h-full w-full bg-rose-500/60 rounded-full"></div>
-                        </div>
-                        <div class="flex items-center justify-between text-slate-200 pt-1">
-                            <span>Info IGA Optimized Build</span>
-                            <span class="text-emerald-400 font-semibold">350 ms (-87.6%)</span>
-                        </div>
-                        <div class="h-2 rounded-full bg-white/[0.05] overflow-hidden">
-                            <div class="h-full w-[14%] bg-gradient-to-r from-neon-indigo to-neon-cyan rounded-full"></div>
-                        </div>
+                <!-- Right Standards Card -->
+                <div data-reveal-item class="lg:col-span-5 glass-panel glass-spotlight border-beam border-beam-delay rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
+                    <div class="space-y-2">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Delivered Production-Ready</h3>
+                        <p class="text-sm text-[#A1A8B8]">
+                            Clean source code, fast page rendering, and reliable deployment on your own hosting or cloud.
+                        </p>
                     </div>
-                </div>
 
-                <!-- Tab 2: Infographics -->
-                <div data-bento-panel="visuals" class="hidden space-y-5">
-                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
-                        Instead of burying value behind paragraphs, we craft interactive SVG diagrams, live ROI calculators, and glassmorphic product walkthroughs.
-                    </p>
-                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 flex items-center justify-between gap-4">
-                        <svg class="w-full h-24" viewBox="0 0 360 80" fill="none">
-                            <path d="M10 64 C 70 60, 100 26, 170 36 C 230 44, 270 14, 350 16" class="stroke-neon-cyan stroke-[2.5]" />
-                            <path d="M10 64 C 70 60, 100 26, 170 36 C 230 44, 270 14, 350 16" class="stroke-white/40 stroke-[1] animate-cyber-flow" />
-                            <circle cx="170" cy="36" r="4.5" class="fill-neon-indigo" />
-                            <circle cx="350" cy="16" r="5" class="fill-neon-cyan" />
-                        </svg>
-                        <div class="shrink-0 text-right font-mono">
-                            <div class="text-xs text-slate-500">AVG SESSION</div>
-                            <div class="text-lg font-bold text-neon-cyan">+40% Time</div>
+                    <div class="space-y-3 pt-4 border-t border-white/[0.07] text-xs font-mono">
+                        <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
+                            <span class="text-slate-400">Proposal Turnaround</span>
+                            <span class="text-white font-semibold">Within 24 hours</span>
                         </div>
-                    </div>
-                </div>
-
-                <!-- Tab 3: Security -->
-                <div data-bento-panel="security" class="hidden space-y-5">
-                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
-                        Role-based access control, CSRF/XSS hardening, encrypted TLS delivery, and automated database backups built into every production deploy.
-                    </p>
-                    <div class="rounded-2xl bg-[#000000]/80 border border-white/[0.07] p-4 grid grid-cols-2 gap-3 font-mono text-xs">
-                        <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>SSL / HSTS Active</span></div>
-                        <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>RBAC Permissions</span></div>
-                        <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>Zero `.env` Exposure</span></div>
-                        <div class="flex items-center gap-2 text-emerald-400"><span>&#10003;</span><span>Daily Automated Backups</span></div>
+                        <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
+                            <span class="text-slate-400">Code Ownership</span>
+                            <span class="text-emerald-400 font-semibold">100% Yours</span>
+                        </div>
+                        <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
+                            <span class="text-slate-400">Post-Launch Support</span>
+                            <span class="text-neon-cyan font-semibold">Included</span>
+                        </div>
                     </div>
                 </div>
             </div>
-
-            <!-- Right Standards Card -->
-            <div data-reveal-item class="lg:col-span-5 glass-panel glass-spotlight border-beam border-beam-delay rounded-3xl p-6 md:p-8 flex flex-col justify-between space-y-6">
-                <div class="space-y-2">
-                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Delivered Production-Ready</h3>
-                    <p class="text-sm text-[#A1A8B8]">
-                        Clean source code, fast page rendering, and reliable deployment on your own hosting or cloud.
-                    </p>
-                </div>
-
-                <div class="space-y-3 pt-4 border-t border-white/[0.07] text-xs font-mono">
-                    <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
-                        <span class="text-slate-400">Proposal Turnaround</span>
-                        <span class="text-white font-semibold">Within 24 hours</span>
-                    </div>
-                    <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
-                        <span class="text-slate-400">Code Ownership</span>
-                        <span class="text-emerald-400 font-semibold">100% Yours</span>
-                    </div>
-                    <div class="flex items-center justify-between rounded-xl bg-[#000000]/75 border border-white/[0.06] px-4 py-3">
-                        <span class="text-slate-400">Post-Launch Support</span>
-                        <span class="text-neon-cyan font-semibold">Included</span>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+        </section>
 
         <!-- 5. SPECIALIZED DIGITAL SERVICES -->
         <section id="services" class="horizon-section relative py-20 md:py-24 space-y-12">
