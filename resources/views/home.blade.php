@@ -209,10 +209,29 @@
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
-                    <div class="resend-emblem-aura bg-sky-500/25"></div>
-                    <div class="resend-emblem text-sky-300">
-                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z" />
+                    <div class="resend-emblem-aura bg-sky-500/30"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.44); --emblem-rim: rgba(56, 189, 248, 0.55); --emblem-shadow: rgba(56, 189, 248, 0.35);">
+                        <!-- 3D-lit Stacked Kinetic Glass Planes -->
+                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                            <defs>
+                                <linearGradient id="proc-top" x1="12" y1="10" x2="52" y2="38" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#334155" />
+                                    <stop offset="55%" stop-color="#1E293B" />
+                                    <stop offset="100%" stop-color="#0B1120" />
+                                </linearGradient>
+                                <linearGradient id="proc-rim" x1="32" y1="14" x2="32" y2="54" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="rgba(255,255,255,0.45)" />
+                                    <stop offset="60%" stop-color="rgba(56,189,248,0.6)" />
+                                    <stop offset="100%" stop-color="#7DD3FC" />
+                                </linearGradient>
+                            </defs>
+                            <!-- Bottom lit layer -->
+                            <path d="M32 49L12 38L32 27L52 38L32 49Z" fill="#0B1324" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="1.2" />
+                            <!-- Middle layer -->
+                            <path d="M32 41L12 30L32 19L52 30L32 41Z" fill="#131B2E" stroke="rgba(186,230,253,0.45)" stroke-width="1.1" />
+                            <!-- Top 3D plane -->
+                            <path d="M32 33L12 22L32 11L52 22L32 33Z" fill="url(#proc-top)" stroke="url(#proc-rim)" stroke-width="1.25" />
+                            <ellipse cx="32" cy="49" rx="14" ry="3.5" fill="#38BDF8" fill-opacity="0.32" />
                         </svg>
                     </div>
                 </div>
@@ -416,10 +435,22 @@
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
-                    <div class="resend-emblem-aura bg-emerald-500/22"></div>
-                    <div class="resend-emblem text-emerald-300">
-                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12c0 1.268-.63 2.39-1.593 3.068a3.745 3.745 0 01-1.043 3.296 3.745 3.745 0 01-3.296 1.043A3.745 3.745 0 0112 21c-1.268 0-2.39-.63-3.068-1.593a3.746 3.746 0 01-3.296-1.043 3.745 3.745 0 01-1.043-3.296A3.745 3.745 0 013 12c0-1.268.63-2.39 1.593-3.068a3.745 3.745 0 011.043-3.296 3.746 3.746 0 013.296-1.043A3.746 3.746 0 0112 3c1.268 0 2.39.63 3.068 1.593a3.746 3.746 0 013.296 1.043 3.746 3.746 0 011.043 3.296A3.745 3.745 0 0121 12z" />
+                    <div class="resend-emblem-aura bg-emerald-500/26"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(16, 185, 129, 0.40); --emblem-rim: rgba(52, 211, 153, 0.55); --emblem-shadow: rgba(16, 185, 129, 0.34);">
+                        <!-- 3D-lit Faceted Dark Chrome Sphere / Orb (zero checkmark icon) -->
+                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                            <defs>
+                                <radialGradient id="orb-body" cx="38%" cy="28%" r="68%">
+                                    <stop offset="0%" stop-color="#475569" />
+                                    <stop offset="42%" stop-color="#1E293B" />
+                                    <stop offset="82%" stop-color="#090D16" />
+                                    <stop offset="100%" stop-color="#10B981" stop-opacity="0.65" />
+                                </radialGradient>
+                            </defs>
+                            <circle cx="32" cy="31" r="19" fill="url(#orb-body)" stroke="rgba(255,255,255,0.22)" stroke-width="1.1" />
+                            <ellipse cx="32" cy="31" rx="19" ry="7.5" transform="rotate(-18 32 31)" stroke="rgba(167,243,208,0.45)" stroke-width="1" />
+                            <ellipse cx="32" cy="31" rx="19" ry="7.5" transform="rotate(24 32 31)" stroke="rgba(255,255,255,0.20)" stroke-width="0.9" />
+                            <path d="M19 44C23 48.5 41 48.5 45 44" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-opacity="0.8" />
                         </svg>
                     </div>
                 </div>
@@ -489,10 +520,28 @@
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
-                    <div class="resend-emblem-aura bg-indigo-500/28"></div>
-                    <div class="resend-emblem text-indigo-300">
-                        <svg class="w-7 h-7" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75" />
+                    <div class="resend-emblem-aura bg-indigo-500/32"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(99, 102, 241, 0.48); --emblem-rim: rgba(129, 140, 248, 0.60); --emblem-shadow: rgba(99, 102, 241, 0.38);">
+                        <!-- 3D-lit Isometric Prism / Architectural Cube -->
+                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                            <defs>
+                                <linearGradient id="cube-top" x1="16" y1="12" x2="48" y2="32" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#475569" />
+                                    <stop offset="100%" stop-color="#1E293B" />
+                                </linearGradient>
+                                <linearGradient id="cube-left" x1="14" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#1E293B" />
+                                    <stop offset="100%" stop-color="#312E81" />
+                                </linearGradient>
+                                <linearGradient id="cube-right" x1="48" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#0F172A" />
+                                    <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.85" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 12L50 22.5L32 33L14 22.5L32 12Z" fill="url(#cube-top)" stroke="rgba(255,255,255,0.38)" stroke-width="1.15" />
+                            <path d="M14 22.5L32 33V52L14 41.5V22.5Z" fill="url(#cube-left)" stroke="rgba(165,180,252,0.42)" stroke-width="1.15" />
+                            <path d="M50 22.5L32 33V52L50 41.5V22.5Z" fill="url(#cube-right)" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.15" />
+                            <path d="M23 47L32 52L41 47" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round" />
                         </svg>
                     </div>
                 </div>
