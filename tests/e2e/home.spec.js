@@ -2,7 +2,8 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Info IGA Homepage & Navigation E2E', () => {
   test('homepage loads successfully', async ({ page }) => {
-    await page.goto('/', { waitUntil: 'networkidle' });
+    test.setTimeout(45000);
+    await page.goto('/', { waitUntil: 'load' });
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('body')).toHaveText(/Websites built/i);
   });

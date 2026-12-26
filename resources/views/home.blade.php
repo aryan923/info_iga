@@ -203,9 +203,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
         <!-- 4. HOW WE SHIP (Centered Resend-style Neon Emblem + Heading) -->
-        <section id="process" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
-            <div class="horizon-section-wash" aria-hidden="true"></div>
+        <section id="process" class="horizon-section relative py-24 md:py-32 space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -299,9 +297,7 @@
         </section>
 
         <!-- 5. SPECIALIZED DIGITAL SERVICES -->
-        <section id="services" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
-            <div class="horizon-section-wash" aria-hidden="true"></div>
+        <section id="services" class="horizon-section relative py-24 md:py-32 space-y-12">
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="space-y-3 max-w-2xl">
                 <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
@@ -429,9 +425,7 @@
     </section>
 
         <!-- 6. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
-        <section id="testimonials" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
-            <div class="horizon-section-wash" aria-hidden="true"></div>
+        <section id="testimonials" class="horizon-section relative py-24 md:py-32 space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -514,9 +508,7 @@
         </section>
 
         <!-- 7. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (Centered Neon Emblem + Interactive Card) -->
-        <section id="scope-estimator" class="horizon-section relative py-20 md:py-24 space-y-12">
-            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
-            <div class="horizon-section-wash" aria-hidden="true"></div>
+        <section id="scope-estimator" class="horizon-section relative py-24 md:py-32 space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -645,9 +637,7 @@
         </section>
 
         <!-- 8. FREQUENTLY ASKED QUESTIONS -->
-        <section id="faq" class="horizon-section relative py-20 md:py-24">
-            <div class="horizon-band-glow -mt-20 md:-mt-24 mb-20 md:mb-24" aria-hidden="true"></div>
-            <div class="horizon-section-wash" aria-hidden="true"></div>
+        <section id="faq" class="horizon-section relative py-24 md:py-32">
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <div data-reveal="up" class="lg:col-span-4 space-y-4">
@@ -719,13 +709,11 @@
 
     </div>
 
-    <!-- 6. QUICK ENQUIRY SECTION (Blue Horizon Finale) -->
-    <section id="quick-enquiry" class="horizon-section relative z-10 w-full bg-transparent overflow-hidden mt-8">
-        <div class="horizon-band-glow" aria-hidden="true"></div>
-        <div class="horizon-section-wash" aria-hidden="true"></div>
-        <div class="absolute inset-0 bg-[radial-gradient(ellipse_62%_65%_at_25%_50%,rgba(56,189,248,0.11),transparent_72%),radial-gradient(ellipse_52%_55%_at_78%_35%,rgba(99,102,241,0.13),transparent_68%)] pointer-events-none"></div>
+    <!-- 9. QUICK ENQUIRY SECTION (Seamless Pure-Black Finale) -->
+    <section id="quick-enquiry" class="horizon-section relative z-10 w-full bg-transparent overflow-hidden">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_76%_50%,rgba(99,102,241,0.08),transparent_72%),radial-gradient(ellipse_45%_45%_at_28%_45%,rgba(56,189,248,0.06),transparent_70%)] pointer-events-none"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-20 md:py-24 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
         <!-- Left Copy -->
         <div data-reveal="up" class="lg:col-span-6 space-y-6">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero leading-tight">
