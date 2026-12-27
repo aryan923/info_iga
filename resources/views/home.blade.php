@@ -9,32 +9,32 @@
 <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
     <!-- 1. HERO SECTION (Independent Full-Viewport Section — Never Overlapped by Work) -->
-    <section id="hero-section" class="relative z-20 -mt-24 md:-mt-28 min-h-svh flex flex-col justify-between gap-8 pt-24 md:pt-28 pb-6">
-        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-8 items-center">
-            <!-- Left Copy -->
-            <div id="hero-copy-wrap" class="lg:col-span-6 space-y-5 lg:-mt-4">
-                <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
+    <section id="hero-section" class="relative z-20 -mt-24 md:-mt-28 min-h-svh flex flex-col justify-between gap-5 lg:gap-8 pt-20 md:pt-28 pb-5 md:pb-6">
+        <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
+            <!-- Left Copy (Below Black Hole on Mobile, Left on Desktop) -->
+            <div id="hero-copy-wrap" class="order-2 lg:order-1 lg:col-span-6 space-y-4 lg:space-y-5 lg:-mt-4">
+                <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
                     Websites built to explain, move, and convert.
                 </h1>
 
-                <p data-reveal="hero" class="text-[#A1A8B8] text-base sm:text-lg max-w-lg leading-relaxed">
+                <p data-reveal="hero" class="text-[#A1A8B8] text-sm sm:text-lg max-w-lg leading-relaxed">
                     We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
                 </p>
 
-                <div data-reveal="hero" class="flex flex-wrap items-center gap-4 pt-2">
-                    <a href="/contact" class="px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                <div data-reveal="hero" class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
+                    <a href="/contact" class="px-5 py-2.5 sm:py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
                         Start a Project
                     </a>
-                    <a href="#work" class="glass-pill px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
+                    <a href="#work" class="glass-pill px-5 py-2.5 sm:py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
                         <span>Explore Work</span>
                         <span class="text-slate-400">&rarr;</span>
                     </a>
                 </div>
             </div>
 
-            <!-- Right Interactive Anchor for Fixed Black Hole Shader -->
-            <div data-reveal="hero" class="lg:col-span-6 relative lg:-mt-4">
-                <div id="hero-blackhole-anchor" aria-label="Interactive black hole visual" class="relative w-full h-[270px] sm:h-[380px] lg:h-[490px] cursor-grab select-none flex items-center justify-center">
+            <!-- Interactive Anchor for Fixed Black Hole Shader (Above Copy on Mobile, Right on Desktop) -->
+            <div data-reveal="hero" class="order-1 lg:order-2 lg:col-span-6 relative lg:-mt-4">
+                <div id="hero-blackhole-anchor" aria-label="Interactive black hole visual" class="relative w-full h-[220px] sm:h-[340px] lg:h-[490px] cursor-grab select-none flex items-center justify-center">
                     <div class="w-3/4 h-3/4 rounded-full bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.08)_0%,rgba(99,102,241,0.05)_48%,transparent_72%)] blur-2xl pointer-events-none"></div>
                 </div>
             </div>
@@ -61,7 +61,7 @@
     </section>
 
     <!-- 2. EMPTY COSMIC SPACE TRANSITION (Zero Text — Black Hole Glides & Levels Edge-On Here) -->
-    <div id="space-transition" aria-hidden="true" class="hidden md:block relative z-10 h-[75vh] pointer-events-none"></div>
+    <div id="space-transition" aria-hidden="true" class="block relative z-10 h-[34vh] md:h-[75vh] pointer-events-none"></div>
 
     <!-- 3. FEATURED WORK (Separate Full-Viewport Section — Autonomous Horizon Orbit, No Extra Pin Runway) -->
     <section id="work" class="relative z-20 pt-12 md:pt-0 pb-20 md:pb-12">
@@ -203,7 +203,7 @@
     <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8">
 
         <!-- 4. HOW WE SHIP (Centered Resend-style Neon Emblem + Heading) -->
-        <section id="process" class="horizon-section relative py-24 md:py-32 space-y-12">
+        <section id="process" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -297,7 +297,7 @@
         </section>
 
         <!-- 5. SPECIALIZED DIGITAL SERVICES -->
-        <section id="services" class="horizon-section relative py-24 md:py-32 space-y-12">
+        <section id="services" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="space-y-3 max-w-2xl">
                 <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
@@ -425,7 +425,7 @@
     </section>
 
         <!-- 6. CUSTOM ADMIN SYSTEMS SHOWCASE (Centered 3D Emblem + 3-Tab Interactive Command Center) -->
-        <section id="admin-showcase" class="horizon-section relative py-24 md:py-32 space-y-12">
+        <section id="admin-showcase" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
                     <div class="resend-emblem-aura bg-sky-500/28"></div>
@@ -483,25 +483,29 @@
                     </div>
                 </div>
 
-                <!-- Panel 1: Store Performance Overview -->
-                <div data-admin-panel="overview" class="p-5 sm:p-8 space-y-6">
-                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                        <div>
-                            <div class="flex items-center gap-2.5">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white">Store Performance Overview</h3>
-                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-300">&bull; LIVE</span>
-                            </div>
-                            <p class="text-xs text-slate-400 mt-0.5">Monitor sales, fulfillment pipelines, inventory stock levels, and customer orders.</p>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-2 font-mono text-[10px]">
-                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400">7 Days</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-neon-indigo/25 border border-neon-indigo/50 text-white">30 Days</span>
-                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300">Currency: INR (&#8377;)</span>
-                        </div>
-                    </div>
+                <!-- Scaled Desktop Viewport on Mobile so Whole Dashboard is Visible at Once -->
+                <div id="admin-scale-viewport" class="relative w-full overflow-hidden">
+                    <div id="admin-scale-canvas" class="w-[820px] md:w-full origin-top-left">
 
-                    <!-- 4 KPI Telemetry Cards -->
-                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <!-- Panel 1: Store Performance Overview -->
+                        <div data-admin-panel="overview" class="p-6 sm:p-8 space-y-6">
+                            <div class="flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="flex items-center gap-2.5">
+                                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white">Store Performance Overview</h3>
+                                        <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-300">&bull; LIVE</span>
+                                    </div>
+                                    <p class="text-xs text-slate-400 mt-0.5">Monitor sales, fulfillment pipelines, inventory stock levels, and customer orders.</p>
+                                </div>
+                                <div class="flex items-center gap-2 font-mono text-[10px] shrink-0">
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400">7 Days</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-neon-indigo/25 border border-neon-indigo/50 text-white">30 Days</span>
+                                    <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300">Currency: INR (&#8377;)</span>
+                                </div>
+                            </div>
+
+                            <!-- 4 KPI Telemetry Cards -->
+                            <div class="grid grid-cols-4 gap-4">
                         <div class="rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-4 space-y-2">
                             <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase tracking-wider">
                                 <span>Total Store Revenue</span>
@@ -540,13 +544,13 @@
                     </div>
 
                     <!-- Fulfillment Pipeline + Payment Channels -->
-                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                        <div class="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 space-y-4">
+                    <div class="grid grid-cols-12 gap-4">
+                        <div class="col-span-7 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 space-y-4">
                             <div class="flex items-center justify-between">
                                 <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-white">Order Fulfillment Pipeline</h4>
                                 <span class="font-mono text-[11px] text-indigo-300">6 Stages Synced</span>
                             </div>
-                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono">
+                            <div class="grid grid-cols-3 gap-3 font-mono">
                                 <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
                                     <div class="text-base font-bold text-white">0</div>
                                     <div class="text-[10px] text-amber-400 mt-0.5">UNPAID</div>
@@ -574,7 +578,7 @@
                             </div>
                         </div>
 
-                        <div class="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 flex flex-col justify-between space-y-4">
+                        <div class="col-span-5 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 flex flex-col justify-between space-y-4">
                             <div class="flex items-center justify-between">
                                 <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-white">Payment Channels</h4>
                                 <span class="font-mono text-[11px] text-slate-400">By Share</span>
@@ -730,11 +734,13 @@
                         </table>
                     </div>
                 </div>
+                    </div>
+                </div>
             </div>
         </section>
 
         <!-- 6. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
-        <section id="testimonials" class="horizon-section relative py-24 md:py-32 space-y-12">
+        <section id="testimonials" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -817,7 +823,7 @@
         </section>
 
         <!-- 7. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (Centered Neon Emblem + Interactive Card) -->
-        <section id="scope-estimator" class="horizon-section relative py-24 md:py-32 space-y-12">
+        <section id="scope-estimator" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
@@ -946,7 +952,7 @@
         </section>
 
         <!-- 8. FREQUENTLY ASKED QUESTIONS -->
-        <section id="faq" class="horizon-section relative py-24 md:py-32">
+        <section id="faq" class="horizon-section relative py-14 md:py-28">
 
             <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
                 <div data-reveal="up" class="lg:col-span-4 space-y-4">
@@ -1022,7 +1028,7 @@
     <section id="quick-enquiry" class="horizon-section relative z-10 w-full bg-transparent overflow-hidden">
         <div class="absolute inset-0 bg-[radial-gradient(ellipse_55%_55%_at_76%_50%,rgba(99,102,241,0.08),transparent_72%),radial-gradient(ellipse_45%_45%_at_28%_45%,rgba(56,189,248,0.06),transparent_70%)] pointer-events-none"></div>
 
-    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-24 md:py-32 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+    <div class="relative z-10 max-w-7xl mx-auto px-4 md:px-8 py-14 md:py-28 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <!-- Left Copy -->
         <div data-reveal="up" class="lg:col-span-6 space-y-6">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero leading-tight">

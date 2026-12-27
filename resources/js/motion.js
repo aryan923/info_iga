@@ -80,7 +80,7 @@ function initScrollReveals() {
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: el,
-                start: 'top 88%',
+                start: 'top 95%',
                 once: true,
             },
         });
@@ -99,11 +99,13 @@ function initScrollReveals() {
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: container,
-                start: 'top 86%',
+                start: 'top 94%',
                 once: true,
             },
         });
     });
+
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
     // Lusion-style subtle column drift on Featured Work
     if (window.innerWidth >= 768) {
@@ -496,7 +498,23 @@ function initAdminShowcaseTabs() {
 
     const tabs = section.querySelectorAll('[data-admin-tab]');
     const panels = section.querySelectorAll('[data-admin-panel]');
+    const viewport = document.getElementById('admin-scale-viewport');
+    const canvas = document.getElementById('admin-scale-canvas');
     if (!tabs.length || !panels.length) return;
+
+    const updateAdminScale = () => {
+        if (!viewport || !canvas) return;
+        if (window.innerWidth >= 768) {
+            canvas.style.transform = '';
+            viewport.style.height = '';
+            return;
+        }
+        const availW = viewport.clientWidth;
+        const baseW = 820;
+        const scale = Math.min(1, availW / baseW);
+        canvas.style.transform = `scale(${scale})`;
+        viewport.style.height = `${Math.ceil(canvas.offsetHeight * scale)}px`;
+    };
 
     tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -515,8 +533,14 @@ function initAdminShowcaseTabs() {
             panels.forEach((panel) => {
                 panel.classList.toggle('hidden', panel.dataset.adminPanel !== target);
             });
+
+            updateAdminScale();
+            ScrollTrigger.refresh();
         });
     });
+
+    window.addEventListener('resize', updateAdminScale, { passive: true });
+    updateAdminScale();
 }
 
 document.addEventListener('DOMContentLoaded', () => {

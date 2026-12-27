@@ -769,13 +769,13 @@ function initCosmicJourney() {
 
             gsap.to(sceneState, {
                 zoomProgress: 1,
-                ease: 'none',
+                ease: 'sine.inOut',
                 scrollTrigger: {
                     id: 'cosmic-zoom-mobile',
                     trigger: heroSection,
                     start: 'top top',
                     endTrigger: workSection,
-                    end: 'top 30%',
+                    end: 'top 52%',
                     scrub: 0.55,
                 },
             });
@@ -904,10 +904,18 @@ function initCosmicJourney() {
         }
 
         const vh = window.innerHeight || 900;
+        const vw = window.innerWidth || 1440;
         const capViewportTop = capTopCache - window.scrollY;
         // Bow out cleanly above #capabilities so the event horizon stays pure velvet #000000 with zero blue washout
         const exitFade = THREE.MathUtils.clamp((vh * 0.94 - capViewportTop) / (vh * 0.50), 0, 1);
-        const alpha = 1.0 - THREE.MathUtils.smoothstep(exitFade, 0.0, 0.95);
+        let alpha = 1.0 - THREE.MathUtils.smoothstep(exitFade, 0.0, 0.95);
+
+        // On mobile, fade cleanly as stacked project cards scroll up so text & cards stay crisp
+        if (!isDesktopViewport() && workSection) {
+            const workTop = workSection.getBoundingClientRect().top;
+            const mobileWorkFade = THREE.MathUtils.clamp((vh * 0.42 - workTop) / (vh * 0.36), 0, 1);
+            alpha *= 1.0 - THREE.MathUtils.smoothstep(mobileWorkFade, 0.0, 1.0) * 0.85;
+        }
 
         if (alpha <= 0.004) {
             if (uniforms.uGlobalAlpha.value > 0) {
@@ -968,13 +976,14 @@ function initCosmicJourney() {
         const heroState = restHeroState;
 
         const centerX = THREE.MathUtils.lerp(heroState.cx, 0.50, zp);
-        const targetCenterY = isDesktopViewport() ? 0.50 : 0.58;
+        const targetCenterY = isDesktopViewport() ? 0.50 : 0.46;
         const centerY = THREE.MathUtils.lerp(heroState.cy, targetCenterY, zp);
 
-        // Grand Interstellar widescreen framing — sweeping wingtips fill ~94% of viewport cleanly
+        // Grand Interstellar widescreen framing — fit full glowing wingspan cleanly on both desktop and narrow mobile
+        const mobileFitScale = Math.max(1.35, 1.08 / Math.max(vw / Math.max(vh, 1), 0.42));
         const targetZoomScale = isDesktopViewport()
             ? (vh < 720 ? 1.00 : 0.93)
-            : 1.24;
+            : mobileFitScale;
         const scale = THREE.MathUtils.lerp(heroState.scale, targetZoomScale, zp) * (1.0 - exitFade * 0.26);
 
         // Signature tilted Hero -> nearly dead-horizontal Interstellar edge-on (~1.6° tilt!)
