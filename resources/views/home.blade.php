@@ -210,7 +210,7 @@
                     <div class="resend-emblem-aura bg-sky-500/30"></div>
                     <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.44); --emblem-rim: rgba(56, 189, 248, 0.55); --emblem-shadow: rgba(56, 189, 248, 0.35);">
                         <!-- 3D-lit Stacked Kinetic Glass Planes -->
-                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <svg class="relative z-10 w-20 h-20 md:w-24 md:h-24" viewBox="0 0 64 64" fill="none">
                             <defs>
                                 <linearGradient id="proc-top" x1="12" y1="10" x2="52" y2="38" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#334155" />
@@ -431,7 +431,7 @@
                     <div class="resend-emblem-aura bg-sky-500/28"></div>
                     <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.44); --emblem-rim: rgba(56, 189, 248, 0.55); --emblem-shadow: rgba(56, 189, 248, 0.35);">
                         <!-- 3D-lit Command Center Grid Sculpture -->
-                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <svg class="relative z-10 w-20 h-20 md:w-24 md:h-24" viewBox="0 0 64 64" fill="none">
                             <defs>
                                 <linearGradient id="cmd-panel" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#334155" />
@@ -747,7 +747,7 @@
                     <div class="resend-emblem-aura bg-emerald-500/26"></div>
                     <div class="resend-emblem" style="--emblem-glow: rgba(16, 185, 129, 0.40); --emblem-rim: rgba(52, 211, 153, 0.55); --emblem-shadow: rgba(16, 185, 129, 0.34);">
                         <!-- 3D-lit Faceted Dark Chrome Sphere / Orb (zero checkmark icon) -->
-                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <svg class="relative z-10 w-20 h-20 md:w-24 md:h-24" viewBox="0 0 64 64" fill="none">
                             <defs>
                                 <radialGradient id="orb-body" cx="38%" cy="28%" r="68%">
                                     <stop offset="0%" stop-color="#475569" />
@@ -827,28 +827,28 @@
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
                 <div class="resend-emblem-wrap mx-auto">
-                    <div class="resend-emblem-aura bg-indigo-500/32"></div>
-                    <div class="resend-emblem" style="--emblem-glow: rgba(99, 102, 241, 0.48); --emblem-rim: rgba(129, 140, 248, 0.60); --emblem-shadow: rgba(99, 102, 241, 0.38);">
+                    <div class="resend-emblem-aura bg-sky-500/32"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.48); --emblem-rim: rgba(125, 211, 252, 0.65); --emblem-shadow: rgba(14, 165, 233, 0.40); --emblem-accent: rgba(56, 189, 248, 0.24);">
                         <!-- 3D-lit Isometric Prism / Architectural Cube -->
-                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                        <svg class="relative z-10 w-20 h-20 md:w-24 md:h-24" viewBox="0 0 64 64" fill="none">
                             <defs>
                                 <linearGradient id="cube-top" x1="16" y1="12" x2="48" y2="32" gradientUnits="userSpaceOnUse">
-                                    <stop offset="0%" stop-color="#475569" />
+                                    <stop offset="0%" stop-color="#64748B" />
                                     <stop offset="100%" stop-color="#1E293B" />
                                 </linearGradient>
                                 <linearGradient id="cube-left" x1="14" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#1E293B" />
-                                    <stop offset="100%" stop-color="#312E81" />
+                                    <stop offset="100%" stop-color="#0C4A6E" />
                                 </linearGradient>
                                 <linearGradient id="cube-right" x1="48" y1="24" x2="32" y2="52" gradientUnits="userSpaceOnUse">
                                     <stop offset="0%" stop-color="#0F172A" />
-                                    <stop offset="100%" stop-color="#4F46E5" stop-opacity="0.85" />
+                                    <stop offset="100%" stop-color="#0284C7" stop-opacity="0.88" />
                                 </linearGradient>
                             </defs>
-                            <path d="M32 12L50 22.5L32 33L14 22.5L32 12Z" fill="url(#cube-top)" stroke="rgba(255,255,255,0.38)" stroke-width="1.15" />
-                            <path d="M14 22.5L32 33V52L14 41.5V22.5Z" fill="url(#cube-left)" stroke="rgba(165,180,252,0.42)" stroke-width="1.15" />
-                            <path d="M50 22.5L32 33V52L50 41.5V22.5Z" fill="url(#cube-right)" stroke="#818CF8" stroke-opacity="0.7" stroke-width="1.15" />
-                            <path d="M23 47L32 52L41 47" stroke="#A5B4FC" stroke-width="1.8" stroke-linecap="round" />
+                            <path d="M32 12L50 22.5L32 33L14 22.5L32 12Z" fill="url(#cube-top)" stroke="rgba(255,255,255,0.42)" stroke-width="1.15" />
+                            <path d="M14 22.5L32 33V52L14 41.5V22.5Z" fill="url(#cube-left)" stroke="rgba(125,211,252,0.45)" stroke-width="1.15" />
+                            <path d="M50 22.5L32 33V52L50 41.5V22.5Z" fill="url(#cube-right)" stroke="#38BDF8" stroke-opacity="0.75" stroke-width="1.15" />
+                            <path d="M23 47L32 52L41 47" stroke="#7DD3FC" stroke-width="1.8" stroke-linecap="round" />
                         </svg>
                     </div>
                 </div>

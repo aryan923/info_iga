@@ -543,7 +543,83 @@ function initAdminShowcaseTabs() {
     updateAdminScale();
 }
 
+function initSpatialStardust() {
+    const canvas = document.getElementById('spatial-stardust');
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const reduced = prefersReducedMotion();
+    let width = 0;
+    let height = 0;
+    let dpr = 1;
+    let stars = [];
+
+    const buildStars = () => {
+        const count = width < 768 ? 65 : 120;
+        stars = Array.from({ length: count }, (_, i) => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 0.55 + Math.random() * 1.05,
+            baseAlpha: 0.10 + Math.random() * 0.28,
+            phase: Math.random() * Math.PI * 2,
+            speed: 0.4 + Math.random() * 1.1,
+            vx: (Math.random() - 0.5) * 0.045,
+            vy: -0.02 - Math.random() * 0.05,
+            tint: i % 4 === 0 ? '125, 211, 252' : i % 7 === 0 ? '56, 189, 248' : '226, 232, 240',
+        }));
+    };
+
+    const resize = () => {
+        width = window.innerWidth || 1440;
+        height = window.innerHeight || 900;
+        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+        buildStars();
+    };
+
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+
+    let t = 0;
+    const drawFrame = () => {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = 0; i < stars.length; i++) {
+            const s = stars[i];
+            if (!reduced) {
+                s.x += s.vx;
+                s.y += s.vy;
+                if (s.y < -4) s.y = height + 4;
+                if (s.x < -4) s.x = width + 4;
+                if (s.x > width + 4) s.x = -4;
+            }
+            const twinkle = reduced ? 1 : (0.65 + 0.35 * Math.sin(t * s.speed + s.phase));
+            ctx.fillStyle = `rgba(${s.tint}, ${(s.baseAlpha * twinkle).toFixed(3)})`;
+            ctx.beginPath();
+            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+            ctx.fill();
+        }
+    };
+
+    if (reduced) {
+        drawFrame();
+        return;
+    }
+
+    let rafId = 0;
+    const loop = () => {
+        rafId = requestAnimationFrame(loop);
+        if (document.hidden) return;
+        t += 0.016;
+        drawFrame();
+    };
+    rafId = requestAnimationFrame(loop);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
+    initSpatialStardust();
     initSmoothScroll();
     initGlassSpotlights();
     initScrollReveals();
