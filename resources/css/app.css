@@ -400,7 +400,8 @@
 
 .scope-btn[data-active="true"],
 .scope-motion-btn[data-active="true"],
-.scope-addon-btn[data-active="true"] {
+.scope-addon-btn[data-active="true"],
+.admin-tab-btn[data-active="true"] {
   border-color: rgba(56, 189, 248, 0.6) !important;
   background-color: rgba(14, 165, 233, 0.16) !important;
   color: #ffffff !important;

@@ -29,6 +29,14 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
 
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Services');
+
+    const admin = page.locator('#admin-showcase');
+    await expect(admin).toContainText('Custom Admin Systems Built for Operators');
+    await admin.locator('[data-admin-tab="catalog"]').click();
+    await expect(admin).toContainText('High-Rise Pleated Tailored Black Pants');
+    await admin.locator('[data-admin-tab="customers"]').click();
+    await expect(admin).toContainText('Emily Davis');
+
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
 
     const scope = page.locator('#scope-estimator');

@@ -490,6 +490,35 @@ function initScopeEstimator() {
     render();
 }
 
+function initAdminShowcaseTabs() {
+    const section = document.getElementById('admin-showcase');
+    if (!section) return;
+
+    const tabs = section.querySelectorAll('[data-admin-tab]');
+    const panels = section.querySelectorAll('[data-admin-panel]');
+    if (!tabs.length || !panels.length) return;
+
+    tabs.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const target = btn.dataset.adminTab;
+            tabs.forEach((t) => {
+                const active = t === btn;
+                t.dataset.active = active ? 'true' : 'false';
+                t.classList.toggle('border-sky-400/50', active);
+                t.classList.toggle('bg-sky-500/15', active);
+                t.classList.toggle('text-white', active);
+                t.classList.toggle('border-white/[0.09]', !active);
+                t.classList.toggle('bg-white/[0.03]', !active);
+                t.classList.toggle('text-slate-400', !active);
+            });
+
+            panels.forEach((panel) => {
+                panel.classList.toggle('hidden', panel.dataset.adminPanel !== target);
+            });
+        });
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     initSmoothScroll();
     initGlassSpotlights();
@@ -497,6 +526,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initHorizonLightFlow();
     initFaqAccordion();
     initScopeEstimator();
+    initAdminShowcaseTabs();
     initProjectCursorPill();
     initInteractiveTabsAndFilters();
     initMobileNavbar();

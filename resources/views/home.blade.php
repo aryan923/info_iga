@@ -424,6 +424,315 @@
         </div>
     </section>
 
+        <!-- 6. CUSTOM ADMIN SYSTEMS SHOWCASE (Centered 3D Emblem + 3-Tab Interactive Command Center) -->
+        <section id="admin-showcase" class="horizon-section relative py-24 md:py-32 space-y-12">
+            <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
+                <div class="resend-emblem-wrap mx-auto">
+                    <div class="resend-emblem-aura bg-sky-500/28"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.44); --emblem-rim: rgba(56, 189, 248, 0.55); --emblem-shadow: rgba(56, 189, 248, 0.35);">
+                        <!-- 3D-lit Command Center Grid Sculpture -->
+                        <svg class="relative z-10 w-16 h-16" viewBox="0 0 64 64" fill="none">
+                            <defs>
+                                <linearGradient id="cmd-panel" x1="12" y1="12" x2="52" y2="52" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#334155" />
+                                    <stop offset="55%" stop-color="#111827" />
+                                    <stop offset="100%" stop-color="#090D16" />
+                                </linearGradient>
+                            </defs>
+                            <rect x="11" y="13" width="42" height="38" rx="7" fill="url(#cmd-panel)" stroke="rgba(255,255,255,0.28)" stroke-width="1.2" />
+                            <rect x="16" y="19" width="14" height="11" rx="2.5" fill="#0F172A" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1" />
+                            <rect x="34" y="19" width="14" height="11" rx="2.5" fill="#0F172A" stroke="rgba(255,255,255,0.22)" stroke-width="1" />
+                            <rect x="16" y="34" width="32" height="11" rx="2.5" fill="#0B1220" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1" />
+                            <path d="M21 40L26 37L31 41L38 36L43 38" stroke="#7DD3FC" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Custom Admin Systems Built for Operators
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Beyond public storefronts, we engineer tailored back-office dashboards for live revenue telemetry, SKU inventory control, and customer lifecycle management.
+                </p>
+            </div>
+
+            <div data-reveal="up" class="glass-panel border-beam rounded-3xl overflow-hidden">
+                <!-- Window Header & Interactive Module Tabs -->
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-white/[0.08] bg-[#040508]/90">
+                    <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-white/15"></span>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400 tracking-wider uppercase">Info IGA · Operations Suite</span>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" data-admin-tab="overview" data-active="true"
+                            class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-sky-400/50 bg-sky-500/15 text-white font-mono text-[11px] transition-all cursor-pointer">
+                            01 &middot; Store Overview
+                        </button>
+                        <button type="button" data-admin-tab="catalog" data-active="false"
+                            class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-400 hover:text-white font-mono text-[11px] transition-all cursor-pointer">
+                            02 &middot; Product Catalog
+                        </button>
+                        <button type="button" data-admin-tab="customers" data-active="false"
+                            class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-white/[0.09] bg-white/[0.03] text-slate-400 hover:text-white font-mono text-[11px] transition-all cursor-pointer">
+                            03 &middot; Customer Directory
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Panel 1: Store Performance Overview -->
+                <div data-admin-panel="overview" class="p-5 sm:p-8 space-y-6">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="flex items-center gap-2.5">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-white">Store Performance Overview</h3>
+                                <span class="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 font-mono text-[10px] text-emerald-300">&bull; LIVE</span>
+                            </div>
+                            <p class="text-xs text-slate-400 mt-0.5">Monitor sales, fulfillment pipelines, inventory stock levels, and customer orders.</p>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2 font-mono text-[10px]">
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-400">7 Days</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-neon-indigo/25 border border-neon-indigo/50 text-white">30 Days</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-white/[0.04] border border-white/[0.08] text-slate-300">Currency: INR (&#8377;)</span>
+                        </div>
+                    </div>
+
+                    <!-- 4 KPI Telemetry Cards -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                        <div class="rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-4 space-y-2">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                                <span>Total Store Revenue</span>
+                                <span class="w-6 h-6 rounded-lg bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 flex items-center justify-center">$</span>
+                            </div>
+                            <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">&#8377;999.96</div>
+                            <div class="font-mono text-[11px] text-emerald-400">+Active <span class="text-slate-500">lifetime captured</span></div>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-4 space-y-2">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                                <span>Period Sales (30d)</span>
+                                <span class="w-6 h-6 rounded-lg bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 flex items-center justify-center">&#8599;</span>
+                            </div>
+                            <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-emerald-300">&#8377;0.00</div>
+                            <div class="font-mono text-[11px] text-slate-400">0 orders in selected window</div>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-4 space-y-2">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                                <span>Total Orders</span>
+                                <span class="w-6 h-6 rounded-lg bg-sky-500/15 border border-sky-500/30 text-sky-300 flex items-center justify-center">#</span>
+                            </div>
+                            <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">4</div>
+                            <div class="font-mono text-[11px] text-sky-300">0 <span class="text-slate-500">in pipeline</span></div>
+                        </div>
+
+                        <div class="rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-4 space-y-2">
+                            <div class="flex items-center justify-between font-mono text-[10px] text-slate-400 uppercase tracking-wider">
+                                <span>Average Order Value</span>
+                                <span class="w-6 h-6 rounded-lg bg-violet-500/15 border border-violet-500/30 text-violet-300 flex items-center justify-center">&#10022;</span>
+                            </div>
+                            <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-indigo-300">&#8377;249.99</div>
+                            <div class="font-mono text-[11px] text-slate-500">Avg customer spend</div>
+                        </div>
+                    </div>
+
+                    <!-- Fulfillment Pipeline + Payment Channels -->
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+                        <div class="lg:col-span-7 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-white">Order Fulfillment Pipeline</h4>
+                                <span class="font-mono text-[11px] text-indigo-300">6 Stages Synced</span>
+                            </div>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono">
+                                <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                                    <div class="text-base font-bold text-white">0</div>
+                                    <div class="text-[10px] text-amber-400 mt-0.5">UNPAID</div>
+                                </div>
+                                <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                                    <div class="text-base font-bold text-white">0</div>
+                                    <div class="text-[10px] text-indigo-300 mt-0.5">PAID</div>
+                                </div>
+                                <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                                    <div class="text-base font-bold text-white">0</div>
+                                    <div class="text-[10px] text-violet-300 mt-0.5">PROCESSING</div>
+                                </div>
+                                <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                                    <div class="text-base font-bold text-white">0</div>
+                                    <div class="text-[10px] text-sky-300 mt-0.5">SHIPPED</div>
+                                </div>
+                                <div class="rounded-xl border border-emerald-500/25 bg-emerald-500/[0.06] p-3">
+                                    <div class="text-base font-bold text-white">4</div>
+                                    <div class="text-[10px] text-emerald-400 mt-0.5">DELIVERED</div>
+                                </div>
+                                <div class="rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+                                    <div class="text-base font-bold text-white">0</div>
+                                    <div class="text-[10px] text-rose-400 mt-0.5">CANCELLED</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="lg:col-span-5 rounded-2xl border border-white/[0.08] bg-[#040509]/90 p-5 flex flex-col justify-between space-y-4">
+                            <div class="flex items-center justify-between">
+                                <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-white">Payment Channels</h4>
+                                <span class="font-mono text-[11px] text-slate-400">By Share</span>
+                            </div>
+                            <div class="space-y-2.5 font-mono text-xs">
+                                <div class="flex items-center justify-between">
+                                    <span class="text-slate-300">COD</span>
+                                    <span class="text-sky-300">&#8377;999.96 (100%)</span>
+                                </div>
+                                <div class="h-2 rounded-full bg-white/[0.06] overflow-hidden">
+                                    <div class="h-full w-full bg-gradient-to-r from-neon-indigo to-neon-cyan rounded-full"></div>
+                                </div>
+                                <p class="text-[11px] font-sans text-slate-400 pt-1">
+                                    Supports Razorpay, Stripe, UPI, and Cash on Delivery telemetry out of the box.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Panel 2: Product & Inventory Catalog -->
+                <div data-admin-panel="catalog" class="hidden p-5 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
+                            <span class="px-3 py-1 rounded-full bg-neon-indigo text-white font-semibold">All Products 12</span>
+                            <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-emerald-300">&bull; Active Live</span>
+                            <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-amber-300">&bull; Drafts</span>
+                            <span class="px-3 py-1 rounded-full bg-white/[0.04] border border-white/[0.08] text-slate-400">Archived</span>
+                        </div>
+                        <span class="font-mono text-[11px] text-slate-400">SKU Search &bull; Bulk Status &bull; Multi-Currency</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#040509]/90">
+                        <table class="w-full text-left border-collapse min-w-[640px]">
+                            <thead>
+                                <tr class="border-b border-white/[0.07] font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-4">Product Title &amp; SKU</th>
+                                    <th class="py-3 px-4">Type</th>
+                                    <th class="py-3 px-4">Pricing (INR)</th>
+                                    <th class="py-3 px-4">Status</th>
+                                    <th class="py-3 px-4 text-right">Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.06] text-xs">
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-semibold text-white">High-Rise Pleated Tailored Black Pants</div>
+                                        <div class="font-mono text-[10px] text-slate-400 mt-0.5">SKU: PRD-TY8WKEAQ &middot; <span class="text-indigo-300">Men's Collection</span></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">SIMPLE</span></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;280.00</div><div class="text-[10px] text-slate-500 line-through">&#8377;240.00</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Active</span></td>
+                                    <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-400">Edit &middot; Clone</td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-semibold text-white">Monogram Silk-Cotton Fitted Black Shirt</div>
+                                        <div class="font-mono text-[10px] text-slate-400 mt-0.5">SKU: PRD-UEXIEFVJ &middot; <span class="text-indigo-300">Luxora Atelier</span></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">SIMPLE</span></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;195.00</div><div class="text-[10px] text-slate-500 line-through">&#8377;160.00</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Active</span></td>
+                                    <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-400">Edit &middot; Clone</td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-semibold text-white">Satin-Lapel Tailored Dinner Jacket</div>
+                                        <div class="font-mono text-[10px] text-slate-400 mt-0.5">SKU: PRD-R6GGPZWI &middot; <span class="text-indigo-300">Men's Collection</span></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">SIMPLE</span></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;750.00</div><div class="text-[10px] text-slate-500 line-through">&#8377;640.00</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Active</span></td>
+                                    <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-400">Edit &middot; Clone</td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4">
+                                        <div class="font-semibold text-white">Diamond Pendant Necklace</div>
+                                        <div class="font-mono text-[10px] text-slate-400 mt-0.5">SKU: PRD-PF6RUQ05 &middot; <span class="text-indigo-300">Fine Jewelry</span></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-indigo-500/15 text-indigo-300">SIMPLE</span></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;1,400.00</div><div class="text-[10px] text-slate-500 line-through">&#8377;1,250.00</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">Active</span></td>
+                                    <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-400">Edit &middot; Clone</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Panel 3: Customer Directory & Lifecycle -->
+                <div data-admin-panel="customers" class="hidden p-5 sm:p-8 space-y-5">
+                    <div class="flex flex-wrap items-center justify-between gap-3">
+                        <div>
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Customer Directory &amp; Access Control</h3>
+                            <p class="text-xs text-slate-400 mt-0.5">Track lifetime spend, order history, and account status with instant profile drill-down.</p>
+                        </div>
+                        <span class="font-mono text-[11px] text-sky-300">RBAC + Audit Ready</span>
+                    </div>
+
+                    <div class="overflow-x-auto rounded-2xl border border-white/[0.08] bg-[#040509]/90">
+                        <table class="w-full text-left border-collapse min-w-[640px]">
+                            <thead>
+                                <tr class="border-b border-white/[0.07] font-mono text-[10px] text-slate-500 uppercase tracking-wider">
+                                    <th class="py-3 px-4">Customer Profile</th>
+                                    <th class="py-3 px-4">Contact Information</th>
+                                    <th class="py-3 px-4">Orders &amp; Spend</th>
+                                    <th class="py-3 px-4">Account Status</th>
+                                    <th class="py-3 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-white/[0.06] text-xs">
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4 flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/35 text-indigo-300 font-semibold flex items-center justify-center shrink-0">E</span>
+                                        <div><div class="font-semibold text-white">Emily Davis</div><div class="font-mono text-[10px] text-slate-500">ID: #4</div></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">emily.davis@example.com<div class="text-[10px] text-slate-500">+15550192837</div></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">&bull; ACTIVE ACCOUNT</span></td>
+                                    <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-neon-indigo/25 border border-neon-indigo/40 text-indigo-200 font-mono text-[10px]">View Profile</span></td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4 flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/35 text-indigo-300 font-semibold flex items-center justify-center shrink-0">M</span>
+                                        <div><div class="font-semibold text-white">Michael Brown</div><div class="font-mono text-[10px] text-slate-500">ID: #3</div></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">michael.b@example.com<div class="text-[10px] text-slate-500">+15550192836</div></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-rose-500/10 border border-rose-500/30 text-rose-300">&bull; SUSPENDED</span></td>
+                                    <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-neon-indigo/25 border border-neon-indigo/40 text-indigo-200 font-mono text-[10px]">View Profile</span></td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4 flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/35 text-indigo-300 font-semibold flex items-center justify-center shrink-0">S</span>
+                                        <div><div class="font-semibold text-white">Sarah Jenkins</div><div class="font-mono text-[10px] text-slate-500">ID: #2</div></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">sarah.j@example.com<div class="text-[10px] text-slate-500">+15550192835</div></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">&bull; ACTIVE ACCOUNT</span></td>
+                                    <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-neon-indigo/25 border border-neon-indigo/40 text-indigo-200 font-mono text-[10px]">View Profile</span></td>
+                                </tr>
+                                <tr class="hover:bg-white/[0.02]">
+                                    <td class="py-3.5 px-4 flex items-center gap-3">
+                                        <span class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/35 text-indigo-300 font-semibold flex items-center justify-center shrink-0">J</span>
+                                        <div><div class="font-semibold text-white">John Doe</div><div class="font-mono text-[10px] text-slate-500">ID: #1</div></div>
+                                    </td>
+                                    <td class="py-3.5 px-4 font-mono text-[11px] text-slate-300">john.doe@example.com<div class="text-[10px] text-slate-500">+15550192834</div></td>
+                                    <td class="py-3.5 px-4 font-mono"><div class="text-white font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
+                                    <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-300">&bull; ACTIVE ACCOUNT</span></td>
+                                    <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-neon-indigo/25 border border-neon-indigo/40 text-indigo-200 font-mono text-[10px]">View Profile</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
         <!-- 6. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
         <section id="testimonials" class="horizon-section relative py-24 md:py-32 space-y-12">
 
