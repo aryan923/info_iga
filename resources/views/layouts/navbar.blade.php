@@ -3,17 +3,17 @@
         <!-- Brand Mark -->
         <a href="/" class="flex items-center space-x-2.5 group shrink-0">
             <div class="relative w-8 h-8 flex items-center justify-center">
-                <svg class="w-7 h-7 text-neon-indigo" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="50" cy="50" r="12" class="fill-neon-indigo/20 stroke-neon-indigo stroke-[4]" />
-                    <circle cx="20" cy="20" r="8" class="fill-neon-cyan/20 stroke-neon-cyan stroke-[4]" />
-                    <circle cx="80" cy="25" r="8" class="fill-neon-cyan/20 stroke-neon-cyan stroke-[4]" />
-                    <circle cx="50" cy="85" r="8" class="fill-neon-amber/20 stroke-neon-amber stroke-[4]" />
-                    <path d="M50 38 L20 20 M50 38 L80 25 M50 62 L50 85" class="stroke-neon-indigo/55 stroke-[3]" />
+                <svg class="w-7 h-7 text-sky-400" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="12" class="fill-sky-400/20 stroke-sky-400 stroke-[4]" />
+                    <circle cx="20" cy="20" r="8" class="fill-sky-300/20 stroke-sky-300 stroke-[4]" />
+                    <circle cx="80" cy="25" r="8" class="fill-sky-400/20 stroke-sky-400 stroke-[4]" />
+                    <circle cx="50" cy="85" r="8" class="fill-sky-500/20 stroke-sky-500 stroke-[4]" />
+                    <path d="M50 38 L20 20 M50 38 L80 25 M50 62 L50 85" class="stroke-sky-400/60 stroke-[3]" />
                 </svg>
-                <div class="absolute inset-0 bg-neon-indigo/25 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+                <div class="absolute inset-0 bg-sky-400/25 rounded-full blur-md opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>
             <span class="font-[family-name:var(--font-display)] font-extrabold text-lg tracking-tight text-white">
-                INFO<span class="text-neon-indigo">IGA</span>
+                INFO<span class="text-sky-400">IGA</span>
             </span>
         </a>
 

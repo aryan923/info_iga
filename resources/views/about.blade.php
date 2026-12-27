@@ -3,7 +3,7 @@
 @section('title', 'Our Story in Numbers')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24 pb-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">
 
     <!-- Editorial Header + KPI Strip -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-6">
@@ -14,18 +14,18 @@
             We build high-performance interactive web systems. Instead of vague agency slogans, we prove capability through load speeds, uptime, and measurable conversion gains.
         </p>
 
-        <div data-reveal="hero" class="grid grid-cols-3 gap-4 pt-6 border-t border-white/[0.07]">
+        <div data-reveal="hero" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-white/[0.07]">
             <div class="glass-panel rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-white">412+</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Deployments</div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-white">Sub-400ms</div>
+                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Target Response</div>
             </div>
             <div class="glass-panel rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-neon-cyan">180ms</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Avg Response</div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-sky-400">60 FPS</div>
+                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">GPU Motion</div>
             </div>
             <div class="glass-panel rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400">99.98%</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Uptime SLA</div>
+                <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-400">Full-Stack</div>
+                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Laravel + WebGL</div>
             </div>
         </div>
     </section>
@@ -39,48 +39,36 @@
         <div class="relative max-w-3xl mx-auto pl-8 sm:pl-10 space-y-10">
             <!-- Base track + scroll-scrubbed glowing fill line -->
             <div class="absolute left-0 top-2 bottom-2 w-px bg-white/[0.08]"></div>
-            <div data-timeline-progress class="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-neon-indigo via-neon-cyan to-neon-amber"></div>
+            <div data-timeline-progress class="absolute left-0 top-2 bottom-2 w-px bg-gradient-to-b from-sky-500 via-sky-400 to-sky-200"></div>
 
             <!-- Phase 01 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-indigo shadow-neon-indigo"></div>
-                <span class="font-mono text-[11px] text-neon-indigo font-semibold tracking-widest uppercase">2024</span>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-sky-500 shadow-neon-indigo"></div>
+                <span class="font-mono text-[11px] text-sky-400 font-semibold tracking-widest uppercase">2024</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Launch &amp; Core Foundation</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
-                    Founded with a focused mission: fix slow, confusing websites using clean Laravel architectures and reliable production environments.
+                    Founded with a focused mission: replace slow, bloated websites with clean Laravel architectures and reliable production environments.
                 </p>
-                <div class="flex flex-wrap gap-6 pt-2 font-mono text-xs text-slate-500">
-                    <span>Deployments: <strong class="text-white">12</strong></span>
-                    <span>Average Load: <strong class="text-white">850ms</strong></span>
-                </div>
             </div>
 
             <!-- Phase 02 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-cyan shadow-neon-cyan"></div>
-                <span class="font-mono text-[11px] text-neon-cyan font-semibold tracking-widest uppercase">2025</span>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-sky-400 shadow-neon-cyan"></div>
+                <span class="font-mono text-[11px] text-sky-400 font-semibold tracking-widest uppercase">2025</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Speed &amp; Scaling Boost</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
-                    Introduced multi-layer caching, optimized database indexing, and hardened security pipelines—cutting load times in half under heavy traffic.
+                    Introduced multi-layer caching, optimized database indexing, and hardened security pipelines—cutting load times under heavy traffic.
                 </p>
-                <div class="flex flex-wrap gap-6 pt-2 font-mono text-xs text-slate-500">
-                    <span>Deployments: <strong class="text-white">85</strong></span>
-                    <span>Average Load: <strong class="text-white">410ms</strong></span>
-                </div>
             </div>
 
             <!-- Phase 03 -->
             <div data-reveal="up" class="relative glass-panel glass-spotlight rounded-2xl p-6 space-y-3">
-                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-neon-amber shadow-neon-amber"></div>
-                <span class="font-mono text-[11px] text-neon-amber font-semibold tracking-widest uppercase">2026</span>
+                <div class="absolute -left-[41px] sm:-left-[49px] top-6 w-4 h-4 rounded-full bg-[#000000] border-2 border-sky-300 shadow-neon-amber"></div>
+                <span class="font-mono text-[11px] text-sky-300 font-semibold tracking-widest uppercase">2026</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Interactive Visual Systems</h3>
                 <p class="text-[#A1A8B8] text-sm leading-relaxed">
-                    Unified frosted glassmorphism, GSAP + Lenis scroll choreography, and lightweight interactive SVG diagrams so every client site explains itself effortlessly.
+                    Unified obsidian glassmorphism, GSAP + Lenis scroll choreography, and custom Three.js shaders so every client site communicates clearly.
                 </p>
-                <div class="flex flex-wrap gap-6 pt-2 font-mono text-xs text-slate-500">
-                    <span>Deployments: <strong class="text-white">412+</strong></span>
-                    <span>Average Load: <strong class="text-white">180ms</strong></span>
-                </div>
             </div>
         </div>
     </section>

@@ -5,17 +5,17 @@
   --color-obsidian: #070709;
   --color-surface: #0D0D10;
   --color-surface-light: #16161B;
-  --color-neon-indigo: #6366F1;
-  --color-neon-cyan: #06B6D4;
-  --color-neon-amber: #F59E0B;
+  --color-neon-indigo: #0284C7;
+  --color-neon-cyan: #38BDF8;
+  --color-neon-amber: #7DD3FC;
 
   --font-sans: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --shadow-neon-indigo: 0 0 22px rgba(99, 102, 241, 0.35);
-  --shadow-neon-cyan: 0 0 22px rgba(6, 182, 212, 0.32);
-  --shadow-neon-amber: 0 0 22px rgba(245, 158, 11, 0.30);
+  --shadow-neon-indigo: 0 0 24px rgba(56, 189, 248, 0.40);
+  --shadow-neon-cyan: 0 0 24px rgba(56, 189, 248, 0.35);
+  --shadow-neon-amber: 0 0 22px rgba(125, 211, 252, 0.30);
 }
 
 /* Base glass utility (preserved + refined for admin & public) */
@@ -44,18 +44,18 @@
 }
 
 @utility glass-glow-indigo {
-  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(99, 102, 241, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  border-color: rgba(99, 102, 241, 0.22);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.25);
 }
 
 @utility glass-glow-cyan {
-  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(6, 182, 212, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  border-color: rgba(6, 182, 212, 0.22);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(56, 189, 248, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(56, 189, 248, 0.25);
 }
 
 @utility glass-glow-amber {
-  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(245, 158, 11, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-  border-color: rgba(245, 158, 11, 0.22);
+  box-shadow: 0 20px 44px -12px rgba(0, 0, 0, 0.55), 0 0 24px rgba(125, 211, 252, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(125, 211, 252, 0.22);
 }
 
 @layer base {

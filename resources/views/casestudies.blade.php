@@ -3,7 +3,7 @@
 @section('title', 'Selected Case Studies')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24 pb-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">
 
     <!-- Lusion-Inspired Editorial Header -->
     <section class="pt-8 space-y-8 border-b border-white/[0.07] pb-12">
@@ -34,7 +34,7 @@
     <!-- Lusion-Style 2-Column Showcase Grid -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-14">
         <article data-filter-item data-filter-tags="performance,systems" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#040509]">
                 <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics" class="project-card-media w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-emerald-300">+310% Engagement</div>
@@ -49,7 +49,7 @@
         </article>
 
         <article data-filter-item data-filter-tags="systems,performance" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#040509]">
                 <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console" class="project-card-media w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
                 <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-cyan-300">2.8s &rarr; 0.35s Load</div>
@@ -64,31 +64,31 @@
         </article>
 
         <article data-filter-item data-filter-tags="commerce,performance" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#040509]">
                 <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce" class="project-card-media w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-amber-300">1.2% &rarr; 4.8% Checkout</div>
+                <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-sky-300">1.2% &rarr; 4.8% Checkout</div>
             </div>
             <div class="space-y-1.5 px-1">
                 <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">E-Commerce &bull; Checkout &bull; Speed &bull; SEO</div>
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white">Veloce Commerce</h2>
-                    <a href="#breakdown-funnel" class="project-card-arrow text-slate-400 group-hover:text-neon-amber text-xl">&#8599;</a>
+                    <a href="#breakdown-funnel" class="project-card-arrow text-slate-400 group-hover:text-sky-400 text-xl">&#8599;</a>
                 </div>
             </div>
         </article>
 
         <article data-filter-item data-filter-tags="automation,systems" data-reveal="up" class="project-card group space-y-4">
-            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#070709]">
+            <div class="relative aspect-video rounded-[18px] overflow-hidden border border-white/[0.08] bg-[#040509]">
                 <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Ops" class="project-card-media w-full h-full object-cover" />
                 <div class="absolute inset-0 bg-gradient-to-t from-[#000000]/75 via-transparent to-transparent pointer-events-none"></div>
-                <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-indigo-300">-64% Manual Ops</div>
+                <div class="absolute top-4 right-4 glass-pill px-3 py-1 rounded-full font-mono text-[11px] text-sky-300">-64% Manual Ops</div>
             </div>
             <div class="space-y-1.5 px-1">
                 <div class="font-mono text-[11px] text-slate-400 uppercase tracking-[0.14em]">Automation &bull; Pipeline &bull; Full-Stack</div>
                 <div class="flex items-center justify-between gap-4">
                     <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl text-white">Nexus AI Ops</h2>
-                    <a href="/contact" class="project-card-arrow text-slate-400 group-hover:text-neon-indigo text-xl">&#8599;</a>
+                    <a href="/contact" class="project-card-arrow text-slate-400 group-hover:text-sky-400 text-xl">&#8599;</a>
                 </div>
             </div>
         </article>

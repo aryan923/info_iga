@@ -3,7 +3,7 @@
 @section('title', 'Web Solutions & Pricing')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-24 pb-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">
 
     <!-- Header -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-5">
@@ -23,53 +23,53 @@
                 <span class="font-mono text-[10px] text-slate-400 uppercase tracking-widest">Click Node to Inspect</span>
             </div>
 
-            <div class="relative flex flex-col md:flex-row items-center justify-around gap-6 min-h-[300px] border border-white/[0.06] bg-[#000000]/70 rounded-2xl p-6 md:p-8 overflow-hidden">
-                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(99,102,241,0.06)_0%,transparent_70%)] pointer-events-none"></div>
+            <div class="relative flex flex-col md:flex-row items-center justify-around gap-6 min-h-[300px] border border-white/[0.06] bg-[#000000]/80 rounded-2xl p-6 md:p-8 overflow-hidden">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(56,189,248,0.06)_0%,transparent_70%)] pointer-events-none"></div>
 
                 <!-- Animated Connectors -->
                 <svg class="absolute inset-0 w-full h-full hidden md:block pointer-events-none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M 110 145 Q 240 100 350 145 T 580 145" fill="none" class="stroke-white/10 stroke-[2]" />
-                    <path d="M 110 145 Q 240 100 350 145 T 580 145" fill="none" class="stroke-neon-cyan/70 stroke-[2] animate-cyber-flow" />
+                    <path d="M 110 145 Q 240 100 350 145 T 580 145" fill="none" class="stroke-sky-400/70 stroke-[2] animate-cyber-flow" />
                 </svg>
 
                 <!-- Node 1 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-neon-cyan shadow-neon-cyan flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-full sm:w-44 h-36 sm:h-40 rounded-2xl bg-[#040509]/95 border border-sky-400/60 shadow-neon-cyan flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Front-End Design"
                      data-desc="What your customers see. A glassmorphic visual interface styled with Tailwind v4 and compiled with Vite, using GSAP + Lenis motion to hold attention.">
-                    <div class="w-10 h-10 rounded-xl bg-neon-indigo/15 border border-neon-indigo/30 flex items-center justify-center text-neon-indigo mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 mb-3">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase">Frontend</span>
+                    <span class="font-mono text-[10px] text-sky-400 tracking-widest uppercase">Frontend</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Visual Interface</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">Tailwind + Vite</span>
                 </div>
 
                 <!-- Node 2 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-full sm:w-44 h-36 sm:h-40 rounded-2xl bg-[#040509]/95 border border-white/[0.09] flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Back-End Controller"
                      data-desc="The engine behind your site. Powered by Laravel 10, handling clean routing, authentication, checkout flows, and instant enquiry notifications.">
-                    <div class="w-10 h-10 rounded-xl bg-neon-cyan/15 border border-neon-cyan/30 flex items-center justify-center text-neon-cyan mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-300 mb-3">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase">Backend</span>
+                    <span class="font-mono text-[10px] text-sky-300 tracking-widest uppercase">Backend</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Server Core</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">Laravel 10 + PHP</span>
                 </div>
 
                 <!-- Node 3 -->
-                <div class="eco-node relative z-10 w-40 h-40 rounded-2xl bg-[#0D0D10]/90 border border-slate-800 flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
+                <div class="eco-node relative z-10 w-full sm:w-44 h-36 sm:h-40 rounded-2xl bg-[#040509]/95 border border-white/[0.09] flex flex-col items-center justify-center p-4 text-center cursor-pointer transition-all duration-300 hover:-translate-y-1"
                      data-name="Secure Database"
                      data-desc="Indexed MySQL 8 storage and route/config caching that protects leads, orders, and blog data while keeping responses under 400ms.">
-                    <div class="w-10 h-10 rounded-xl bg-neon-amber/15 border border-neon-amber/30 flex items-center justify-center text-neon-amber mb-3">
+                    <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-200 mb-3">
                         <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
                         </svg>
                     </div>
-                    <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase">Database</span>
+                    <span class="font-mono text-[10px] text-sky-200 tracking-widest uppercase">Database</span>
                     <span class="font-[family-name:var(--font-display)] font-semibold text-xs text-white mt-1">Data Layer</span>
                     <span class="font-mono text-[10px] text-slate-500 mt-0.5">MySQL 8.0</span>
                 </div>
@@ -77,7 +77,7 @@
         </div>
 
         <!-- Sticky Detail Panel -->
-        <div class="glass-panel glass-glow-cyan rounded-3xl p-6 lg:p-8 space-y-6 lg:sticky lg:top-24">
+        <div class="glass-panel border-beam rounded-3xl p-6 lg:p-8 space-y-6 lg:sticky lg:top-24">
             <div class="border-b border-white/[0.07] pb-4">
                 <h3 id="eco-details-title" class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Front-End Design</h3>
             </div>
@@ -88,16 +88,12 @@
 
             <div class="space-y-3.5 pt-4 border-t border-white/[0.07] font-mono text-xs">
                 <div class="flex justify-between items-center">
-                    <span class="text-slate-500">CONNECTION HEALTH</span>
-                    <span class="text-emerald-400 font-semibold">Optimal</span>
+                    <span class="text-slate-500">TRANSPORT</span>
+                    <span class="text-white">TLS 1.3 / HTTPS</span>
                 </div>
                 <div class="flex justify-between items-center">
-                    <span class="text-slate-500">ENCRYPTION</span>
-                    <span class="text-white">TLS / HTTPS SECURED</span>
-                </div>
-                <div class="flex justify-between items-center">
-                    <span class="text-slate-500">SPEED GAIN</span>
-                    <span class="text-neon-cyan font-semibold">-64.2% Load Time</span>
+                    <span class="text-slate-500">RENDER TARGET</span>
+                    <span class="text-sky-300">60 FPS Composited</span>
                 </div>
             </div>
         </div>
@@ -184,7 +180,7 @@
                     </ul>
                 </div>
 
-                <a href="/contact?package=ecommerce" class="mt-8 block w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#000000] text-center text-xs font-mono font-bold uppercase tracking-wider shadow-neon-cyan transition-all">
+                <a href="/contact?package=ecommerce" class="mt-8 block w-full py-3 rounded-xl bg-neon-indigo hover:bg-sky-500 text-white text-center text-xs font-mono font-bold uppercase tracking-wider shadow-neon-indigo transition-all">
                     Launch Commerce Build &rarr;
                 </a>
             </div>
@@ -193,7 +189,7 @@
             <div data-reveal-item class="glass-panel glass-spotlight rounded-3xl p-7 flex flex-col justify-between">
                 <div class="space-y-6">
                     <div class="text-center space-y-2">
-                        <span class="font-mono text-[11px] text-neon-amber uppercase tracking-widest">Scale &amp; Enterprise</span>
+                        <span class="font-mono text-[11px] text-sky-300 uppercase tracking-widest">Scale &amp; Enterprise</span>
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white">Custom Web App</h3>
                     </div>
 

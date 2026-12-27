@@ -3,7 +3,7 @@
 @section('title', 'Insights & Engineering Blog')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 pb-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 md:space-y-14 pb-16 md:pb-24">
 
     <!-- Resend-Inspired Blog Header + Category Pills -->
     <section class="pt-8 space-y-8 border-b border-white/[0.07] pb-10">
@@ -33,11 +33,11 @@
             <div class="space-y-5">
                 <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
                     <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="12" y="28" width="64" height="44" rx="10" class="fill-neon-indigo/10 stroke-neon-indigo stroke-[1.5]" />
-                        <text x="44" y="53" text-anchor="middle" fill="#A5B4FC" class="font-mono text-[10px]">VITE</text>
-                        <line x1="76" y1="50" x2="124" y2="50" class="stroke-neon-cyan/70 stroke-[1.5] animate-cyber-flow" />
-                        <rect x="124" y="20" width="124" height="60" rx="12" class="fill-neon-cyan/10 stroke-neon-cyan stroke-[1.5]" />
-                        <text x="186" y="54" text-anchor="middle" fill="#67E8F9" class="font-mono text-[10px]">LARAVEL ENGINE</text>
+                        <rect x="12" y="28" width="64" height="44" rx="10" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
+                        <text x="44" y="53" text-anchor="middle" fill="#7DD3FC" class="font-mono text-[10px]">VITE</text>
+                        <line x1="76" y1="50" x2="124" y2="50" class="stroke-sky-400/70 stroke-[1.5] animate-cyber-flow" />
+                        <rect x="124" y="20" width="124" height="60" rx="12" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
+                        <text x="186" y="54" text-anchor="middle" fill="#BAE6FD" class="font-mono text-[10px]">LARAVEL ENGINE</text>
                     </svg>
                 </div>
 
@@ -62,11 +62,11 @@
             <div class="space-y-5">
                 <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
                     <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="58" cy="50" r="22" class="fill-neon-cyan/10 stroke-neon-cyan stroke-[1.5]" />
-                        <text x="58" y="53" text-anchor="middle" fill="#67E8F9" class="font-mono text-[9px]">ORIGIN</text>
-                        <path d="M 80 50 Q 130 18 180 50" fill="none" class="stroke-neon-amber/60 stroke-[1.5] animate-cyber-flow" />
-                        <circle cx="202" cy="50" r="22" class="fill-neon-amber/10 stroke-neon-amber stroke-[1.5]" />
-                        <text x="202" y="53" text-anchor="middle" fill="#FCD34D" class="font-mono text-[9px]">CACHE</text>
+                        <circle cx="58" cy="50" r="22" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
+                        <text x="58" y="53" text-anchor="middle" fill="#7DD3FC" class="font-mono text-[9px]">ORIGIN</text>
+                        <path d="M 80 50 Q 130 18 180 50" fill="none" class="stroke-sky-300/60 stroke-[1.5] animate-cyber-flow" />
+                        <circle cx="202" cy="50" r="22" class="fill-sky-400/10 stroke-sky-300 stroke-[1.5]" />
+                        <text x="202" y="53" text-anchor="middle" fill="#BAE6FD" class="font-mono text-[9px]">CACHE</text>
                     </svg>
                 </div>
 
@@ -91,14 +91,10 @@
     <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <article data-filter-item data-filter-tags="design" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
             <div class="space-y-4">
-                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32">
-                    <div class="flex space-x-3 items-center justify-center">
-                        <div class="w-8 h-8 rounded-full bg-neon-indigo/80 shadow-neon-indigo animate-pulse-slow"></div>
-                        <div class="w-8 h-8 rounded-full bg-neon-cyan/80 shadow-neon-cyan"></div>
-                        <div class="w-8 h-8 rounded-full bg-neon-amber/80 shadow-neon-amber animate-pulse-slow"></div>
-                    </div>
+                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-28 font-mono text-xs text-sky-300">
+                    <span class="px-3 py-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10">Contrast &bull; Clarity</span>
                 </div>
-                <span class="font-mono text-[10px] text-neon-amber tracking-widest uppercase font-semibold">Visual UX</span>
+                <span class="font-mono text-[10px] text-sky-400 tracking-widest uppercase font-semibold">Visual UX</span>
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
                     Why High-Contrast Glassmorphism Holds Attention
                 </h3>

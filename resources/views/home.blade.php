@@ -11,21 +11,21 @@
     <!-- 1. HERO SECTION (Independent Full-Viewport Section — Never Overlapped by Work) -->
     <section id="hero-section" class="relative z-20 -mt-24 md:-mt-28 min-h-svh flex flex-col justify-between gap-5 lg:gap-8 pt-20 md:pt-28 pb-5 md:pb-6">
         <div class="flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 lg:gap-8 items-center">
-            <!-- Left Copy (Below Black Hole on Mobile, Left on Desktop) -->
-            <div id="hero-copy-wrap" class="order-2 lg:order-1 lg:col-span-6 space-y-4 lg:space-y-5 lg:-mt-4">
+            <!-- Left Copy (Centered Below Black Hole on Mobile, Left-Aligned on Desktop) -->
+            <div id="hero-copy-wrap" class="order-2 lg:order-1 lg:col-span-6 space-y-4 lg:space-y-5 lg:-mt-4 text-center lg:text-left">
                 <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-bold text-[2.15rem] sm:text-5xl lg:text-[3.75rem] leading-[1.04] tracking-[-0.035em] text-gradient-hero">
                     Websites built to explain, move, and convert.
                 </h1>
 
-                <p data-reveal="hero" class="text-[#A1A8B8] text-sm sm:text-lg max-w-lg leading-relaxed">
+                <p data-reveal="hero" class="text-[#A1A8B8] text-sm sm:text-lg max-w-lg mx-auto lg:mx-0 leading-relaxed">
                     We build fast web applications, interactive interfaces, and custom digital products designed for measurable growth.
                 </p>
 
-                <div data-reveal="hero" class="flex flex-wrap items-center gap-3 sm:gap-4 pt-1 sm:pt-2">
-                    <a href="/contact" class="px-5 py-2.5 sm:py-3 rounded-[14px] bg-neon-indigo hover:bg-indigo-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3 sm:gap-4 pt-1 sm:pt-2 max-w-xs sm:max-w-none mx-auto lg:mx-0">
+                    <a href="/contact" class="w-full sm:w-auto text-center px-5 py-3 rounded-[14px] bg-neon-indigo hover:bg-sky-500 text-white text-sm font-semibold tracking-tight shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
                         Start a Project
                     </a>
-                    <a href="#work" class="glass-pill px-5 py-2.5 sm:py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
+                    <a href="#work" class="glass-pill w-full sm:w-auto justify-center px-5 py-3 rounded-[14px] text-sm font-semibold text-white inline-flex items-center gap-2">
                         <span>Explore Work</span>
                         <span class="text-slate-400">&rarr;</span>
                     </a>
@@ -944,7 +944,7 @@
                     </div>
 
                     <button type="button" id="scope-apply-btn"
-                        class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
+                        class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-sky-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 cursor-pointer">
                         Use This Scope &amp; Request Quote &rarr;
                     </button>
                 </div>
@@ -1097,7 +1097,7 @@
                         <textarea id="message" name="message" rows="3" required placeholder="Tell us about your project goals, target launch, and key features..." class="w-full px-3.5 py-2.5 bg-[#000000]/80 border border-white/[0.09] rounded-xl text-white placeholder-slate-500 text-xs focus:outline-none focus:border-neon-indigo transition-colors"></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                    <button type="submit" class="w-full py-3 px-5 rounded-xl bg-neon-indigo hover:bg-sky-500 text-white font-semibold text-xs tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
                         Submit Project Enquiry &rarr;
                     </button>
                 </form>
@@ -1143,7 +1143,7 @@
                     <button type="button" id="project-modal-next" class="px-3.5 py-2 rounded-xl border border-white/[0.12] bg-white/[0.04] hover:bg-white/[0.10] text-xs font-mono text-slate-200 transition-colors cursor-pointer">Next &rarr;</button>
                 </div>
 
-                <a href="/case-studies" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neon-indigo hover:bg-indigo-500 text-white text-xs font-semibold tracking-wide shadow-neon-indigo transition-all">
+                <a href="/case-studies" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-neon-indigo hover:bg-sky-500 text-white text-xs font-semibold tracking-wide shadow-neon-indigo transition-all">
                     <span>View Case Studies</span>
                     <span>&rarr;</span>
                 </a>

@@ -3,7 +3,7 @@
 @section('title', 'ROI Calculator & Contact')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-16 pb-24">
+<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 md:space-y-16 pb-16 md:pb-24">
 
     <!-- Resend-Inspired Centered Header -->
     <section class="pt-8 text-center max-w-3xl mx-auto space-y-4">
@@ -156,7 +156,7 @@
                         <textarea id="message" name="message" rows="5" required class="w-full bg-[#000000]/80 border border-white/[0.09] rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-neon-cyan transition-colors" placeholder="Describe your business, timeline, and key goals..."></textarea>
                     </div>
 
-                    <button type="submit" class="w-full py-3 rounded-xl bg-neon-cyan hover:bg-cyan-400 text-[#000000] font-mono text-xs font-bold tracking-wider uppercase shadow-neon-cyan transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
+                    <button type="submit" class="w-full py-3 rounded-xl bg-neon-indigo hover:bg-sky-500 text-white font-mono text-xs font-bold tracking-wider uppercase shadow-neon-indigo transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0">
                         Submit Form &amp; Connect &rarr;
                     </button>
                 </form>
