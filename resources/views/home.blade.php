@@ -739,7 +739,199 @@
             </div>
         </section>
 
-        <!-- 6. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
+        <!-- 7. TECHNOLOGIES & STACK MATRIX (Left-Aligned) -->
+        <section id="technologies" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                        Modern Technologies Behind Every Build
+                    </h2>
+                    <p class="text-[#A1A8B8] text-base leading-relaxed">
+                        Proven frameworks, databases, and cloud infrastructure engineered for speed, maintainability, and scale.
+                    </p>
+                </div>
+                <a href="/solutions" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-white transition-colors uppercase tracking-wider shrink-0">
+                    <span>Explore Architecture</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+                <!-- Frontend -->
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Frontend</h3>
+                        <span class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">01</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">React &amp; Next.js</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Tailwind v4</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Three.js / WebGL</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">GSAP + Lenis</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">TypeScript</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Vite</span>
+                    </div>
+                </div>
+
+                <!-- Backend -->
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Backend</h3>
+                        <span class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">02</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Laravel 10 / 11</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">PHP 8.2+</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Node.js &amp; NestJS</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Python / FastAPI</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">REST &amp; Webhooks</span>
+                    </div>
+                </div>
+
+                <!-- Data & CMS -->
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Data &amp; CMS</h3>
+                        <span class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">03</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">MySQL 8</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">PostgreSQL</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Redis Cache</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Shopify</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">WooCommerce</span>
+                    </div>
+                </div>
+
+                <!-- Cloud & AI -->
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <div class="flex items-center justify-between">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Cloud &amp; AI</h3>
+                        <span class="font-mono text-[10px] text-sky-400 uppercase tracking-widest">04</span>
+                    </div>
+                    <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-300">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">AWS &amp; Cloudflare</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Docker &amp; CI/CD</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">OpenAI API</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">Stripe &amp; Razorpay</span>
+                        <span class="px-2.5 py-1 rounded-lg bg-white/[0.03] border border-white/[0.08]">GitHub Actions</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. WHY BUILD WITH US / GUARANTEES (Centered 3D Emblem + Heading) -->
+        <section id="why-us" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
+            <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
+                <div class="resend-emblem-wrap mx-auto">
+                    <div class="resend-emblem-aura bg-sky-500/30"></div>
+                    <div class="resend-emblem" style="--emblem-glow: rgba(56, 189, 248, 0.46); --emblem-rim: rgba(125, 211, 252, 0.65); --emblem-shadow: rgba(14, 165, 233, 0.38);">
+                        <!-- 3D-lit Obsidian Precision Shield Sculpture -->
+                        <svg class="relative z-10 w-20 h-20 md:w-24 md:h-24" viewBox="0 0 64 64" fill="none">
+                            <defs>
+                                <linearGradient id="shield-face" x1="16" y1="10" x2="48" y2="54" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#475569" />
+                                    <stop offset="48%" stop-color="#1E293B" />
+                                    <stop offset="100%" stop-color="#0B1324" />
+                                </linearGradient>
+                                <linearGradient id="shield-core" x1="32" y1="20" x2="32" y2="44" gradientUnits="userSpaceOnUse">
+                                    <stop offset="0%" stop-color="#7DD3FC" />
+                                    <stop offset="100%" stop-color="#0284C7" />
+                                </linearGradient>
+                            </defs>
+                            <path d="M32 10L50 17.5V31.5C50 42.5 42.2 50.8 32 54C21.8 50.8 14 42.5 14 31.5V17.5L32 10Z" fill="url(#shield-face)" stroke="rgba(186,230,253,0.45)" stroke-width="1.2" />
+                            <path d="M32 17L43 21.5V31C43 38.2 38.2 43.8 32 46.2C25.8 43.8 21 38.2 21 31V21.5L32 17Z" fill="#090F1D" stroke="#38BDF8" stroke-opacity="0.65" stroke-width="1.1" />
+                            <circle cx="32" cy="31" r="5" fill="url(#shield-core)" />
+                            <circle cx="32" cy="31" r="9.5" stroke="#7DD3FC" stroke-opacity="0.35" stroke-width="1" stroke-dasharray="2.5 2.5" />
+                        </svg>
+                    </div>
+                </div>
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Built for Speed, Security &amp; Ownership
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Every engagement includes clean architecture, transparent milestones, and full source-code ownership from day one.
+                </p>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <span class="font-mono text-xs text-sky-400">01 &middot; PERFORMANCE</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Fast &amp; SEO-Ready</h3>
+                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                        Engineered for sub-second loads, clean semantic HTML, and Core Web Vitals so your site ranks higher and converts more visitors.
+                    </p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <span class="font-mono text-xs text-sky-400">02 &middot; ARCHITECTURE</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Secure &amp; Scalable</h3>
+                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                        Hardened Laravel &amp; cloud foundations with role-based access, indexed queries, and clean APIs ready to scale with traffic.
+                    </p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 space-y-4">
+                    <span class="font-mono text-xs text-sky-400">03 &middot; PARTNERSHIP</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">100% Code Ownership</h3>
+                    <p class="text-sm text-[#A1A8B8] leading-relaxed">
+                        Clear weekly demos, zero vendor lock-in, full Git repository handoff, and optional post-launch care retainers.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. INDUSTRIES WE SERVE (Left-Aligned) -->
+        <section id="industries" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
+            <div data-reveal="up" class="max-w-2xl space-y-3">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                    Industries We Build For
+                </h2>
+                <p class="text-[#A1A8B8] text-base leading-relaxed">
+                    Domain-tailored web platforms, customer portals, and commerce systems across high-growth verticals.
+                </p>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">SaaS &amp; Startups</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">MVPs &amp; Product Dashboards</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Interactive marketing sites, onboarding flows, and multi-tenant web applications.</p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">E-Commerce &amp; Retail</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">Storefronts &amp; Inventory Ops</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">High-converting catalogs, one-page checkouts, and custom back-office admin panels.</p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">Healthcare</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">Clinics &amp; Patient Portals</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Appointment booking workflows, doctor directories, and secure patient intake.</p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">Finance &amp; FinTech</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">Telemetry &amp; Client Portals</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Real-time reporting dashboards, ROI calculators, and audit-ready role controls.</p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">Real Estate</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">Property &amp; Lead Engines</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Filterable listing portals, virtual tour showcases, and CRM-connected enquiries.</p>
+                </div>
+
+                <div data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-5 space-y-2">
+                    <div class="font-mono text-[11px] text-sky-400 uppercase tracking-wider">Education &amp; Travel</div>
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base text-white">Booking &amp; Learning Systems</h3>
+                    <p class="text-xs text-[#A1A8B8] leading-relaxed">Course hubs, reservation engines, and automated payment &amp; notification pipelines.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. CLIENT TESTIMONIALS (Centered Resend-style Neon Emblem + Heading) -->
         <section id="testimonials" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
@@ -822,7 +1014,81 @@
             </div>
         </section>
 
-        <!-- 7. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (Centered Neon Emblem + Interactive Card) -->
+        <!-- 11. LATEST ENGINEERING INSIGHTS (Left-Aligned) -->
+        <section id="insights" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
+            <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+                <div class="space-y-3 max-w-2xl">
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-gradient-hero">
+                        Latest Engineering Insights
+                    </h2>
+                    <p class="text-[#A1A8B8] text-base leading-relaxed">
+                        Practical architecture notes, performance benchmarks, and UI motion breakdowns from our studio.
+                    </p>
+                </div>
+                <a href="/blog" class="inline-flex items-center gap-2 text-xs font-mono text-sky-400 hover:text-white transition-colors uppercase tracking-wider shrink-0">
+                    <span>View All Articles</span>
+                    <span>&rarr;</span>
+                </a>
+            </div>
+
+            <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <a href="/blog" data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-widest">
+                            <span class="text-sky-400">Architecture</span>
+                            <span>5 min read</span>
+                        </div>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                            Building Sub-400ms Laravel + Vite Experiences
+                        </h3>
+                        <p class="text-xs text-[#A1A8B8] leading-relaxed">
+                            How asset pre-bundling, route caching, and lightweight GSAP motion replace bloated stacks with instant responsiveness.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-white/[0.06] font-mono text-[11px] text-sky-400">
+                        Read Note &rarr;
+                    </div>
+                </a>
+
+                <a href="/blog" data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-widest">
+                            <span class="text-sky-400">Performance</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                            Making Websites Load Instantly with Edge Caching
+                        </h3>
+                        <p class="text-xs text-[#A1A8B8] leading-relaxed">
+                            Practical caching strategies, database query indexing, and compression techniques that hold speed under traffic spikes.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-white/[0.06] font-mono text-[11px] text-sky-400">
+                        Read Note &rarr;
+                    </div>
+                </a>
+
+                <a href="/blog" data-reveal-item class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-widest">
+                            <span class="text-sky-400">Motion UX</span>
+                            <span>4 min read</span>
+                        </div>
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-sky-300 transition-colors">
+                            Restrained Scroll Choreography with GSAP + Lenis
+                        </h3>
+                        <p class="text-xs text-[#A1A8B8] leading-relaxed">
+                            Why GPU-composited scroll reveals feel crisp and executive without turning a business site into a sluggish art project.
+                        </p>
+                    </div>
+                    <div class="pt-3 border-t border-white/[0.06] font-mono text-[11px] text-sky-400">
+                        Read Note &rarr;
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- 12. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (Centered Neon Emblem + Interactive Card) -->
         <section id="scope-estimator" class="horizon-section relative py-14 md:py-28 space-y-8 md:space-y-12">
 
             <div data-reveal="up" class="max-w-2xl mx-auto text-center space-y-4">
