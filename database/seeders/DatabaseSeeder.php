@@ -22,10 +22,23 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Administrator', 'description' => 'Full administrative control over all system modules.', 'status' => 'active']
         );
 
-        $userRole = \App\Models\Role::updateOrCreate(
-            ['slug' => 'user'],
-            ['name' => 'Standard User', 'description' => 'Standard client and user access.', 'status' => 'active']
+        $leadManagerRole = \App\Models\Role::updateOrCreate(
+            ['slug' => 'lead-manager'],
+            ['name' => 'Lead Manager', 'description' => 'Manages incoming client enquiries, lead triage, and CRM configuration.', 'status' => 'active']
         );
+
+        $supportRole = \App\Models\Role::updateOrCreate(
+            ['slug' => 'customer-support'],
+            ['name' => 'Customer Support', 'description' => 'Reviews incoming enquiries and supports client communications.', 'status' => 'active']
+        );
+
+        $editorRole = \App\Models\Role::updateOrCreate(
+            ['slug' => 'content-editor'],
+            ['name' => 'Content & SEO Editor', 'description' => 'Creates, edits, and publishes blog articles and SEO content.', 'status' => 'active']
+        );
+
+        // Clean up legacy unused generic 'user' role if no users are attached
+        \App\Models\Role::where('slug', 'user')->whereDoesntHave('users')->delete();
 
         // Seed Default Permissions
         $permissions = [
@@ -59,17 +72,34 @@ class DatabaseSeeder extends Seeder
             ['name' => 'Edit Settings', 'slug' => 'edit_settings', 'group' => 'Settings', 'description' => 'Update application settings.'],
         ];
 
-        $permissionIds = [];
+        $permissionMap = [];
         foreach ($permissions as $perm) {
             $createdPerm = \App\Models\Permission::updateOrCreate(
                 ['slug' => $perm['slug']],
                 ['name' => $perm['name'], 'group' => $perm['group'], 'description' => $perm['description']]
             );
-            $permissionIds[] = $createdPerm->id;
+            $permissionMap[$perm['slug']] = $createdPerm->id;
         }
 
-        // Attach permissions to admin role
-        $adminRole->permissions()->sync($permissionIds);
+        // Attach permissions to roles
+        $adminRole->permissions()->sync(array_values($permissionMap));
+
+        $leadManagerRole->permissions()->sync(array_values(array_intersect_key($permissionMap, array_flip([
+            'view_enquiries',
+            'delete_enquiries',
+            'view_settings',
+        ]))));
+
+        $supportRole->permissions()->sync(array_values(array_intersect_key($permissionMap, array_flip([
+            'view_enquiries',
+        ]))));
+
+        $editorRole->permissions()->sync(array_values(array_intersect_key($permissionMap, array_flip([
+            'view_blogs',
+            'create_blogs',
+            'edit_blogs',
+            'delete_blogs',
+        ]))));
 
         // Seed default site settings
         $defaultSettings = [

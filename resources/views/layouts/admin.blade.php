@@ -49,16 +49,20 @@
             </a>
 
             <!-- Enquiries -->
-            <a href="{{ route('admin.enquiries') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('admin.enquiries') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
-                <span>Enquiries</span>
-            </a>
+            @if(auth()->user()->hasRole('admin') || auth()->user()->hasPermission('view_enquiries'))
+                <a href="{{ route('admin.enquiries') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('admin.enquiries') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"></path></svg>
+                    <span>Enquiries</span>
+                </a>
+            @endif
 
             <!-- Blog -->
-            <a href="{{ route('blog.index') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('blog.*') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 012 2v8a2 2 0 01-2 2h-3l-2-2H8"></path></svg>
-                <span>Blog Posts</span>
-            </a>
+            @if(auth()->user()->hasRole('admin') || auth()->user()->hasPermission('view_blogs'))
+                <a href="{{ route('blog.index') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('blog.*') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 4a2 2 0 012 2v8a2 2 0 01-2 2h-3l-2-2H8"></path></svg>
+                    <span>Blog Posts</span>
+                </a>
+            @endif
 
             <!-- CRM -->
             @if(auth()->user()->hasRole('admin') || auth()->user()->hasPermission('view_settings'))
