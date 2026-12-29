@@ -16,17 +16,7 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $adminUser = User::updateOrCreate(
-            ['email' => 'admin@infoiga.com'],
-            [
-                'name' => 'Admin User',
-                'password' => Hash::make('password'),
-                'email_verified_at' => now(),
-                'remember_token' => Str::random(10),
-            ]
-        );
-
-        // Seed Default Roles
+        // Seed Default Roles (Admin user is intentionally NOT seeded — use `php artisan admin:setup-link` or `php artisan admin:setup` via SSH)
         $adminRole = \App\Models\Role::updateOrCreate(
             ['slug' => 'admin'],
             ['name' => 'Administrator', 'description' => 'Full administrative control over all system modules.', 'status' => 'active']
@@ -80,9 +70,6 @@ class DatabaseSeeder extends Seeder
 
         // Attach permissions to admin role
         $adminRole->permissions()->sync($permissionIds);
-
-        // Attach admin role to admin user
-        $adminUser->roles()->sync([$adminRole->id]);
 
         // Seed default site settings
         $defaultSettings = [

@@ -13,6 +13,7 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
+use App\Http\Controllers\AdminSetupController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -50,6 +51,14 @@ Route::get('/contact', function () {
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
 Route::post('/login', [AuthController::class, 'login']);
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
+
+// One-Time Signed Admin Setup Routes (Generated via `php artisan admin:setup-link`)
+Route::get('/admin/setup', [AdminSetupController::class, 'show'])
+    ->middleware('signed')
+    ->name('admin.setup.show');
+Route::post('/admin/setup', [AdminSetupController::class, 'store'])
+    ->middleware(['signed', 'throttle:10,1'])
+    ->name('admin.setup.store');
 
 // Protected Dashboard & Admin Routes
 Route::middleware('auth')->prefix('admin')->group(function () {
