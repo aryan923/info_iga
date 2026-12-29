@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Our Story in Numbers')
+@section('meta_description', 'Learn how Info IGA engineers sub-400ms Laravel, Tailwind v4, and WebGL web platforms built for speed, security, and measurable conversion.')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">

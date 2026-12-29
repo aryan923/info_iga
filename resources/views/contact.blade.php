@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'ROI Calculator & Contact')
+@section('meta_description', 'Estimate your monthly conversion uplift and connect directly with Info IGA to scope your website, e-commerce store, or custom web application.')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 md:space-y-16 pb-16 md:pb-24">

@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Insights & Engineering Blog')
+@section('meta_description', 'Engineering guides on Laravel performance, edge caching, GSAP + Lenis scroll choreography, and conversion-focused web architecture.')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 md:space-y-14 pb-16 md:pb-24">
@@ -25,6 +26,33 @@
             <button type="button" data-filter-btn="design" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Visual UX</button>
         </div>
     </section>
+
+    @if(isset($posts) && $posts->isNotEmpty())
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($posts as $post)
+                <article data-filter-item data-filter-tags="architecture,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
+                    <div class="space-y-4">
+                        @if($post->image)
+                            <div class="aspect-video rounded-2xl overflow-hidden border border-white/[0.07] bg-[#040509]">
+                                <img src="{{ $post->image }}" alt="{{ $post->title }}" class="w-full h-full object-cover" loading="lazy" />
+                            </div>
+                        @endif
+                        <span class="font-mono text-[10px] text-sky-400 tracking-widest uppercase font-semibold block">Published Article</span>
+                        <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-white group-hover:text-sky-300 transition-colors">
+                            <a href="{{ route('public.blog.show', $post->slug) }}">{{ $post->title }}</a>
+                        </h2>
+                        <p class="text-[#A1A8B8] text-xs leading-relaxed">
+                            {{ \Illuminate\Support\Str::limit(strip_tags($post->content), 140) }}
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
+                        <span class="text-slate-500">{{ optional($post->created_at)->format('M d, Y') }}</span>
+                        <a href="{{ route('public.blog.show', $post->slug) }}" class="text-sky-400 hover:underline">Read Article &rarr;</a>
+                    </div>
+                </article>
+            @endforeach
+        </section>
+    @endif
 
     <!-- Featured 2-Column Row (Resend Blog Rhythm) -->
     <section class="grid grid-cols-1 md:grid-cols-2 gap-8">

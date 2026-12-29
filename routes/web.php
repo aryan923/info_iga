@@ -15,7 +15,9 @@ use Illuminate\Support\Facades\Route;
 
 use App\Http\Controllers\AdminSetupController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\DashboardController;
 
 
@@ -39,9 +41,9 @@ Route::get('/case-studies', function () {
     return view('casestudies');
 });
 
-Route::get('/blog', function () {
-    return view('blog');
-});
+Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
+Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/contact', function () {
     return view('contact');

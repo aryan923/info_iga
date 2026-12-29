@@ -1,6 +1,51 @@
 @extends('layouts.app')
 
 @section('title', 'Fast, Interactive Web Engineering')
+@section('meta_description', 'Custom websites, interactive WebGL & scroll experiences, Laravel back-office admin dashboards, and high-converting e-commerce platforms built for speed.')
+
+@push('schema')
+@php
+    $faqSchema = [
+        '@context' => 'https://schema.org',
+        '@type' => 'FAQPage',
+        'mainEntity' => [
+            [
+                '@type' => 'Question',
+                'name' => 'How long does a typical project take?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Marketing and interactive showcase sites typically launch in 2 to 4 weeks. Custom e-commerce storefronts and web applications take 4 to 8 weeks depending on integrations.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Do we own 100% of the code and hosting?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes. You receive full ownership of the Git repository, database schema, and deployment pipeline with zero vendor lock-in.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'Can you migrate or speed up our existing website?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Yes. We regularly audit slow sites, eliminate render-blocking scripts, add query caching, and rebuild front-ends for sub-second loads while preserving SEO rankings.',
+                ],
+            ],
+            [
+                '@type' => 'Question',
+                'name' => 'What ongoing support is included after launch?',
+                'acceptedAnswer' => [
+                    '@type' => 'Answer',
+                    'text' => 'Every launch includes a 30-day stabilization warranty, plus optional monthly care retainers for feature iterations, security patches, and performance monitoring.',
+                ],
+            ],
+        ],
+    ];
+@endphp
+<script type="application/ld+json">{!! json_encode($faqSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+@endpush
 
 @section('content')
 <!-- Fixed Viewport Cosmic Black Hole Canvas (Hero Horizon -> Scroll Zoom -> Orbital Work Stage) -->

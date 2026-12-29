@@ -7,8 +7,38 @@
 
     <title>@yield('title', 'Fast, Interactive Web Engineering') | Info IGA</title>
 
-    <!-- Meta Descriptions for SEO -->
-    <meta name="description" content="@yield('meta_description', 'High-craft web development, interactive infographics, and full-stack cloud systems built for speed and conversion.')">
+    <!-- Meta Descriptions & Canonical for SEO -->
+    <meta name="description" content="@yield('meta_description', 'High-craft web development, interactive interfaces, and full-stack cloud systems built for speed and conversion.')">
+    <meta name="robots" content="@yield('robots', 'index, follow')">
+    <link rel="canonical" href="@yield('canonical', url()->current())">
+
+    <!-- Open Graph / Social Previews -->
+    <meta property="og:type" content="@yield('og_type', 'website')">
+    <meta property="og:site_name" content="Info IGA">
+    <meta property="og:title" content="@yield('title', 'Fast, Interactive Web Engineering') | Info IGA">
+    <meta property="og:description" content="@yield('meta_description', 'High-craft web development, interactive interfaces, and full-stack cloud systems built for speed and conversion.')">
+    <meta property="og:url" content="@yield('canonical', url()->current())">
+    <meta property="og:image" content="@yield('og_image', asset('images/projects/project-fintech.jpg'))">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="@yield('title', 'Fast, Interactive Web Engineering') | Info IGA">
+    <meta name="twitter:description" content="@yield('meta_description', 'High-craft web development, interactive interfaces, and full-stack cloud systems built for speed and conversion.')">
+    <meta name="twitter:image" content="@yield('og_image', asset('images/projects/project-fintech.jpg'))">
+
+    <!-- Structured Data (JSON-LD) -->
+    @php
+        $orgSchema = [
+            '@context' => 'https://schema.org',
+            '@type' => 'Organization',
+            'name' => 'Info IGA',
+            'url' => url('/'),
+            'email' => \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com'),
+            'description' => 'Custom web engineering, interactive UI/UX, e-commerce platforms, and full-stack cloud systems.',
+        ];
+    @endphp
+    <script type="application/ld+json">{!! json_encode($orgSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+    @stack('schema')
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">

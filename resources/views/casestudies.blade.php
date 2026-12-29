@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Selected Case Studies')
+@section('meta_description', 'Real-world speed optimizations, interactive SaaS dashboards, and e-commerce checkout funnels engineered by Info IGA.')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">

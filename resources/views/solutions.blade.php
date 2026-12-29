@@ -1,6 +1,7 @@
 @extends('layouts.app')
 
 @section('title', 'Web Solutions & Pricing')
+@section('meta_description', 'Transparent flat-rate web engineering packages, interactive system architecture, e-commerce storefronts, and custom Laravel web applications.')
 
 @section('content')
 <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-14 md:space-y-24 pb-16 md:pb-24">
