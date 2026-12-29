@@ -27,7 +27,8 @@ class SitemapController extends Controller
             $posts = collect();
         }
 
-        $xml = view('sitemap', compact('staticUrls', 'posts'))->render();
+        $xml = '<' . '?xml version="1.0" encoding="UTF-8"?' . ">\n"
+            . view('sitemap', compact('staticUrls', 'posts'))->render();
 
         return response($xml, 200, ['Content-Type' => 'application/xml; charset=UTF-8']);
     }
