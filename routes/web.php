@@ -17,6 +17,7 @@ use App\Http\Controllers\AdminSetupController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EnquiryController;
+use App\Http\Controllers\PageController;
 use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\AccessControlController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -46,6 +47,10 @@ Route::get('/case-studies', function () {
 
 Route::get('/blog', [BlogController::class, 'index'])->name('public.blog.index');
 Route::get('/blog/{slug}', [BlogController::class, 'show'])->name('public.blog.show');
+Route::get('/services/{slug}', [PageController::class, 'service'])->name('services.show');
+Route::get('/industries/{slug}', [PageController::class, 'industry'])->name('industries.show');
+Route::get('/privacy-policy', [PageController::class, 'privacy'])->name('privacy');
+Route::get('/terms', [PageController::class, 'terms'])->name('terms');
 Route::get('/sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('/contact', function () {

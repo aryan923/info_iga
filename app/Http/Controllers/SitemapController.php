@@ -16,7 +16,17 @@ class SitemapController extends Controller
             ['loc' => url('/about'), 'priority' => '0.7', 'changefreq' => 'monthly'],
             ['loc' => url('/blog'), 'priority' => '0.8', 'changefreq' => 'weekly'],
             ['loc' => url('/contact'), 'priority' => '0.8', 'changefreq' => 'monthly'],
+            ['loc' => url('/privacy-policy'), 'priority' => '0.4', 'changefreq' => 'yearly'],
+            ['loc' => url('/terms'), 'priority' => '0.4', 'changefreq' => 'yearly'],
         ];
+
+        foreach (PageController::serviceSlugs() as $slug) {
+            $staticUrls[] = ['loc' => url('/services/' . $slug), 'priority' => '0.85', 'changefreq' => 'monthly'];
+        }
+
+        foreach (PageController::industrySlugs() as $slug) {
+            $staticUrls[] = ['loc' => url('/industries/' . $slug), 'priority' => '0.8', 'changefreq' => 'monthly'];
+        }
 
         $posts = collect();
         try {
