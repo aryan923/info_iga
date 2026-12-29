@@ -61,10 +61,20 @@
             </a>
 
             <!-- CRM -->
-            <a href="{{ route('crm.index') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('crm.*') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
-                <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
-                <span>CRM Settings</span>
-            </a>
+            @if(auth()->user()->hasRole('admin') || auth()->user()->hasPermission('view_settings'))
+                <a href="{{ route('crm.index') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('crm.*') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    <span>CRM Settings</span>
+                </a>
+            @endif
+
+            <!-- Access Control (RBAC) -->
+            @if(auth()->user()->hasRole('admin'))
+                <a href="{{ route('admin.access.index') }}" class="flex items-center space-x-3 px-4 py-2.5 rounded-xl text-sm font-sans font-medium transition-all {{ request()->routeIs('admin.access.*') ? 'bg-neon-cyan/15 text-neon-cyan border border-neon-cyan/20 shadow-[0_0_12px_rgba(34,211,238,0.1)]' : 'text-slate-400 hover:text-white hover:bg-slate-900/40' }}">
+                    <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span>Access Control</span>
+                </a>
+            @endif
         </nav>
 
         <!-- Footer / Session Status -->

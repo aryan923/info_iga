@@ -18,6 +18,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\BlogController;
 use App\Http\Controllers\EnquiryController;
 use App\Http\Controllers\SitemapController;
+use App\Http\Controllers\Admin\AccessControlController;
 use App\Http\Controllers\Admin\DashboardController;
 
 
@@ -64,22 +65,44 @@ Route::post('/admin/setup', [AdminSetupController::class, 'store'])
     ->middleware(['signed', 'throttle:10,1'])
     ->name('admin.setup.store');
 
-// Protected Dashboard & Admin Routes
-Route::middleware('auth')->prefix('admin')->group(function () {
+// Protected Dashboard & Admin Routes (Role & Permission Enforced)
+Route::middleware(['auth', 'admin.access'])->prefix('admin')->group(function () {
     Route::get('/', [DashboardController::class, 'index'])->name('admin.dashboard');
-    Route::get('/enquiries', [DashboardController::class, 'enquiries'])->name('admin.enquiries');
-    
+    Route::get('/enquiries', [DashboardController::class, 'enquiries'])
+        ->middleware('permission:view_enquiries')
+        ->name('admin.enquiries');
+
     // Blog management (single-page CRUD resource)
-    Route::resource('/blog', \App\Http\Controllers\Admin\AdminBlogController::class)->names([
-        'index' => 'blog.index',
-        'store' => 'blog.store',
-        'update' => 'blog.update',
-        'destroy' => 'blog.destroy',
-    ])->only(['index', 'store', 'update', 'destroy']);
+    Route::get('/blog', [\App\Http\Controllers\Admin\AdminBlogController::class, 'index'])
+        ->middleware('permission:view_blogs')
+        ->name('blog.index');
+    Route::post('/blog', [\App\Http\Controllers\Admin\AdminBlogController::class, 'store'])
+        ->middleware('permission:create_blogs')
+        ->name('blog.store');
+    Route::put('/blog/{blog}', [\App\Http\Controllers\Admin\AdminBlogController::class, 'update'])
+        ->middleware('permission:edit_blogs')
+        ->name('blog.update');
+    Route::delete('/blog/{blog}', [\App\Http\Controllers\Admin\AdminBlogController::class, 'destroy'])
+        ->middleware('permission:delete_blogs')
+        ->name('blog.destroy');
 
     // CRM / Settings management
-    Route::get('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'index'])->name('crm.index');
-    Route::post('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'update'])->name('crm.update');
+    Route::get('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'index'])
+        ->middleware('permission:view_settings')
+        ->name('crm.index');
+    Route::post('/crm', [\App\Http\Controllers\Admin\SettingController::class, 'update'])
+        ->middleware('permission:edit_settings')
+        ->name('crm.update');
+
+    // Access Control (Users, Roles & Permissions — Administrator role only)
+    Route::middleware('role:admin')->prefix('access')->group(function () {
+        Route::get('/', [AccessControlController::class, 'index'])->name('admin.access.index');
+        Route::post('/users', [AccessControlController::class, 'storeUser'])->name('admin.access.users.store');
+        Route::patch('/users/{user}/role', [AccessControlController::class, 'updateUserRole'])->name('admin.access.users.role');
+        Route::delete('/users/{user}', [AccessControlController::class, 'deleteUser'])->name('admin.access.users.destroy');
+        Route::post('/roles', [AccessControlController::class, 'storeRole'])->name('admin.access.roles.store');
+        Route::put('/roles/{role}/permissions', [AccessControlController::class, 'updateRolePermissions'])->name('admin.access.roles.permissions');
+    });
 });
 
 
