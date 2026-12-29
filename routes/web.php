@@ -21,7 +21,9 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\Admin\DashboardController;
 
 
-Route::post('/enquiry', [EnquiryController::class, 'store'])->name('enquiry.store');
+Route::post('/enquiry', [EnquiryController::class, 'store'])
+    ->middleware('throttle:5,1')
+    ->name('enquiry.store');
 
 
 Route::get('/', function () {
@@ -51,7 +53,7 @@ Route::get('/contact', function () {
 
 // Authentication Routes
 Route::get('/login', [AuthController::class, 'showLoginForm'])->name('login');
-Route::post('/login', [AuthController::class, 'login']);
+Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:5,1');
 Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
 // One-Time Signed Admin Setup Routes (Generated via `php artisan admin:setup-link`)
