@@ -83,7 +83,7 @@
     </div>
 </section>
 
-<!-- 2. SECTION 2: FAST-PACED MULTI-NICHE UI/UX SHOWREEL -->
+<!-- 2. SECTION 2: FAST-PACED MULTI-NICHE UI/UX MONTAGE REEL -->
 <section id="showreel" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 px-4 md:px-8">
     <div class="max-w-7xl mx-auto space-y-10">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
@@ -92,262 +92,211 @@
                 Tailored Web &amp; Mobile Interfaces Across Industries
             </h2>
             <p class="text-[#475569] text-sm sm:text-base leading-relaxed">
-                Preview our live UI/UX systems—from patient portals and food ordering apps to SaaS analytics and B2B operations.
+                Fast-cut montage of our laptop dashboards, web portals, and mobile apps across Medical, Food, Wellness, Tech, and B2B.
             </p>
         </div>
 
         <!-- Niche Controls + Play/Pause -->
         <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
             <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" data-reel-pill="medical" data-active="true" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">Medical</button>
-                <button type="button" data-reel-pill="food" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">Food &amp; Delivery</button>
-                <button type="button" data-reel-pill="wellness" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">Wellness</button>
-                <button type="button" data-reel-pill="tech" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">Tech / SaaS</button>
-                <button type="button" data-reel-pill="b2b" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">B2B Ops</button>
+                <button type="button" data-reel-pill="medical" data-active="true" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">01 Medical</button>
+                <button type="button" data-reel-pill="food" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">02 Food &amp; Delivery</button>
+                <button type="button" data-reel-pill="wellness" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">03 Wellness</button>
+                <button type="button" data-reel-pill="tech" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">04 Tech / SaaS</button>
+                <button type="button" data-reel-pill="b2b" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">05 B2B Ops</button>
             </div>
             <button type="button" id="showreel-toggle" class="px-3.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono text-[#0F172A] cursor-pointer">
                 <span id="showreel-toggle-label">Pause Reel</span>
             </button>
         </div>
 
-        <!-- Showreel Stage (Desktop + Mobile Device Showcase) -->
-        <div class="max-w-5xl mx-auto rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 overflow-hidden">
-            <!-- Top Progress Bar -->
-            <div class="h-1 w-full bg-slate-100">
+        <!-- Studio Montage Reel Frame (Deep Navy Backdrop + Multi-Device Cuts) -->
+        <div class="max-w-6xl mx-auto rounded-3xl border border-slate-800 bg-[#0F172A] shadow-2xl shadow-slate-900/20 overflow-hidden relative">
+            <!-- Studio Radial Ambient & Subtle Grid -->
+            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_60%_at_50%_20%,rgba(37,99,235,0.22)_0%,transparent_70%)]"></div>
+
+            <!-- Montage Top Bar + Progress -->
+            <div class="relative z-10 flex items-center justify-between px-5 sm:px-7 py-3.5 border-b border-white/10 bg-[#0F172A]/90">
+                <div class="flex items-center gap-2.5">
+                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                    <span class="font-mono text-[11px] text-slate-300 uppercase tracking-widest">SHOWREEL &middot; MULTI-DEVICE UI MONTAGE</span>
+                </div>
+                <span id="showreel-timecode" class="font-mono text-[11px] text-[#60A5FA] font-semibold">01 / 05</span>
+            </div>
+            <div class="relative z-10 h-1 w-full bg-white/10">
                 <div id="showreel-progress" class="h-full bg-[#2563EB] w-0"></div>
             </div>
 
-            <!-- Slide 1: Medical -->
-            <div data-reel-slide="medical" class="p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <div class="flex items-center gap-2">
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                            <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                            <span class="font-mono text-[11px] text-slate-500 ml-2">caresync-clinic.app / portal</span>
+            <!-- Cut 1: Medical (Laptop Frame + Overlapping Mobile Screen) -->
+            <div data-reel-slide="medical" class="relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
+                <div class="lg:col-span-8 montage-pan">
+                    <!-- Laptop Bezel -->
+                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
+                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                            <div class="flex gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span></div>
+                            <span class="font-mono text-[10px] text-slate-500">caresync-clinic.app</span>
+                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">MEDICAL</span>
                         </div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[10px] font-semibold">MEDICAL PORTAL</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">TODAY'S VISITS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">48</div>
-                            <div class="text-[11px] text-[#2563EB] mt-0.5">6 Specialists Active</div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">VISITS TODAY</div><div class="text-xl font-bold text-[#0F172A]">48</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">WAIT TIME</div><div class="text-xl font-bold text-emerald-600">6m</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LAB SYNC</div><div class="text-xl font-bold text-[#2563EB]">Live</div></div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
+                                <div><div class="text-xs font-bold text-[#0F172A]">Dr. Sarah Lin &middot; Cardiology</div><div class="text-[11px] text-slate-500">Next slot: Today 2:30 PM</div></div>
+                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Book Visit</span>
+                            </div>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">AVG WAIT TIME</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">6 min</div>
-                            <div class="text-[11px] text-emerald-600 mt-0.5">-42% Check-in</div>
-                        </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">LAB REPORTS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">Synced</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Encrypted PDF</div>
-                        </div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-[#0F172A]">Dr. Sarah Lin &middot; Cardiology</div>
-                            <div class="text-[11px] text-slate-500">Next available slot: Today, 2:30 PM</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold">Book Visit</span>
                     </div>
                 </div>
-                <div class="lg:col-span-4 rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-white p-5 space-y-4">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>MOBILE PATIENT APP</span>
-                        <span class="text-[#60A5FA]">99.9% HIPAA Ready</span>
-                    </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 space-y-1">
-                        <div class="text-xs font-semibold">Upcoming Appointment</div>
-                        <div class="text-[11px] text-slate-300">Tomorrow &middot; 10:00 AM &middot; Video Consult</div>
-                    </div>
-                    <div class="grid grid-cols-2 gap-2 text-center text-[11px]">
-                        <div class="rounded-lg bg-white/5 p-2.5">Prescriptions</div>
-                        <div class="rounded-lg bg-[#2563EB] p-2.5 font-semibold">Join Call</div>
+                <div class="lg:col-span-4 montage-float">
+                    <!-- Mobile Phone Frame -->
+                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
+                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>PATIENT APP</span><span class="text-[#2563EB] font-bold">HIPAA</span></div>
+                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
+                            <div class="text-xs font-bold text-[#0F172A]">Video Consult</div>
+                            <div class="text-[11px] text-slate-600">Tomorrow &middot; 10:00 AM</div>
+                        </div>
+                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Join Waiting Room</div>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 2: Food & Delivery -->
-            <div data-reel-slide="food" class="hidden p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <span class="font-mono text-[11px] text-slate-500">bistroflow.menu / live-orders</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[10px] font-semibold">FOOD &amp; DELIVERY</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">ACTIVE ORDERS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">124</div>
-                            <div class="text-[11px] text-[#2563EB] mt-0.5">Live Kitchen Sync</div>
+            <!-- Cut 2: Food & Delivery (Mobile Split + Tablet Kitchen Screen) -->
+            <div data-reel-slide="food" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
+                <div class="lg:col-span-4 montage-float">
+                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
+                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>MOBILE ORDER</span><span class="text-emerald-600 font-bold">18m ETA</span></div>
+                        <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 space-y-1">
+                            <div class="text-xs font-bold text-[#0F172A]">Artisan Truffle Bowl</div>
+                            <div class="text-[11px] text-slate-500">2x &middot; Rider Assigned</div>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">AVG PREP</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">14 min</div>
-                            <div class="text-[11px] text-emerald-600 mt-0.5">On Schedule</div>
-                        </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">CHECKOUT</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">1-Tap</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">UPI / Cards</div>
-                        </div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-[#0F172A]">Artisan Truffle Bowl &middot; 2x</div>
-                            <div class="text-[11px] text-slate-500">Dispatching in 4 mins &middot; Rider Assigned</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">Track Order</span>
+                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-4/5 bg-[#2563EB] rounded-full"></div></div>
                     </div>
                 </div>
-                <div class="lg:col-span-4 rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-white p-5 space-y-4">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>MOBILE ORDERING</span>
-                        <span class="text-[#60A5FA]">4.9★ UX</span>
-                    </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 space-y-1">
-                        <div class="text-xs font-semibold">ETA: 18 Minutes</div>
-                        <div class="text-[11px] text-slate-300">Order #4829 &middot; Out for Delivery</div>
-                    </div>
-                    <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden">
-                        <div class="h-full w-4/5 bg-[#2563EB] rounded-full"></div>
+                <div class="lg:col-span-8 montage-pan">
+                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
+                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-[10px] text-slate-500">bistroflow.menu / kitchen-pos</span>
+                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">FOOD &amp; DELIVERY</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LIVE ORDERS</div><div class="text-xl font-bold text-[#0F172A]">124</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">AVG PREP</div><div class="text-xl font-bold text-emerald-600">14m</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">CHECKOUT</div><div class="text-xl font-bold text-[#2563EB]">1-Tap</div></div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
+                                <div><div class="text-xs font-bold text-[#0F172A]">Order #4829 &middot; Dispatch Ready</div><div class="text-[11px] text-slate-500">UPI Paid &middot; Instant Receipt</div></div>
+                                <span class="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-semibold">Track Rider</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
 
-            <!-- Slide 3: Wellness -->
-            <div data-reel-slide="wellness" class="hidden p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <span class="font-mono text-[11px] text-slate-500">aurawellness.co / studio</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[10px] font-semibold">WELLNESS &amp; FITNESS</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">MEMBERSHIPS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">1,840</div>
-                            <div class="text-[11px] text-[#2563EB] mt-0.5">Auto-Renewal</div>
+            <!-- Cut 3: Wellness (Tablet Studio View + Member Pass Phone) -->
+            <div data-reel-slide="wellness" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
+                <div class="lg:col-span-8 montage-pan">
+                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
+                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-[10px] text-slate-500">aurawellness.co / studio</span>
+                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">WELLNESS</span>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">CLASS FILL</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">94%</div>
-                            <div class="text-[11px] text-emerald-600 mt-0.5">+28% Retention</div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">MEMBERS</div><div class="text-xl font-bold text-[#0F172A]">1,840</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">CLASS FILL</div><div class="text-xl font-bold text-emerald-600">94%</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">RETENTION</div><div class="text-xl font-bold text-[#2563EB]">+28%</div></div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
+                                <div><div class="text-xs font-bold text-[#0F172A]">Morning Mobility &amp; Breathwork</div><div class="text-[11px] text-slate-500">07:30 AM &middot; 3 Spots Left</div></div>
+                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Reserve</span>
+                            </div>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">BOOKINGS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">Instant</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Calendar Sync</div>
-                        </div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-[#0F172A]">Morning Mobility &amp; Breathwork</div>
-                            <div class="text-[11px] text-slate-500">07:30 AM &middot; 3 Spots Remaining</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold">Reserve Spot</span>
                     </div>
                 </div>
-                <div class="lg:col-span-4 rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-white p-5 space-y-4">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>MEMBER PASS</span>
-                        <span class="text-[#60A5FA]">14-Day Streak</span>
+                <div class="lg:col-span-4 montage-float">
+                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
+                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>MEMBER PASS</span><span class="text-[#2563EB] font-bold">14d Streak</span></div>
+                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
+                            <div class="text-xs font-bold text-[#0F172A]">Weekly Goal: 4 / 5</div>
+                            <div class="text-[11px] text-slate-600">QR Check-in Ready</div>
+                        </div>
+                        <div class="rounded-xl bg-[#0F172A] text-white py-2 text-center text-xs font-semibold">Scan Studio Pass</div>
                     </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 space-y-1">
-                        <div class="text-xs font-semibold">Weekly Goal: 4 / 5 Sessions</div>
-                        <div class="text-[11px] text-slate-300">QR Check-in Ready at Studio</div>
-                    </div>
-                    <div class="rounded-lg bg-[#2563EB] p-2.5 text-center text-xs font-semibold">Check In Now</div>
                 </div>
             </div>
 
-            <!-- Slide 4: Tech / SaaS -->
-            <div data-reel-slide="tech" class="hidden p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <span class="font-mono text-[11px] text-slate-500">metricpulse.io / telemetry</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[10px] font-semibold">TECH / SAAS</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">API LATENCY</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">38ms</div>
-                            <div class="text-[11px] text-emerald-600 mt-0.5">p99 Edge</div>
+            <!-- Cut 4: Tech / SaaS (Wide Telemetry Laptop + Status Mobile) -->
+            <div data-reel-slide="tech" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
+                <div class="lg:col-span-4 montage-float">
+                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
+                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>API MONITOR</span><span class="text-emerald-600 font-bold">ALL GREEN</span></div>
+                        <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 space-y-1">
+                            <div class="text-xs font-bold text-[#0F172A]">Deploy v4.12 Live</div>
+                            <div class="text-[11px] text-slate-500">E2E Tests: 100% Passed</div>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">ACTIVE TENANTS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">3,420</div>
-                            <div class="text-[11px] text-[#2563EB] mt-0.5">Multi-Region</div>
-                        </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">UPTIME</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">99.98%</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Zero Downtime</div>
-                        </div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-[#0F172A]">Production Webhook Cluster</div>
-                            <div class="text-[11px] text-slate-500">14,200 events/min processed cleanly</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#2563EB] text-white text-xs font-semibold">Inspect Logs</span>
+                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Inspect Cluster</div>
                     </div>
                 </div>
-                <div class="lg:col-span-4 rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-white p-5 space-y-4">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>STATUS MONITOR</span>
-                        <span class="text-emerald-400">ALL GREEN</span>
+                <div class="lg:col-span-8 montage-pan">
+                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
+                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-[10px] text-slate-500">metricpulse.io / telemetry</span>
+                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">TECH / SAAS</span>
+                        </div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">API LATENCY</div><div class="text-xl font-bold text-emerald-600">38ms</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">TENANTS</div><div class="text-xl font-bold text-[#0F172A]">3,420</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">UPTIME</div><div class="text-xl font-bold text-[#2563EB]">99.98%</div></div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
+                                <div><div class="text-xs font-bold text-[#0F172A]">Webhook Ingestion Pipeline</div><div class="text-[11px] text-slate-500">14,200 events/min processed cleanly</div></div>
+                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">View Logs</span>
+                            </div>
+                        </div>
                     </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 space-y-1">
-                        <div class="text-xs font-semibold">Deploy v4.12 Succeeded</div>
-                        <div class="text-[11px] text-slate-300">Playwright E2E: 100% Passed</div>
-                    </div>
-                    <div class="rounded-lg bg-[#2563EB] p-2.5 text-center text-xs font-semibold">View Metrics</div>
                 </div>
             </div>
 
-            <!-- Slide 5: B2B Ops -->
-            <div data-reel-slide="b2b" class="hidden p-5 sm:p-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
-                <div class="lg:col-span-8 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                    <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-                        <span class="font-mono text-[11px] text-slate-500">nexusops.b2b / pipeline</span>
-                        <span class="px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[10px] font-semibold">B2B ENTERPRISE</span>
-                    </div>
-                    <div class="grid grid-cols-3 gap-3">
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">QUALIFIED LEADS</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">86</div>
-                            <div class="text-[11px] text-[#2563EB] mt-0.5">Auto-Routed</div>
+            <!-- Cut 5: B2B Ops (Laptop Pipeline + Executive Phone) -->
+            <div data-reel-slide="b2b" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
+                <div class="lg:col-span-8 montage-pan">
+                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
+                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
+                            <span class="font-mono text-[10px] text-slate-500">nexusops.b2b / pipeline</span>
+                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">B2B ENTERPRISE</span>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">APPROVAL SLA</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">2.4 hrs</div>
-                            <div class="text-[11px] text-emerald-600 mt-0.5">-64% Manual Ops</div>
+                        <div class="p-5 space-y-4">
+                            <div class="grid grid-cols-3 gap-3">
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LEADS</div><div class="text-xl font-bold text-[#0F172A]">86</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">APPROVAL SLA</div><div class="text-xl font-bold text-emerald-600">2.4h</div></div>
+                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">RBAC</div><div class="text-xl font-bold text-[#2563EB]">4 Tiers</div></div>
+                            </div>
+                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
+                                <div><div class="text-xs font-bold text-[#0F172A]">Enterprise Quote #Q-1094</div><div class="text-[11px] text-slate-500">Assigned to Lead Manager &middot; Ready</div></div>
+                                <span class="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-semibold">Approve</span>
+                            </div>
                         </div>
-                        <div class="rounded-xl bg-white border border-slate-200 p-3.5">
-                            <div class="font-mono text-[10px] text-slate-400">RBAC ROLES</div>
-                            <div class="text-xl font-bold text-[#0F172A] mt-1">4 Tiers</div>
-                            <div class="text-[11px] text-slate-500 mt-0.5">Audit Logged</div>
-                        </div>
-                    </div>
-                    <div class="rounded-xl bg-white border border-slate-200 p-4 flex items-center justify-between">
-                        <div>
-                            <div class="text-xs font-bold text-[#0F172A]">Enterprise Quote #Q-1094</div>
-                            <div class="text-[11px] text-slate-500">Assigned to Lead Manager &middot; Ready for Sign-off</div>
-                        </div>
-                        <span class="px-3 py-1.5 rounded-lg bg-[#0F172A] text-white text-xs font-semibold">Approve</span>
                     </div>
                 </div>
-                <div class="lg:col-span-4 rounded-2xl border-2 border-[#0F172A] bg-[#0F172A] text-white p-5 space-y-4">
-                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-400">
-                        <span>EXECUTIVE MOBILE</span>
-                        <span class="text-[#60A5FA]">RBAC Secured</span>
+                <div class="lg:col-span-4 montage-float">
+                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
+                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
+                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>EXEC MOBILE</span><span class="text-[#2563EB] font-bold">RBAC</span></div>
+                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
+                            <div class="text-xs font-bold text-[#0F172A]">3 Quotes Pending</div>
+                            <div class="text-[11px] text-slate-600">1-Tap Sign-off Ready</div>
+                        </div>
+                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Open Pipeline</div>
                     </div>
-                    <div class="rounded-xl bg-white/10 p-3.5 space-y-1">
-                        <div class="text-xs font-semibold">3 Quotes Pending Review</div>
-                        <div class="text-[11px] text-slate-300">1-Tap Sign-off &amp; Client Sync</div>
-                    </div>
-                    <div class="rounded-lg bg-[#2563EB] p-2.5 text-center text-xs font-semibold">Open Pipeline</div>
                 </div>
             </div>
         </div>

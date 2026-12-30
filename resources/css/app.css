@@ -436,6 +436,48 @@
   box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
 }
 
+/* Fast-paced Section 2 UI/UX Montage Animations */
+@keyframes montage-enter {
+  0% {
+    opacity: 0.88;
+    transform: scale(0.985) translateY(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes montage-float-slow {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-6px);
+  }
+}
+
+@keyframes montage-screen-pan {
+  0% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(-10px);
+  }
+}
+
+.montage-cut-active {
+  animation: montage-enter 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.montage-float {
+  animation: montage-float-slow 3.2s ease-in-out infinite;
+}
+
+.montage-pan {
+  animation: montage-screen-pan 1.7s ease-out forwards;
+}
+
 /* Custom animations */
 @keyframes cyber-flow {
   0% {

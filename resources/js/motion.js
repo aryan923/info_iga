@@ -552,11 +552,12 @@ function initNicheShowreel() {
     const toggleBtn = document.getElementById('showreel-toggle');
     const toggleLabel = document.getElementById('showreel-toggle-label');
     const progressEl = document.getElementById('showreel-progress');
+    const timecodeEl = document.getElementById('showreel-timecode');
     if (!pills.length || !slides.length) return;
 
     let activeIdx = 0;
     let playing = !prefersReducedMotion();
-    const intervalMs = 2400;
+    const intervalMs = 1750;
     let timerId = null;
 
     const showSlide = (idx) => {
@@ -569,8 +570,14 @@ function initNicheShowreel() {
         });
 
         slides.forEach((slide, i) => {
-            slide.classList.toggle('hidden', i !== activeIdx);
+            const isCurrent = i === activeIdx;
+            slide.classList.toggle('hidden', !isCurrent);
+            slide.classList.toggle('montage-cut-active', isCurrent);
         });
+
+        if (timecodeEl) {
+            timecodeEl.textContent = `0${activeIdx + 1} / 0${slides.length}`;
+        }
 
         if (progressEl) {
             progressEl.style.transition = 'none';
