@@ -55,73 +55,96 @@ function initGlassSpotlights() {
 }
 
 function initScrollReveals() {
-    if (prefersReducedMotion()) return;
-
-    // Hero above-the-fold stagger
+    // Hero above-the-fold stagger (always runs cleanly)
     const heroItems = document.querySelectorAll('[data-reveal="hero"]');
     if (heroItems.length) {
-        gsap.from(heroItems, {
-            y: 22,
-            opacity: 0,
-            duration: 0.75,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-        });
+        gsap.fromTo(
+            heroItems,
+            { y: 20, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.7,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+            }
+        );
     }
 
-    // Individual scroll fade-ups (visibly crisp entrance at 85% viewport)
-    document.querySelectorAll('[data-reveal="up"]').forEach((el) => {
-        gsap.from(el, {
-            y: 26,
-            opacity: 0,
+    // Rock-solid IntersectionObserver reveals (never gets stuck at opacity: 0)
+    const observeReveal = (elements, onEnter) => {
+        if (!elements.length) return;
+        if (!('IntersectionObserver' in window)) return;
+        const io = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    io.unobserve(entry.target);
+                    onEnter(entry.target);
+                });
+            },
+            { threshold: 0.12, rootMargin: '0px 0px -36px 0px' }
+        );
+        elements.forEach((el) => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) return;
+            gsap.set(el, { opacity: 0, y: 24 });
+            io.observe(el);
+        });
+    };
+
+    observeReveal(document.querySelectorAll('[data-reveal="up"]'), (el) => {
+        gsap.to(el, {
+            y: 0,
+            opacity: 1,
             duration: 0.62,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: el,
-                start: 'top 86%',
-                once: true,
-            },
         });
     });
 
-    // Staggered group containers
-    document.querySelectorAll('[data-reveal="stagger"]').forEach((container) => {
-        const items = container.querySelectorAll('[data-reveal-item]');
-        if (!items.length) return;
-        gsap.from(items, {
-            y: 24,
-            opacity: 0,
-            duration: 0.55,
-            stagger: 0.08,
-            ease: 'power3.out',
-            clearProps: 'transform,opacity',
-            scrollTrigger: {
-                trigger: container,
-                start: 'top 86%',
-                once: true,
+    const staggerContainers = document.querySelectorAll('[data-reveal="stagger"]');
+    if (staggerContainers.length && 'IntersectionObserver' in window) {
+        const ioStagger = new IntersectionObserver(
+            (entries) => {
+                entries.forEach((entry) => {
+                    if (!entry.isIntersecting) return;
+                    ioStagger.unobserve(entry.target);
+                    const items = entry.target.querySelectorAll('[data-reveal-item]');
+                    gsap.to(items, {
+                        y: 0,
+                        opacity: 1,
+                        duration: 0.55,
+                        stagger: 0.08,
+                        ease: 'power3.out',
+                        clearProps: 'transform,opacity',
+                    });
+                });
             },
+            { threshold: 0.1, rootMargin: '0px 0px -36px 0px' }
+        );
+        staggerContainers.forEach((container) => {
+            const rect = container.getBoundingClientRect();
+            if (rect.top < window.innerHeight * 0.92) return;
+            const items = container.querySelectorAll('[data-reveal-item]');
+            if (!items.length) return;
+            gsap.set(items, { opacity: 0, y: 24 });
+            ioStagger.observe(container);
         });
-    });
+    }
 
-    // Directional media reveal (crisp bottom-up wipe + subtle scale settle)
-    document.querySelectorAll('[data-reveal="media"]').forEach((el) => {
+    observeReveal(document.querySelectorAll('[data-reveal="media"]'), (el) => {
         gsap.fromTo(
             el,
-            { clipPath: 'inset(0 0 14% 0)', opacity: 0.4, y: 24 },
+            { clipPath: 'inset(0 0 12% 0)', opacity: 0.35, y: 24 },
             {
                 clipPath: 'inset(0 0 0% 0)',
                 opacity: 1,
                 y: 0,
-                duration: 0.78,
+                duration: 0.72,
                 ease: 'power3.out',
                 clearProps: 'clipPath,transform,opacity',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top 86%',
-                    once: true,
-                },
             }
         );
     });
@@ -131,9 +154,9 @@ function initScrollReveals() {
     if (indRail) {
         gsap.fromTo(
             indRail,
-            { x: -36 },
+            { x: -32 },
             {
-                x: 36,
+                x: 32,
                 ease: 'none',
                 scrollTrigger: {
                     trigger: indRail,
@@ -149,6 +172,13 @@ function initScrollReveals() {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+    if ('ResizeObserver' in window) {
+        let rafId = null;
+        new ResizeObserver(() => {
+            if (rafId) cancelAnimationFrame(rafId);
+            rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
+        }).observe(document.body);
+    }
 
     // Lusion-style subtle column drift on Featured Work
     if (window.innerWidth >= 768) {
@@ -792,7 +822,7 @@ function initProjectModal() {
 function initWorkColorInfusion() {
     const work = document.getElementById('work');
     const glow = document.getElementById('work-infused-glow');
-    if (!work || prefersReducedMotion()) return;
+    if (!work) return;
 
     const setInfused = (active) => {
         work.classList.toggle('is-dark-infused', active);
@@ -802,20 +832,27 @@ function initWorkColorInfusion() {
         }
     };
 
-    ScrollTrigger.create({
-        trigger: work,
-        start: 'top 62%',
-        end: 'bottom 38%',
-        onEnter: () => setInfused(true),
-        onEnterBack: () => setInfused(true),
-        onLeave: () => setInfused(false),
-        onLeaveBack: () => setInfused(false),
-    });
+    const checkInView = () => {
+        const rect = work.getBoundingClientRect();
+        const vh = window.innerHeight || 900;
+        const active = rect.top < vh * 0.72 && rect.bottom > vh * 0.25;
+        setInfused(active);
+    };
+
+    if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver(
+            () => checkInView(),
+            { threshold: [0, 0.15, 0.35, 0.6] }
+        );
+        io.observe(work);
+    }
+    window.addEventListener('scroll', checkInView, { passive: true });
+    checkInView();
 }
 
 function initHeroTypewriter() {
     const el = document.getElementById('hero-typed-word');
-    if (!el || prefersReducedMotion()) return;
+    if (!el) return;
 
     const words = ['convert', 'scale', 'perform', 'explain'];
     let wordIdx = 0;
