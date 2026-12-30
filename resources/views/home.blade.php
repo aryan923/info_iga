@@ -649,22 +649,21 @@
             ['label' => 'Education & Learning', 'title' => 'Booking & Learning Hubs', 'metric' => 'High Retention UX', 'href' => '/industries/education', 'img' => '/images/industries/education.jpg'],
         ];
     @endphp
-    <div data-reveal="media" id="industries-scroll-rail" class="marquee-ltr-viewport mt-10 py-3">
-        <div class="marquee-ltr-track gap-6 pl-6">
+    <div data-reveal="media" id="industries-scroll-rail" class="marquee-ltr-viewport mt-10 py-4">
+        <div class="marquee-ltr-track gap-7 pl-7">
             @for($pass = 0; $pass < 2; $pass++)
                 @foreach($industrySlides as $slide)
                     <a href="{{ $slide['href'] }}" @if($pass === 1) aria-hidden="true" tabindex="-1" @endif
-                        class="group clean-card rounded-2xl p-3.5 w-[290px] sm:w-[350px] shrink-0 flex flex-col justify-between space-y-3.5 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#2563EB]/40 transition-all duration-300">
+                        class="group clean-card rounded-2xl p-4 sm:p-5 w-[330px] sm:w-[440px] lg:w-[480px] shrink-0 flex flex-col justify-between space-y-4 hover:-translate-y-1.5 hover:shadow-xl hover:border-[#2563EB]/40 transition-all duration-300">
                         <div class="relative aspect-[16/10] rounded-xl overflow-hidden bg-slate-900 border border-slate-200">
                             <img src="{{ $slide['img'] }}" alt="{{ $slide['title'] }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" loading="lazy" />
-                            <span class="spring-chip absolute top-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-white/95 font-mono text-[10px] font-semibold text-[#2563EB] shadow-sm">{{ $slide['metric'] }}</span>
                         </div>
-                        <div class="px-1 flex items-center justify-between gap-2">
+                        <div class="px-1 flex items-center justify-between gap-3">
                             <div>
-                                <div class="font-mono text-[10px] text-[#2563EB] font-semibold uppercase tracking-wider">{{ $slide['label'] }}</div>
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-base text-[#0F172A] mt-0.5">{{ $slide['title'] }}</h3>
+                                <div class="font-mono text-[11px] text-[#2563EB] font-semibold uppercase tracking-wider">{{ $slide['label'] }}</div>
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A] mt-0.5">{{ $slide['title'] }}</h3>
                             </div>
-                            <span class="text-[#2563EB] font-semibold text-sm group-hover:translate-x-1 transition-transform">&rarr;</span>
+                            <span class="text-[#2563EB] font-semibold text-base group-hover:translate-x-1 transition-transform">&rarr;</span>
                         </div>
                     </a>
                 @endforeach
