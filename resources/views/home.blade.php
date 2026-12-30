@@ -50,7 +50,7 @@
 @section('content')
 
 <!-- 1. CENTERED HERO SECTION (Masked Blueprint Grid + Cobalt Halo + Kinetic Typing Ending) -->
-<section id="hero-section" class="relative bg-white overflow-hidden pt-16 pb-16 md:pt-24 md:pb-22 px-4 md:px-8">
+<section id="hero-section" class="relative bg-white overflow-hidden pt-12 pb-12 md:pt-16 md:pb-16 px-4 md:px-8">
     <!-- Subtle Masked Engineering Grid & Soft Cobalt Halo -->
     <div aria-hidden="true" class="hero-blueprint-grid absolute inset-0 pointer-events-none"></div>
     <div aria-hidden="true" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[560px] h-[340px] rounded-full bg-[#DBEAFE]/65 blur-[110px] pointer-events-none"></div>
@@ -95,20 +95,11 @@
 </section>
 
 <!-- 2. SECTION 2: CONTINUOUS MULTI-NICHE UI/UX SHOWREEL VIDEO -->
-<section id="showreel" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
-        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-[#0F172A]">
-                Tailored Web &amp; Mobile Interfaces Across Industries
-            </h2>
-            <p class="text-[#475569] text-sm sm:text-base leading-relaxed">
-                A continuous montage of multi-device UI prototypes across Medical, Food &amp; Delivery, Wellness, Tech / SaaS, and E-Commerce.
-            </p>
-        </div>
-
+<section id="showreel" class="bg-[#F8FAFC] border-y border-slate-200 py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-[90rem] mx-auto">
         <!-- Continuous Baunfire-Style Interactive Reel Frame (Click to Expand Fullscreen) -->
-        <div class="max-w-6xl mx-auto">
-            <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full rounded-xl border border-slate-200 bg-[#050814] shadow-2xl shadow-slate-900/15 overflow-hidden cursor-pointer sm:cursor-none will-change-transform">
+        <div class="w-full">
+            <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full rounded-2xl border border-slate-200 bg-[#050814] shadow-2xl shadow-slate-900/15 overflow-hidden cursor-pointer sm:cursor-none will-change-transform">
                 <video
                     id="showreel-video"
                     class="w-full h-full object-cover block pointer-events-none"
@@ -175,7 +166,7 @@
 </section>
 
 <!-- 3. SPECIALIZED DIGITAL SERVICES (Interactive 5-Pointer Selector + Fresh Visual Stage) -->
-<section id="services" class="bg-white py-16 md:py-24 px-4 md:px-8">
+<section id="services" class="bg-white py-12 md:py-16 px-4 md:px-8">
     <div class="max-w-7xl mx-auto space-y-12">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
@@ -270,7 +261,7 @@
 </section>
 
 <!-- 4. FEATURED WORK / CASE STUDIES (Baunfire-Style Infused Dark Color Change on Scroll) -->
-<section id="work" class="relative bg-[#F4F5F7] border-y border-slate-200 py-16 md:py-24 px-4 md:px-8 overflow-hidden">
+<section id="work" class="relative bg-[#F4F5F7] border-y border-slate-200 py-12 md:py-16 px-4 md:px-8 overflow-hidden">
     <div aria-hidden="true" class="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[360px] rounded-full bg-blue-600/15 blur-[120px] opacity-0 transition-opacity duration-700" id="work-infused-glow"></div>
     <div class="relative z-10 max-w-7xl mx-auto space-y-12">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
@@ -349,7 +340,7 @@
 </section>
 
 <!-- 5. INDUSTRIES WE SERVE (Left-to-Right Travelling Editorial Still Showcase) -->
-<section id="industries" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 overflow-hidden">
+<section id="industries" class="bg-[#F8FAFC] border-y border-slate-200 py-12 md:py-16 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-10">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
@@ -406,9 +397,9 @@
 </section>
 
 <!-- 6. TECHNOLOGIES & STACK MATRIX (High-Contrast Deep Navy Band + Expanded Architecture Cards) -->
-<section id="technologies" class="relative bg-[#0F172A] text-white py-24 md:py-32 px-4 md:px-8 overflow-hidden">
+<section id="technologies" class="relative bg-[#0F172A] text-white py-12 md:py-16 px-4 md:px-8 overflow-hidden">
     <div aria-hidden="true" class="absolute inset-0 opacity-20 pointer-events-none" style="background-image:radial-gradient(#334155 1px, transparent 1px); background-size:28px 28px;"></div>
-    <div class="relative z-10 max-w-7xl mx-auto space-y-16">
+    <div class="relative z-10 max-w-7xl mx-auto space-y-12">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-4">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-white">
                 Modern Technologies Behind Every Build
@@ -524,53 +515,65 @@
     </div>
 </section>
 
-<!-- 8. HOW WE SHIP & GUARANTEES (Editorial Studio Photography Split + Milestones) -->
-<section id="process" class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-12">
+<!-- 8. HOW WE SHIP & GUARANTEES (Expanded Editorial Studio Photography Split + Milestones) -->
+<section id="process" class="bg-white py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-[88rem] mx-auto space-y-12">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
                 How We Ship
             </h2>
-            <p class="text-[#475569] text-base leading-relaxed">
+            <p class="text-[#475569] text-base sm:text-lg leading-relaxed">
                 From initial scope to production launch, every build follows a clear, predictable cadence with 100% code ownership.
             </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            <!-- Left: Editorial Still Frame Pair -->
-            <div data-reveal="media" class="lg:col-span-5 relative pb-10 sm:pb-12">
-                <div class="rounded-2xl overflow-hidden border border-slate-200 shadow-lg bg-slate-100 aspect-[4/3]">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+            <!-- Left: Larger Editorial Still Frame Pair -->
+            <div data-reveal="media" class="lg:col-span-6 relative pb-12 sm:pb-16">
+                <div class="rounded-3xl overflow-hidden border border-slate-200 shadow-xl bg-slate-100 aspect-[4/3]">
                     <img src="/images/office_meeting_bg.jpg" alt="Info IGA Architecture Strategy Session" class="w-full h-full object-cover" loading="lazy" />
                 </div>
-                <div data-parallax-col class="w-2/3 sm:w-3/5 rounded-2xl overflow-hidden border-2 border-white shadow-2xl shadow-slate-900/20 bg-slate-900 aspect-[16/10] ml-auto -mt-16 mr-3 relative z-10">
+                <div data-parallax-col class="w-3/4 sm:w-2/3 rounded-2xl overflow-hidden border-4 border-white shadow-2xl shadow-slate-900/20 bg-slate-900 aspect-[16/10] ml-auto -mt-20 sm:-mt-24 mr-4 relative z-10">
                     <img src="/images/process-deploy.jpg" alt="Engineering Code & Live Build Workstation" class="w-full h-full object-cover" loading="lazy" />
                 </div>
             </div>
 
-            <!-- Right: 4 Delivery Milestones -->
-            <div data-reveal="stagger" class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-                <div data-reveal-item class="clean-card rounded-2xl p-6 space-y-2.5">
-                    <span class="spring-chip inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[11px] font-semibold">Day 1&ndash;2</span>
-                    <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-[#0F172A]">Discovery</h3>
-                    <p class="text-sm text-[#475569] leading-relaxed">Align on goals, user flows, technical architecture, and an itemized launch roadmap.</p>
+            <!-- Right: Expanded 6 Delivery Milestones -->
+            <div data-reveal="stagger" class="lg:col-span-6 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Day 1&ndash;2</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">Discovery &amp; Scope</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">Align on business goals, user flows, technical architecture, and an itemized fixed-scope launch roadmap.</p>
                 </div>
 
-                <div data-reveal-item class="clean-card rounded-2xl p-6 space-y-2.5">
-                    <span class="spring-chip inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[11px] font-semibold">Week 1</span>
-                    <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-[#0F172A]">UI/UX Design</h3>
-                    <p class="text-sm text-[#475569] leading-relaxed">Craft responsive layouts, clean component systems, and intuitive product flows.</p>
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Week 1</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">UI/UX Architecture</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">Craft responsive layouts, clean component systems, and conversion-focused interactive flows.</p>
                 </div>
 
-                <div data-reveal-item class="clean-card rounded-2xl p-6 space-y-2.5">
-                    <span class="spring-chip inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[11px] font-semibold">Weeks 2&ndash;3</span>
-                    <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-[#0F172A]">Full-Stack Build</h3>
-                    <p class="text-sm text-[#475569] leading-relaxed">Engineer clean Laravel routes, indexed queries, SEO structure, and automated tests.</p>
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Weeks 2&ndash;3</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">Full-Stack Build</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">Engineer clean Laravel routes, indexed database queries, role permissions, and payment or CRM integrations.</p>
                 </div>
 
-                <div data-reveal-item class="clean-card rounded-2xl p-6 space-y-2.5">
-                    <span class="spring-chip inline-block px-2.5 py-0.5 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-[11px] font-semibold">Go-Live</span>
-                    <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-[#0F172A]">Launch &amp; Care</h3>
-                    <p class="text-sm text-[#475569] leading-relaxed">Zero-downtime deploy, automated backups, speed verification, and full Git handoff.</p>
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Week 4</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">QA &amp; Speed Audit</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">Automated end-to-end tests, mobile responsiveness checks, and Core Web Vitals tuning before go-live.</p>
+                </div>
+
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Go-Live</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">Zero-Downtime Launch</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">SSL, edge caching, sitemap indexing, and full Git repository handoff with zero vendor lock-in.</p>
+                </div>
+
+                <div data-reveal-item class="clean-card rounded-2xl p-6 sm:p-7 space-y-3">
+                    <span class="spring-chip inline-block px-3 py-1 rounded-full bg-[#EFF6FF] text-[#2563EB] font-mono text-xs font-semibold">Post-Launch</span>
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">Warranty &amp; Care</h3>
+                    <p class="text-sm sm:text-base text-[#475569] leading-relaxed">30-day stabilization warranty, automated backups, uptime monitoring, and ongoing feature iterations.</p>
                 </div>
             </div>
         </div>
@@ -604,8 +607,8 @@
 </section>
 
 <!-- 9. TESTIMONIALS (Soft Slate Canvas + Expanded Cards) -->
-<section id="testimonials" class="bg-[#F8FAFC] border-b border-slate-200 py-24 md:py-32 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-16">
+<section id="testimonials" class="bg-[#F8FAFC] border-b border-slate-200 py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto space-y-12">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-4">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
                 Trusted by Teams Who <span class="font-serif italic font-normal text-[#2563EB]">Ship Fast</span>
@@ -669,8 +672,8 @@
 </section>
 
 <!-- 10. FAQ (White Canvas) -->
-<section id="faq" class="bg-white py-24 md:py-32 px-4 md:px-8">
-    <div class="max-w-5xl mx-auto space-y-14">
+<section id="faq" class="bg-white py-12 md:py-16 px-4 md:px-8">
+    <div class="max-w-5xl mx-auto space-y-10">
         <div data-reveal="up" class="text-center space-y-4">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
                 Frequently Asked Questions
@@ -745,7 +748,7 @@
 </section>
 
 <!-- 12. QUICK ENQUIRY (Soft Slate Canvas into Deep Navy Footer) -->
-<section id="quick-enquiry" class="bg-[#F8FAFC] border-t border-slate-200 py-16 md:py-24 px-4 md:px-8">
+<section id="quick-enquiry" class="bg-[#F8FAFC] border-t border-slate-200 py-12 md:py-16 px-4 md:px-8">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div data-reveal="up" class="lg:col-span-6 space-y-5 text-center lg:text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A] leading-tight">

@@ -27,7 +27,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     test.setTimeout(60000);
     await page.goto('/', { waitUntil: 'load' });
 
-    await expect(page.locator('#showreel')).toContainText('Tailored Web & Mobile Interfaces');
+    await expect(page.locator('#showreel-frame')).toBeVisible();
     await expect(page.locator('#showreel-video source')).toHaveAttribute('src', '/videos/showreel.webm');
     await page.locator('#showreel-frame').click();
     await expect(page.locator('#showreel-dialog')).toHaveAttribute('open', '');
