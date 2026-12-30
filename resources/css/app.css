@@ -506,15 +506,140 @@
   animation: pulse-glow 6s ease-in-out infinite;
 }
 
+/* ==========================================================================
+   Preset 1 Editorial Motion & Visual Rhythm Utilities
+   ========================================================================== */
+.hero-blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.24) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.24) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 50% 34%, #000 32%, transparent 96%);
+  mask-image: radial-gradient(ellipse 76% 68% at 50% 34%, #000 32%, transparent 96%);
+}
+
+@keyframes hero-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 2.5px;
+  height: 0.88em;
+  margin-left: 3px;
+  vertical-align: -0.06em;
+  background-color: #2563EB;
+  border-radius: 2px;
+  animation: hero-caret-blink 0.95s step-end infinite;
+}
+
+/* Masked vertical button text slide on hover */
+.btn-slide {
+  position: relative;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.btn-slide-track {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  line-height: 1.25;
+}
+
+.btn-slide-primary,
+.btn-slide-clone {
+  display: block;
+  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-slide-clone {
+  position: absolute;
+  inset: 0;
+  transform: translateY(115%);
+}
+
+.btn-slide:hover .btn-slide-primary {
+  transform: translateY(-115%);
+}
+
+.btn-slide:hover .btn-slide-clone {
+  transform: translateY(0%);
+}
+
+/* Tactile elastic spring pop + micro-tilt on pills & badges */
+.spring-chip {
+  transition: transform 0.36s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.25s ease;
+}
+
+.spring-chip:hover {
+  transform: translateY(-2px) scale(1.045) rotate(-1deg);
+  box-shadow: 0 10px 22px -8px rgba(37, 99, 235, 0.28);
+}
+
+/* Left-to-Right continuous travelling marquee strip */
+@keyframes marquee-ltr {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0%, 0, 0);
+  }
+}
+
+.marquee-ltr-viewport {
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 5%, #000 95%, transparent 100%);
+}
+
+.marquee-ltr-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-ltr 44s linear infinite;
+}
+
+.marquee-ltr-viewport:hover .marquee-ltr-track {
+  animation-play-state: paused;
+}
+
+/* Reverse gentle marquee for secondary keyword strip */
+@keyframes marquee-rtl {
+  0% {
+    transform: translate3d(0%, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-rtl-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marquee-rtl 34s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-cyber-flow,
   .animate-pulse-slow,
-  .animate-ping {
+  .animate-ping,
+  .hero-caret,
+  .marquee-ltr-track,
+  .marquee-rtl-track {
     animation: none !important;
   }
+  .btn-slide-primary,
+  .btn-slide-clone,
+  .spring-chip,
   .project-card-media,
   .project-card-arrow {
     transition: none !important;
+    transform: none !important;
   }
   .horizon-band-glow::before,
   .horizon-band-glow::after,

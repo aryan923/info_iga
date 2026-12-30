@@ -105,6 +105,27 @@ function initScrollReveals() {
         });
     });
 
+    // Directional media reveal (crisp horizontal wipe + subtle scale settle)
+    document.querySelectorAll('[data-reveal="media"]').forEach((el) => {
+        gsap.fromTo(
+            el,
+            { clipPath: 'inset(0 10% 0 0)', opacity: 0.72, y: 14 },
+            {
+                clipPath: 'inset(0 0% 0 0)',
+                opacity: 1,
+                y: 0,
+                duration: 0.65,
+                ease: 'power3.out',
+                clearProps: 'clipPath,transform,opacity',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top 92%',
+                    once: true,
+                },
+            }
+        );
+    });
+
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
     // Lusion-style subtle column drift on Featured Work
@@ -382,15 +403,15 @@ function initScopeEstimator() {
     const motionBtns = section.querySelectorAll('[data-scope-motion]');
     const addonBtns = section.querySelectorAll('[data-scope-addon]');
     const timelineOut = document.getElementById('scope-timeline-output');
-    const listOut = document.getElementById('scope-deliverables-list');
-    const applyBtn = document.getElementById('scope-apply-btn');
+    const listOut = document.getElementById('scope-deliverables-output') || document.getElementById('scope-deliverables-list');
+    const applyBtn = document.getElementById('apply-scope-btn') || document.getElementById('scope-apply-btn');
 
     let selectedType = { label: 'Brand & Marketing', weeks: 2, service: 'Website Development' };
-    let selectedMotion = { label: 'Interactive Scroll', weeks: 1 };
+    let selectedMotion = { label: 'Interactive UI', weeks: 1 };
     const selectedAddons = new Map([['Technical SEO', 0.5]]);
 
-    const activeBtnClasses = ['border-sky-400/50', 'bg-sky-500/15', 'text-white'];
-    const inactiveBtnClasses = ['border-white/[0.09]', 'bg-white/[0.03]', 'text-slate-300'];
+    const activeBtnClasses = ['border-[#2563EB]', 'bg-[#2563EB]', 'text-white'];
+    const inactiveBtnClasses = ['border-slate-200', 'bg-slate-50', 'text-slate-700'];
 
     const setGroupState = (buttons, activeBtn) => {
         buttons.forEach((b) => {
@@ -421,11 +442,11 @@ function initScopeEstimator() {
         if (listOut) {
             const items = [
                 `${selectedType.label} Tailwind v4 + Laravel architecture`,
-                `${selectedMotion.label} UI & transitions`,
+                `${selectedMotion.label} components & transitions`,
                 ...Array.from(selectedAddons.keys()),
             ];
             listOut.innerHTML = items
-                .map((txt) => `<li class="flex items-center gap-2"><span class="text-emerald-400">&#10003;</span><span>${txt}</span></li>`)
+                .map((txt) => `<li class="flex items-center gap-2"><span class="text-[#2563EB] font-bold">&#10003;</span><span>${txt}</span></li>`)
                 .join('');
         }
     };
@@ -460,14 +481,14 @@ function initScopeEstimator() {
             if (selectedAddons.has(name)) {
                 selectedAddons.delete(name);
                 btn.dataset.active = 'false';
-                btn.classList.remove('border-sky-400/50', 'bg-sky-500/15', 'text-white');
-                btn.classList.add('border-white/[0.10]', 'bg-white/[0.03]', 'text-slate-300');
+                btn.classList.remove(...activeBtnClasses);
+                btn.classList.add(...inactiveBtnClasses);
                 btn.textContent = `+ ${name}`;
             } else {
                 selectedAddons.set(name, w);
                 btn.dataset.active = 'true';
-                btn.classList.add('border-sky-400/50', 'bg-sky-500/15', 'text-white');
-                btn.classList.remove('border-white/[0.10]', 'bg-white/[0.03]', 'text-slate-300');
+                btn.classList.add(...activeBtnClasses);
+                btn.classList.remove(...inactiveBtnClasses);
                 btn.innerHTML = `&#10003; ${name}`;
             }
             render();
@@ -746,7 +767,112 @@ function initProjectModal() {
     });
 }
 
+function initHeroTypewriter() {
+    const el = document.getElementById('hero-typed-word');
+    if (!el || prefersReducedMotion()) return;
+
+    const words = ['convert', 'scale', 'perform', 'explain'];
+    let wordIdx = 0;
+    let charIdx = words[0].length;
+    let deleting = false;
+
+    const tick = () => {
+        const current = words[wordIdx];
+        if (!deleting) {
+            if (charIdx < current.length) {
+                charIdx += 1;
+                el.textContent = current.slice(0, charIdx);
+                setTimeout(tick, 68);
+            } else {
+                deleting = true;
+                setTimeout(tick, 2200);
+            }
+        } else {
+            if (charIdx > 0) {
+                charIdx -= 1;
+                el.textContent = current.slice(0, charIdx);
+                setTimeout(tick, 38);
+            } else {
+                deleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                setTimeout(tick, 220);
+            }
+        }
+    };
+
+    setTimeout(() => {
+        deleting = true;
+        tick();
+    }, 2400);
+}
+
+function initServicesSplitShowcase() {
+    const items = Array.from(document.querySelectorAll('[data-service-item]'));
+    const medias = Array.from(document.querySelectorAll('[data-service-media]'));
+    const kicker = document.getElementById('service-media-kicker');
+    const caption = document.getElementById('service-media-caption');
+    if (!items.length || !medias.length) return;
+
+    const meta = [
+        { kicker: '01 • WEB ENGINEERING', caption: 'Design Systems, Fast Rendering & Technical SEO' },
+        { kicker: '02 • E-COMMERCE CONVERSION', caption: 'One-Page Checkouts, Variant Flows & SKU Control' },
+        { kicker: '03 • MVP, AI & RETAINERS', caption: 'Custom Dashboards, Automation & 99.9% Uptime SLA' },
+    ];
+
+    const activate = (idx) => {
+        items.forEach((item, i) => {
+            const active = i === idx;
+            item.dataset.active = active ? 'true' : 'false';
+            item.classList.toggle('border-[#2563EB]', active);
+            item.classList.toggle('bg-[#F8FAFC]/80', active);
+            item.classList.toggle('border-transparent', !active);
+            const body = item.querySelector('[data-service-body]');
+            const ind = item.querySelector('[data-service-indicator]');
+            if (body) body.classList.toggle('hidden', !active);
+            if (ind) {
+                ind.textContent = active ? '−' : '+';
+                ind.classList.toggle('text-[#2563EB]', active);
+                ind.classList.toggle('text-slate-400', !active);
+            }
+        });
+
+        medias.forEach((img, i) => {
+            const active = i === idx;
+            img.classList.toggle('opacity-100', active);
+            img.classList.toggle('scale-100', active);
+            img.classList.toggle('opacity-0', !active);
+            img.classList.toggle('scale-105', !active);
+        });
+
+        if (meta[idx]) {
+            if (kicker) kicker.textContent = meta[idx].kicker;
+            if (caption) caption.textContent = meta[idx].caption;
+        }
+    };
+
+    items.forEach((item, i) => {
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            activate(i);
+        });
+        item.addEventListener('mouseenter', () => activate(i));
+    });
+}
+
+window.selectService = (serviceName) => {
+    const select = document.getElementById('service_select');
+    const enquiry = document.getElementById('quick-enquiry');
+    if (select && serviceName) {
+        select.value = serviceName;
+    }
+    if (enquiry) {
+        enquiry.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
+};
+
 document.addEventListener('DOMContentLoaded', () => {
+    initHeroTypewriter();
+    initServicesSplitShowcase();
     initNicheShowreel();
     initProjectModal();
     initSmoothScroll();
