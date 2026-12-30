@@ -600,14 +600,14 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-ltr 44s linear infinite;
+  animation: marquee-ltr 24s linear infinite;
 }
 
 .marquee-ltr-viewport:hover .marquee-ltr-track {
   animation-play-state: paused;
 }
 
-/* Reverse gentle marquee for secondary keyword strip */
+/* Reverse gentle marquee for moving-lines strip */
 @keyframes marquee-rtl {
   0% {
     transform: translate3d(0%, 0, 0);
@@ -621,7 +621,104 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-rtl 34s linear infinite;
+  animation: marquee-rtl 22s linear infinite;
+}
+
+/* ==========================================================================
+   Baunfire-Style Infused Color Change on Featured Work (#work.is-dark-infused)
+   ========================================================================== */
+#work {
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.65s ease;
+}
+
+#work .work-heading,
+#work .work-card-title {
+  transition: color 0.55s ease;
+}
+
+#work .work-sub,
+#work .work-card-tags {
+  transition: color 0.55s ease;
+}
+
+#work .work-card {
+  transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease, transform 0.3s ease;
+}
+
+#work.is-dark-infused {
+  background-color: #090D18 !important;
+  border-color: #1E293B !important;
+}
+
+#work.is-dark-infused .work-heading,
+#work.is-dark-infused .work-card-title {
+  color: #F8FAFC !important;
+}
+
+#work.is-dark-infused .work-sub,
+#work.is-dark-infused .work-card-tags {
+  color: #94A3B8 !important;
+}
+
+#work.is-dark-infused .work-kicker,
+#work.is-dark-infused .project-card-arrow {
+  color: #60A5FA !important;
+}
+
+#work.is-dark-infused .work-card {
+  background-color: #111827 !important;
+  border-color: #1E293B !important;
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(96, 165, 250, 0.1) !important;
+}
+
+#work.is-dark-infused .work-card:hover {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#work.is-dark-infused .work-metric-badge {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #93C5FD !important;
+}
+
+/* ==========================================================================
+   Animated Moving Lines Laser Streams & Outlined Kinetic Type
+   ========================================================================== */
+@keyframes line-stream-ltr {
+  0% { transform: translateX(-35%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(135%); opacity: 0; }
+}
+
+@keyframes line-stream-rtl {
+  0% { transform: translateX(135%); opacity: 0; }
+  15% { opacity: 1; }
+  85% { opacity: 1; }
+  100% { transform: translateX(-35%); opacity: 0; }
+}
+
+.moving-line-beam {
+  position: absolute;
+  left: 0;
+  width: 34%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #2563EB 45%, #60A5FA 75%, transparent 100%);
+  animation: line-stream-ltr 4.8s linear infinite;
+}
+
+.moving-line-beam-rev {
+  position: absolute;
+  left: 0;
+  width: 30%;
+  height: 1.5px;
+  background: linear-gradient(90deg, transparent 0%, #38BDF8 35%, #2563EB 70%, transparent 100%);
+  animation: line-stream-rtl 5.6s linear infinite;
+}
+
+.outline-display-text {
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(226, 232, 240, 0.42);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -630,7 +727,9 @@
   .animate-ping,
   .hero-caret,
   .marquee-ltr-track,
-  .marquee-rtl-track {
+  .marquee-rtl-track,
+  .moving-line-beam,
+  .moving-line-beam-rev {
     animation: none !important;
   }
   .btn-slide-primary,

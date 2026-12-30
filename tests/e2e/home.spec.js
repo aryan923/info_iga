@@ -35,10 +35,10 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#showreel-dialog')).not.toHaveAttribute('open', '');
 
     await expect(page.locator('#process')).toContainText('How We Ship');
-    await expect(page.locator('#services')).toContainText('Specialized Digital Services');
+    await expect(page.locator('#services')).toContainText('Specialized Digital Capabilities');
     await page.locator('[data-service-item="1"]').click();
     await expect(page.locator('#service-media-kicker')).toContainText('E-COMMERCE CONVERSION');
-    await expect(page.locator('#craft-break')).toContainText('refuse slow software');
+    await expect(page.locator('#moving-lines')).toContainText('CUSTOM WEB ENGINEERING');
 
     const admin = page.locator('#admin-showcase');
     await expect(admin).toContainText('Custom Admin Systems Built for Operators');

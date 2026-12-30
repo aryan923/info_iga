@@ -70,17 +70,17 @@ function initScrollReveals() {
         });
     }
 
-    // Individual scroll fade-ups (light & snappy)
+    // Individual scroll fade-ups (visibly crisp entrance at 85% viewport)
     document.querySelectorAll('[data-reveal="up"]').forEach((el) => {
         gsap.from(el, {
-            y: 14,
+            y: 26,
             opacity: 0,
-            duration: 0.42,
-            ease: 'power2.out',
+            duration: 0.62,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: el,
-                start: 'top 95%',
+                start: 'top 86%',
                 once: true,
             },
         });
@@ -91,41 +91,63 @@ function initScrollReveals() {
         const items = container.querySelectorAll('[data-reveal-item]');
         if (!items.length) return;
         gsap.from(items, {
-            y: 14,
+            y: 24,
             opacity: 0,
-            duration: 0.4,
-            stagger: 0.05,
-            ease: 'power2.out',
+            duration: 0.55,
+            stagger: 0.08,
+            ease: 'power3.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: container,
-                start: 'top 94%',
+                start: 'top 86%',
                 once: true,
             },
         });
     });
 
-    // Directional media reveal (crisp horizontal wipe + subtle scale settle)
+    // Directional media reveal (crisp bottom-up wipe + subtle scale settle)
     document.querySelectorAll('[data-reveal="media"]').forEach((el) => {
         gsap.fromTo(
             el,
-            { clipPath: 'inset(0 10% 0 0)', opacity: 0.72, y: 14 },
+            { clipPath: 'inset(0 0 14% 0)', opacity: 0.4, y: 24 },
             {
-                clipPath: 'inset(0 0% 0 0)',
+                clipPath: 'inset(0 0 0% 0)',
                 opacity: 1,
                 y: 0,
-                duration: 0.65,
+                duration: 0.78,
                 ease: 'power3.out',
                 clearProps: 'clipPath,transform,opacity',
                 scrollTrigger: {
                     trigger: el,
-                    start: 'top 92%',
+                    start: 'top 86%',
                     once: true,
                 },
             }
         );
     });
 
+    // Scroll-linked subtle horizontal drift on Industries showcase
+    const indRail = document.getElementById('industries-scroll-rail');
+    if (indRail) {
+        gsap.fromTo(
+            indRail,
+            { x: -36 },
+            {
+                x: 36,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: indRail,
+                    start: 'top bottom',
+                    end: 'bottom top',
+                    scrub: 0.6,
+                },
+            }
+        );
+    }
+
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
     window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 
     // Lusion-style subtle column drift on Featured Work
@@ -767,6 +789,30 @@ function initProjectModal() {
     });
 }
 
+function initWorkColorInfusion() {
+    const work = document.getElementById('work');
+    const glow = document.getElementById('work-infused-glow');
+    if (!work || prefersReducedMotion()) return;
+
+    const setInfused = (active) => {
+        work.classList.toggle('is-dark-infused', active);
+        if (glow) {
+            glow.classList.toggle('opacity-100', active);
+            glow.classList.toggle('opacity-0', !active);
+        }
+    };
+
+    ScrollTrigger.create({
+        trigger: work,
+        start: 'top 62%',
+        end: 'bottom 38%',
+        onEnter: () => setInfused(true),
+        onEnterBack: () => setInfused(true),
+        onLeave: () => setInfused(false),
+        onLeaveBack: () => setInfused(false),
+    });
+}
+
 function initHeroTypewriter() {
     const el = document.getElementById('hero-typed-word');
     if (!el || prefersReducedMotion()) return;
@@ -782,20 +828,20 @@ function initHeroTypewriter() {
             if (charIdx < current.length) {
                 charIdx += 1;
                 el.textContent = current.slice(0, charIdx);
-                setTimeout(tick, 68);
+                setTimeout(tick, 65);
             } else {
                 deleting = true;
-                setTimeout(tick, 2200);
+                setTimeout(tick, 1800);
             }
         } else {
             if (charIdx > 0) {
                 charIdx -= 1;
-                el.textContent = current.slice(0, charIdx);
+                el.textContent = charIdx === 0 ? '\u200B' : current.slice(0, charIdx);
                 setTimeout(tick, 38);
             } else {
                 deleting = false;
                 wordIdx = (wordIdx + 1) % words.length;
-                setTimeout(tick, 220);
+                setTimeout(tick, 180);
             }
         }
     };
@@ -803,7 +849,7 @@ function initHeroTypewriter() {
     setTimeout(() => {
         deleting = true;
         tick();
-    }, 2400);
+    }, 900);
 }
 
 function initServicesSplitShowcase() {
@@ -873,6 +919,7 @@ window.selectService = (serviceName) => {
 document.addEventListener('DOMContentLoaded', () => {
     initHeroTypewriter();
     initServicesSplitShowcase();
+    initWorkColorInfusion();
     initNicheShowreel();
     initProjectModal();
     initSmoothScroll();
