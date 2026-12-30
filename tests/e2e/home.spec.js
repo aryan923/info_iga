@@ -5,7 +5,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     test.setTimeout(45000);
     await page.goto('/', { waitUntil: 'load' });
     await expect(page.locator('h1')).toBeVisible();
-    await expect(page.locator('body')).toHaveText(/Websites built/i);
+    await expect(page.locator('body')).toHaveText(/Websites and web apps built/i);
   });
 
   test('navigate to about page', async ({ page }) => {
@@ -37,7 +37,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Capabilities');
     await page.locator('[data-service-item="3"]').click();
-    await expect(page.locator('#service-detail-desc')).toContainText('High-craft design systems');
+    await expect(page.locator('[data-service-item="3"]')).toHaveAttribute('data-active', 'true');
     await expect(page.locator('#moving-lines')).toContainText('CUSTOM WEB ENGINEERING');
 
     const admin = page.locator('#admin-showcase');
@@ -48,11 +48,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(admin).toContainText('Emily Davis');
 
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
-
-    const scope = page.locator('#scope-estimator');
-    await expect(scope).toContainText('Estimate Your Project Scope');
-    await scope.locator('[data-scope-type="ecommerce"]').click();
-    await expect(scope.locator('#scope-timeline-output')).toContainText('Weeks');
+    await expect(page.locator('#scope-estimator')).toHaveCount(0);
 
     const faq = page.locator('#faq');
     await expect(faq).toContainText('Frequently Asked Questions');

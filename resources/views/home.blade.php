@@ -186,80 +186,83 @@
             </p>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
-            <!-- Left: 5 Sleek Capability Selector Cards -->
-            <div class="lg:col-span-5 flex flex-col justify-between gap-3">
-                <button type="button" data-service-item="0" data-active="true"
-                    class="service-pill-item group w-full text-left px-5 py-4 rounded-2xl border border-[#0F172A] bg-[#0F172A] text-white transition-all duration-200 cursor-pointer flex items-center justify-between gap-4 shadow-lg shadow-slate-900/10">
-                    <div>
-                        <div class="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg">Website Development</div>
-                        <div class="service-pill-sub text-xs text-slate-300 mt-0.5">High-speed marketing sites &amp; SEO architecture</div>
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+            <!-- Left: Clean Editorial Capability List (No Boxed Cards) -->
+            <div class="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200">
+                <div data-service-item="0" data-active="true" role="button" tabindex="0"
+                    class="service-editorial-row group border-l-2 border-[#2563EB] pl-5 pr-2 py-5 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Website Development</h3>
+                        <span class="service-row-arrow text-sm text-[#2563EB] transition-transform group-hover:translate-x-1">&rarr;</span>
                     </div>
-                    <span class="service-pill-arrow text-sm text-[#60A5FA] transition-transform group-hover:translate-x-0.5">&rarr;</span>
-                </button>
+                    <p class="text-xs sm:text-sm text-[#475569] mt-1 leading-relaxed">High-speed Laravel &amp; Tailwind builds engineered for SEO and conversion.</p>
+                    <div data-service-actions class="pt-3 flex items-center gap-5 text-xs font-mono">
+                        <a href="/services/website-development" class="font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
+                        <button type="button" onclick="selectService('Website Development')" class="text-slate-600 hover:text-[#0F172A] cursor-pointer">Request Quote</button>
+                    </div>
+                </div>
 
-                <button type="button" data-service-item="1" data-active="false"
-                    class="service-pill-item group w-full text-left px-5 py-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] transition-all duration-200 cursor-pointer flex items-center justify-between gap-4">
-                    <div>
-                        <div class="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg">E-Commerce Storefronts</div>
-                        <div class="service-pill-sub text-xs text-slate-500 mt-0.5">One-page checkouts, gateways &amp; real-time SKU sync</div>
+                <div data-service-item="1" data-active="false" role="button" tabindex="0"
+                    class="service-editorial-row group border-l-2 border-transparent hover:border-slate-300 pl-5 pr-2 py-5 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-slate-600 group-hover:text-[#0F172A] transition-colors">E-Commerce Storefronts</h3>
+                        <span class="service-row-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-1">&rarr;</span>
                     </div>
-                    <span class="service-pill-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-                </button>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">One-page checkouts, payment gateways &amp; real-time SKU inventory sync.</p>
+                    <div data-service-actions class="hidden pt-3 flex items-center gap-5 text-xs font-mono">
+                        <a href="/services/ecommerce-development" class="font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
+                        <button type="button" onclick="selectService('E-Commerce Website Development')" class="text-slate-600 hover:text-[#0F172A] cursor-pointer">Request Quote</button>
+                    </div>
+                </div>
 
-                <button type="button" data-service-item="2" data-active="false"
-                    class="service-pill-item group w-full text-left px-5 py-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] transition-all duration-200 cursor-pointer flex items-center justify-between gap-4">
-                    <div>
-                        <div class="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg">Custom SaaS &amp; Admin Portals</div>
-                        <div class="service-pill-sub text-xs text-slate-500 mt-0.5">Tailored back-office dashboards, RBAC &amp; APIs</div>
+                <div data-service-item="2" data-active="false" role="button" tabindex="0"
+                    class="service-editorial-row group border-l-2 border-transparent hover:border-slate-300 pl-5 pr-2 py-5 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-slate-600 group-hover:text-[#0F172A] transition-colors">Custom SaaS &amp; Admin Portals</h3>
+                        <span class="service-row-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-1">&rarr;</span>
                     </div>
-                    <span class="service-pill-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-                </button>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">Tailored back-office dashboards, RBAC permissions &amp; clean APIs.</p>
+                    <div data-service-actions class="hidden pt-3 flex items-center gap-5 text-xs font-mono">
+                        <a href="/services/custom-web-apps" class="font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
+                        <button type="button" onclick="selectService('Custom Software / Web App')" class="text-slate-600 hover:text-[#0F172A] cursor-pointer">Request Quote</button>
+                    </div>
+                </div>
 
-                <button type="button" data-service-item="3" data-active="false"
-                    class="service-pill-item group w-full text-left px-5 py-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] transition-all duration-200 cursor-pointer flex items-center justify-between gap-4">
-                    <div>
-                        <div class="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg">UI/UX &amp; Interactive Motion</div>
-                        <div class="service-pill-sub text-xs text-slate-500 mt-0.5">Component systems &amp; smooth scroll storytelling</div>
+                <div data-service-item="3" data-active="false" role="button" tabindex="0"
+                    class="service-editorial-row group border-l-2 border-transparent hover:border-slate-300 pl-5 pr-2 py-5 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-slate-600 group-hover:text-[#0F172A] transition-colors">UI/UX &amp; Interactive Motion</h3>
+                        <span class="service-row-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-1">&rarr;</span>
                     </div>
-                    <span class="service-pill-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-                </button>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">Design systems, kinetic typography &amp; smooth scroll storytelling.</p>
+                    <div data-service-actions class="hidden pt-3 flex items-center gap-5 text-xs font-mono">
+                        <a href="/services/ui-ux-design" class="font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
+                        <button type="button" onclick="selectService('Website Development')" class="text-slate-600 hover:text-[#0F172A] cursor-pointer">Request Quote</button>
+                    </div>
+                </div>
 
-                <button type="button" data-service-item="4" data-active="false"
-                    class="service-pill-item group w-full text-left px-5 py-4 rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-slate-100 text-[#0F172A] transition-all duration-200 cursor-pointer flex items-center justify-between gap-4">
-                    <div>
-                        <div class="font-[family-name:var(--font-display)] font-bold text-base sm:text-lg">Performance, SEO &amp; Care</div>
-                        <div class="service-pill-sub text-xs text-slate-500 mt-0.5">Speed optimization, backups &amp; ongoing maintenance</div>
+                <div data-service-item="4" data-active="false" role="button" tabindex="0"
+                    class="service-editorial-row group border-l-2 border-transparent hover:border-slate-300 pl-5 pr-2 py-5 transition-all cursor-pointer">
+                    <div class="flex items-center justify-between gap-4">
+                        <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-slate-600 group-hover:text-[#0F172A] transition-colors">Performance, SEO &amp; Care</h3>
+                        <span class="service-row-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-1">&rarr;</span>
                     </div>
-                    <span class="service-pill-arrow text-sm text-slate-400 transition-transform group-hover:translate-x-0.5">&rarr;</span>
-                </button>
+                    <p class="text-xs sm:text-sm text-slate-500 mt-1 leading-relaxed">Core Web Vitals tuning, automated backups &amp; ongoing maintenance.</p>
+                    <div data-service-actions class="hidden pt-3 flex items-center gap-5 text-xs font-mono">
+                        <a href="/services/website-maintenance" class="font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
+                        <button type="button" onclick="selectService('Website Maintenance')" class="text-slate-600 hover:text-[#0F172A] cursor-pointer">Request Quote</button>
+                    </div>
+                </div>
             </div>
 
-            <!-- Right: Fresh Cross-Fading Visual Stage + Clean Detail Bar -->
-            <div data-reveal="media" class="lg:col-span-7 flex flex-col justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] overflow-hidden shadow-lg shadow-slate-900/5">
-                <div class="relative aspect-[16/10] w-full bg-slate-900 overflow-hidden">
+            <!-- Right: Pure Cross-Fading Photograph Stage (No Text Box Below) -->
+            <div data-reveal="media" class="lg:col-span-7">
+                <div class="relative aspect-[4/3] w-full rounded-2xl border border-slate-200 bg-slate-900 overflow-hidden shadow-xl shadow-slate-900/10">
                     <img data-service-media="0" src="/images/services/web.jpg" alt="Website Development Engineering" class="absolute inset-0 w-full h-full object-cover opacity-100 scale-100 transition-all duration-500" />
                     <img data-service-media="1" src="/images/services/ecom.jpg" alt="E-Commerce Checkout & Storefronts" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
                     <img data-service-media="2" src="/images/services/saas.jpg" alt="Custom SaaS & Admin Portals" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
                     <img data-service-media="3" src="/images/services/design.jpg" alt="UI/UX Design Systems & Motion" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
                     <img data-service-media="4" src="/images/services/care.jpg" alt="Cloud Infrastructure & Care Plans" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
-                </div>
-
-                <div class="p-6 sm:p-7 bg-white border-t border-slate-200 space-y-4">
-                    <p id="service-detail-desc" class="text-sm sm:text-base text-[#475569] leading-relaxed">
-                        Custom high-speed websites built with Laravel, Tailwind v4, and clean SEO structure that convert organic and paid traffic into qualified leads.
-                    </p>
-                    <div class="flex flex-wrap items-center justify-between gap-4 pt-1">
-                        <div id="service-detail-tags" class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-600">
-                            <span class="spring-chip px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200">Sub-400ms Paint</span>
-                            <span class="spring-chip px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200">Technical SEO</span>
-                            <span class="spring-chip px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200">Responsive Motion</span>
-                        </div>
-                        <div class="flex items-center gap-4 shrink-0">
-                            <a id="service-detail-link" href="/services/website-development" class="text-xs font-mono font-semibold text-[#2563EB] hover:underline">Learn more &rarr;</a>
-                            <button id="service-detail-quote" type="button" onclick="selectService('Website Development')" class="px-3.5 py-2 rounded-xl bg-[#0F172A] hover:bg-[#2563EB] text-white text-xs font-semibold transition-colors cursor-pointer">Request Quote</button>
-                        </div>
-                    </div>
                 </div>
             </div>
         </div>
@@ -914,110 +917,8 @@
     </div>
 </section>
 
-<!-- 11. INTERACTIVE PROJECT SCOPE & TIMELINE ESTIMATOR (White Canvas) -->
-<section id="scope-estimator" class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-12">
-        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
-                Estimate Your Project Scope
-            </h2>
-            <p class="text-[#475569] text-base leading-relaxed">
-                Configure your build type, motion level, and integrations to preview timeline and deliverables.
-            </p>
-        </div>
-
-        <div data-reveal="up" class="clean-card rounded-3xl p-6 sm:p-8 lg:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <!-- Configurator Controls -->
-            <div class="lg:col-span-7 space-y-6">
-                <div class="space-y-2.5">
-                    <span class="font-mono text-[11px] text-slate-500 uppercase tracking-wider block">1. Build Type</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <button type="button" data-scope-type="marketing" data-weeks="2" data-service="Website Development" data-active="true"
-                            class="scope-btn px-4 py-3 rounded-xl border border-[#2563EB] bg-[#2563EB] text-white text-xs font-semibold text-left transition-all cursor-pointer">
-                            Brand &amp; Marketing
-                        </button>
-                        <button type="button" data-scope-type="webapp" data-weeks="4" data-service="Custom Software / Web App" data-active="false"
-                            class="scope-btn px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 text-xs font-semibold text-left transition-all cursor-pointer">
-                            Custom Web App
-                        </button>
-                        <button type="button" data-scope-type="ecommerce" data-weeks="3" data-service="E-Commerce Website Development" data-active="false"
-                            class="scope-btn px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 text-xs font-semibold text-left transition-all cursor-pointer">
-                            E-Commerce Store
-                        </button>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <span class="font-mono text-[11px] text-slate-500 uppercase tracking-wider block">2. UI &amp; Interactivity Level</span>
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-                        <button type="button" data-scope-motion="minimal" data-extra-weeks="0" data-active="false"
-                            class="scope-motion-btn px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 text-xs font-semibold text-left transition-all cursor-pointer">
-                            Clean &amp; Fast
-                        </button>
-                        <button type="button" data-scope-motion="interactive" data-extra-weeks="1" data-active="true"
-                            class="scope-motion-btn px-4 py-3 rounded-xl border border-[#2563EB] bg-[#2563EB] text-white text-xs font-semibold text-left transition-all cursor-pointer">
-                            Interactive UI
-                        </button>
-                        <button type="button" data-scope-motion="webgl" data-extra-weeks="2" data-active="false"
-                            class="scope-motion-btn px-4 py-3 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 hover:border-slate-300 text-xs font-semibold text-left transition-all cursor-pointer">
-                            Full Custom Portal
-                        </button>
-                    </div>
-                </div>
-
-                <div class="space-y-2.5">
-                    <span class="font-mono text-[11px] text-slate-500 uppercase tracking-wider block">3. Optional Modules</span>
-                    <div class="flex flex-wrap gap-2.5">
-                        <button type="button" data-scope-addon="CMS & Blog" data-addon-weeks="0.5" data-active="false"
-                            class="scope-addon-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono transition-all cursor-pointer">
-                            + CMS &amp; Blog
-                        </button>
-                        <button type="button" data-scope-addon="Admin & Auth" data-addon-weeks="1" data-active="false"
-                            class="scope-addon-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono transition-all cursor-pointer">
-                            + Admin &amp; Auth
-                        </button>
-                        <button type="button" data-scope-addon="Payments" data-addon-weeks="0.5" data-active="false"
-                            class="scope-addon-btn px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-700 text-xs font-mono transition-all cursor-pointer">
-                            + Payments
-                        </button>
-                        <button type="button" data-scope-addon="Technical SEO" data-addon-weeks="0.5" data-active="true"
-                            class="scope-addon-btn px-3.5 py-2 rounded-xl border border-[#2563EB] bg-[#2563EB] text-white text-xs font-mono transition-all cursor-pointer">
-                            &#10003; Technical SEO
-                        </button>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Live Output Card -->
-            <div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 space-y-5">
-                <div class="flex items-center justify-between border-b border-slate-200 pb-4">
-                    <div>
-                        <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block">Estimated Timeline</span>
-                        <div id="scope-timeline-output" class="font-[family-name:var(--font-display)] font-bold text-3xl text-[#0F172A] mt-1">3&ndash;4 Weeks</div>
-                    </div>
-                    <span class="px-3 py-1 rounded-full bg-white border border-slate-200 font-mono text-[11px] font-semibold text-[#2563EB]">24h Quote</span>
-                </div>
-
-                <div class="space-y-2.5">
-                    <span class="font-mono text-[10px] text-slate-500 uppercase tracking-widest block">Included Deliverables</span>
-                    <ul id="scope-deliverables-output" class="space-y-2 text-xs text-slate-700">
-                        <li class="flex items-center gap-2"><span class="text-[#2563EB] font-bold">&#10003;</span><span>Tailwind v4 + Laravel architecture</span></li>
-                        <li class="flex items-center gap-2"><span class="text-[#2563EB] font-bold">&#10003;</span><span>Interactive UI components</span></li>
-                        <li class="flex items-center gap-2"><span class="text-[#2563EB] font-bold">&#10003;</span><span>Technical SEO &amp; speed optimization</span></li>
-                    </ul>
-                </div>
-
-                <button type="button" id="apply-scope-btn"
-                    class="w-full py-3.5 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs tracking-wider uppercase shadow-sm transition-all cursor-pointer">
-                    Use This Scope &amp; Request Quote &rarr;
-                </button>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 12. LATEST INSIGHTS + FAQ (Soft Slate Canvas) -->
-<section id="faq" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 px-4 md:px-8">
+<!-- 11. FAQ (White Canvas) -->
+<section id="faq" class="bg-white py-16 md:py-24 px-4 md:px-8">
     <div class="max-w-4xl mx-auto space-y-10">
         <div data-reveal="up" class="text-center space-y-3">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-[#0F172A]">
@@ -1072,8 +973,8 @@
     </div>
 </section>
 
-<!-- 13. QUICK ENQUIRY (White Canvas into Deep Navy Footer) -->
-<section id="quick-enquiry" class="bg-white py-16 md:py-24 px-4 md:px-8">
+<!-- 12. QUICK ENQUIRY (Soft Slate Canvas into Deep Navy Footer) -->
+<section id="quick-enquiry" class="bg-[#F8FAFC] border-t border-slate-200 py-16 md:py-24 px-4 md:px-8">
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div data-reveal="up" class="lg:col-span-6 space-y-5 text-center lg:text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A] leading-tight">
