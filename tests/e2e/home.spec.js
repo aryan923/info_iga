@@ -27,6 +27,10 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     test.setTimeout(60000);
     await page.goto('/', { waitUntil: 'load' });
 
+    await expect(page.locator('#showreel')).toContainText('Tailored Web & Mobile Interfaces');
+    await page.locator('[data-reel-pill="food"]').click();
+    await expect(page.locator('#showreel')).toContainText('bistroflow.menu');
+
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Services');
 
@@ -45,7 +49,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(scope.locator('#scope-timeline-output')).toContainText('Weeks');
 
     const faq = page.locator('#faq');
-    await expect(faq).toContainText('Common Questions');
+    await expect(faq).toContainText('Frequently Asked Questions');
     const secondToggle = faq.locator('[data-faq-toggle]').nth(1);
     await secondToggle.click();
     await expect(secondToggle).toHaveAttribute('aria-expanded', 'true');

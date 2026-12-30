@@ -1,24 +1,30 @@
 @import "tailwindcss";
 
 @theme {
-  --color-obsidian-deep: #000000;
-  --color-obsidian: #070709;
-  --color-surface: #0D0D10;
-  --color-surface-light: #16161B;
-  --color-neon-indigo: #0284C7;
-  --color-neon-cyan: #38BDF8;
-  --color-neon-amber: #7DD3FC;
+  --color-obsidian-deep: #0F172A;
+  --color-obsidian: #0F172A;
+  --color-surface: #FFFFFF;
+  --color-surface-light: #F8FAFC;
+  --color-neon-indigo: #2563EB;
+  --color-neon-cyan: #2563EB;
+  --color-neon-amber: #0F172A;
 
   --font-sans: 'Inter', 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
   --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
-  --shadow-neon-indigo: 0 0 24px rgba(56, 189, 248, 0.40);
-  --shadow-neon-cyan: 0 0 24px rgba(56, 189, 248, 0.35);
-  --shadow-neon-amber: 0 0 22px rgba(125, 211, 252, 0.30);
+  --shadow-neon-indigo: 0 10px 25px -5px rgba(37, 99, 235, 0.28);
+  --shadow-neon-cyan: 0 10px 25px -5px rgba(37, 99, 235, 0.24);
+  --shadow-neon-amber: 0 10px 25px -5px rgba(15, 23, 42, 0.16);
 }
 
-/* Base glass utility (preserved + refined for admin & public) */
+/* Clean light card utility (public pages) + preserved dark admin glass */
+@utility clean-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 8px 24px -12px rgba(15, 23, 42, 0.08);
+}
+
 @utility glass {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.035) 0%, rgba(12, 12, 15, 0.78) 100%);
   backdrop-filter: blur(22px) saturate(135%);
@@ -28,19 +34,15 @@
 }
 
 @utility glass-panel {
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.03) 0%, rgba(9, 9, 11, 0.84) 100%);
-  backdrop-filter: blur(24px) saturate(130%);
-  -webkit-backdrop-filter: blur(24px) saturate(130%);
-  border: 1px solid rgba(255, 255, 255, 0.085);
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04), 0 12px 32px -16px rgba(15, 23, 42, 0.10);
 }
 
 @utility glass-pill {
-  background: linear-gradient(104deg, rgba(253, 253, 253, 0.06) 5%, rgba(240, 240, 228, 0.11) 100%);
-  backdrop-filter: blur(24px);
-  -webkit-backdrop-filter: blur(24px);
-  border: 1px solid rgba(255, 255, 255, 0.13);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 8px 24px rgba(0, 0, 0, 0.35);
+  background-color: #FFFFFF;
+  border: 1px solid #CBD5E1;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05);
 }
 
 @utility glass-glow-indigo {
@@ -68,69 +70,41 @@
   }
 
   body {
-    background-color: #000000;
-    color: #F4F6FB;
+    background-color: #FFFFFF;
+    color: #0F172A;
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overflow-x: hidden;
-    background-image:
-      radial-gradient(ellipse 75% 45% at 50% -10%, rgba(255, 255, 255, 0.045) 0%, transparent 65%),
-      radial-gradient(ellipse 45% 35% at 85% 15%, rgba(99, 102, 241, 0.04) 0%, transparent 60%);
-    background-repeat: no-repeat;
   }
 }
 
-/* Display typography gradient (opaque stops prevent background beams bleeding through glyphs) */
+/* Display typography gradient */
 .text-gradient-hero {
-  background: linear-gradient(155deg, #FFFFFF 32%, #9BA3B4 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: #0F172A;
 }
 
-/* Cursor-reactive spotlight overlay */
+/* Subtle hover lift for light cards */
 .glass-spotlight {
   position: relative;
-  --mouse-x: 50%;
-  --mouse-y: 50%;
+  transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
 }
 
-.glass-spotlight::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(
-    360px circle at var(--mouse-x) var(--mouse-y),
-    rgba(99, 102, 241, 0.14),
-    rgba(6, 182, 212, 0.06) 35%,
-    transparent 70%
-  );
-  opacity: 0;
-  transition: opacity 0.35s ease;
-  pointer-events: none;
-  z-index: 0;
+.glass-spotlight:hover {
+  transform: translateY(-2px);
+  border-color: #CBD5E1;
+  box-shadow: 0 14px 32px -14px rgba(15, 23, 42, 0.14);
 }
 
-.glass-spotlight:hover::before {
-  opacity: 1;
-}
-
-.glass-spotlight > * {
-  position: relative;
-  z-index: 1;
-}
-
-/* Hairline Resend-style glass button sheen */
+/* Clean outline pill button */
 .glass-pill {
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .glass-pill:hover {
-  border-color: rgba(255, 255, 255, 0.24);
-  background: linear-gradient(104deg, rgba(255, 255, 255, 0.11) 5%, rgba(240, 240, 248, 0.17) 100%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.26), 0 12px 30px rgba(0, 0, 0, 0.45);
+  border-color: #94A3B8;
+  background-color: #F8FAFC;
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
 }
 
 /* Lusion-inspired Project Card */
@@ -454,11 +428,12 @@
 .scope-btn[data-active="true"],
 .scope-motion-btn[data-active="true"],
 .scope-addon-btn[data-active="true"],
-.admin-tab-btn[data-active="true"] {
-  border-color: rgba(56, 189, 248, 0.6) !important;
-  background-color: rgba(14, 165, 233, 0.16) !important;
-  color: #ffffff !important;
-  box-shadow: 0 0 18px -6px rgba(56, 189, 248, 0.45);
+.admin-tab-btn[data-active="true"],
+.showreel-pill[data-active="true"] {
+  border-color: #2563EB !important;
+  background-color: #2563EB !important;
+  color: #FFFFFF !important;
+  box-shadow: 0 6px 16px -4px rgba(37, 99, 235, 0.35);
 }
 
 /* Custom animations */

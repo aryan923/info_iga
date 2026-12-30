@@ -70,13 +70,13 @@ function initScrollReveals() {
         });
     }
 
-    // Individual scroll fade-ups
+    // Individual scroll fade-ups (light & snappy)
     document.querySelectorAll('[data-reveal="up"]').forEach((el) => {
         gsap.from(el, {
-            y: 26,
+            y: 14,
             opacity: 0,
-            duration: 0.7,
-            ease: 'power3.out',
+            duration: 0.42,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: el,
@@ -91,11 +91,11 @@ function initScrollReveals() {
         const items = container.querySelectorAll('[data-reveal-item]');
         if (!items.length) return;
         gsap.from(items, {
-            y: 24,
+            y: 14,
             opacity: 0,
-            duration: 0.65,
-            stagger: 0.08,
-            ease: 'power3.out',
+            duration: 0.4,
+            stagger: 0.05,
+            ease: 'power2.out',
             clearProps: 'transform,opacity',
             scrollTrigger: {
                 trigger: container,
@@ -522,12 +522,12 @@ function initAdminShowcaseTabs() {
             tabs.forEach((t) => {
                 const active = t === btn;
                 t.dataset.active = active ? 'true' : 'false';
-                t.classList.toggle('border-sky-400/50', active);
-                t.classList.toggle('bg-sky-500/15', active);
+                t.classList.toggle('border-[#2563EB]', active);
+                t.classList.toggle('bg-[#2563EB]', active);
                 t.classList.toggle('text-white', active);
-                t.classList.toggle('border-white/[0.09]', !active);
-                t.classList.toggle('bg-white/[0.03]', !active);
-                t.classList.toggle('text-slate-400', !active);
+                t.classList.toggle('border-slate-200', !active);
+                t.classList.toggle('bg-slate-100', !active);
+                t.classList.toggle('text-slate-600', !active);
             });
 
             panels.forEach((panel) => {
@@ -543,91 +543,183 @@ function initAdminShowcaseTabs() {
     updateAdminScale();
 }
 
-function initSpatialStardust() {
-    const canvas = document.getElementById('spatial-stardust');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
+function initNicheShowreel() {
+    const root = document.getElementById('showreel');
+    if (!root) return;
 
-    const reduced = prefersReducedMotion();
-    let width = 0;
-    let height = 0;
-    let dpr = 1;
-    let stars = [];
+    const pills = Array.from(root.querySelectorAll('[data-reel-pill]'));
+    const slides = Array.from(root.querySelectorAll('[data-reel-slide]'));
+    const toggleBtn = document.getElementById('showreel-toggle');
+    const toggleLabel = document.getElementById('showreel-toggle-label');
+    const progressEl = document.getElementById('showreel-progress');
+    if (!pills.length || !slides.length) return;
 
-    const buildStars = () => {
-        const count = width < 768 ? 65 : 120;
-        stars = Array.from({ length: count }, (_, i) => ({
-            x: Math.random() * width,
-            y: Math.random() * height,
-            r: 0.55 + Math.random() * 1.05,
-            baseAlpha: 0.10 + Math.random() * 0.28,
-            phase: Math.random() * Math.PI * 2,
-            speed: 0.4 + Math.random() * 1.1,
-            vx: (Math.random() - 0.5) * 0.045,
-            vy: -0.02 - Math.random() * 0.05,
-            tint: i % 4 === 0 ? '125, 211, 252' : i % 7 === 0 ? '56, 189, 248' : '226, 232, 240',
-        }));
-    };
+    let activeIdx = 0;
+    let playing = !prefersReducedMotion();
+    const intervalMs = 2400;
+    let timerId = null;
 
-    const resize = () => {
-        width = window.innerWidth || 1440;
-        height = window.innerHeight || 900;
-        dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-        canvas.width = Math.floor(width * dpr);
-        canvas.height = Math.floor(height * dpr);
-        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-        buildStars();
-    };
+    const showSlide = (idx) => {
+        activeIdx = (idx + slides.length) % slides.length;
+        const activeKey = slides[activeIdx].dataset.reelSlide;
 
-    resize();
-    window.addEventListener('resize', resize, { passive: true });
+        pills.forEach((pill) => {
+            const isMatch = pill.dataset.reelPill === activeKey;
+            pill.dataset.active = isMatch ? 'true' : 'false';
+        });
 
-    let t = 0;
-    const drawFrame = () => {
-        ctx.clearRect(0, 0, width, height);
-        for (let i = 0; i < stars.length; i++) {
-            const s = stars[i];
-            if (!reduced) {
-                s.x += s.vx;
-                s.y += s.vy;
-                if (s.y < -4) s.y = height + 4;
-                if (s.x < -4) s.x = width + 4;
-                if (s.x > width + 4) s.x = -4;
+        slides.forEach((slide, i) => {
+            slide.classList.toggle('hidden', i !== activeIdx);
+        });
+
+        if (progressEl) {
+            progressEl.style.transition = 'none';
+            progressEl.style.width = '0%';
+            void progressEl.offsetWidth;
+            if (playing) {
+                progressEl.style.transition = `width ${intervalMs}ms linear`;
+                progressEl.style.width = '100%';
             }
-            const twinkle = reduced ? 1 : (0.65 + 0.35 * Math.sin(t * s.speed + s.phase));
-            ctx.fillStyle = `rgba(${s.tint}, ${(s.baseAlpha * twinkle).toFixed(3)})`;
-            ctx.beginPath();
-            ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-            ctx.fill();
         }
     };
 
-    if (reduced) {
-        drawFrame();
-        return;
+    const restartTimer = () => {
+        if (timerId) clearInterval(timerId);
+        if (!playing) return;
+        timerId = setInterval(() => {
+            if (!document.hidden) showSlide(activeIdx + 1);
+        }, intervalMs);
+    };
+
+    pills.forEach((pill, i) => {
+        pill.addEventListener('click', () => {
+            showSlide(i);
+            restartTimer();
+        });
+    });
+
+    if (toggleBtn) {
+        toggleBtn.addEventListener('click', () => {
+            playing = !playing;
+            if (toggleLabel) toggleLabel.textContent = playing ? 'Pause Reel' : 'Play Reel';
+            showSlide(activeIdx);
+            restartTimer();
+        });
     }
 
-    let rafId = 0;
-    const loop = () => {
-        rafId = requestAnimationFrame(loop);
-        if (document.hidden) return;
-        t += 0.016;
-        drawFrame();
+    showSlide(0);
+    restartTimer();
+}
+
+function initProjectModal() {
+    const modal = document.getElementById('project-expand-modal');
+    if (!modal) return;
+    if (modal.parentElement !== document.body) {
+        document.body.appendChild(modal);
+    }
+
+    const cards = Array.from(document.querySelectorAll('[data-orbit-card]'));
+    const backdrop = document.getElementById('project-modal-backdrop');
+    const modalImage = document.getElementById('project-modal-image');
+    const modalIndex = document.getElementById('project-modal-index');
+    const modalMetric = document.getElementById('project-modal-metric');
+    const modalTags = document.getElementById('project-modal-tags');
+    const modalTitle = document.getElementById('project-modal-title');
+    const modalSummary = document.getElementById('project-modal-summary');
+    const modalHighlights = document.getElementById('project-modal-highlights');
+    const modalClose = document.getElementById('project-modal-close');
+    const modalPrev = document.getElementById('project-modal-prev');
+    const modalNext = document.getElementById('project-modal-next');
+
+    const projects = [
+        {
+            title: 'PulseFin Analytics',
+            tags: 'Web • Data Viz • Laravel • Motion',
+            metric: '+310% Engagement',
+            image: '/images/projects/project-fintech.jpg',
+            summary: 'Interactive financial analytics platform engineered with sub-second Eloquent caching, live KPI streaming, and high-contrast visual telemetry.',
+            highlights: ['350ms First Paint', 'Role-Gated Telemetry', 'Zero-Layout-Shift Charts'],
+        },
+        {
+            title: 'Aether Cloud Console',
+            tags: 'Systems • UI/UX • Architecture • API',
+            metric: '350ms Load Time',
+            image: '/images/projects/project-cloud.jpg',
+            summary: 'Enterprise multi-region cloud infrastructure console replacing legacy sluggish screens with instant Vite bundling and indexed API queries.',
+            highlights: ['2.8s → 0.35s Load', 'REST + Webhook Sync', '99.98% Uptime Target'],
+        },
+        {
+            title: 'Veloce Commerce',
+            tags: 'E-Commerce • Checkout • Speed • SEO',
+            metric: '4.8% Checkout Rate',
+            image: '/images/projects/project-commerce.jpg',
+            summary: 'Conversion-focused D2C storefront featuring a streamlined one-page checkout, Stripe/Razorpay integration, and live inventory controls.',
+            highlights: ['1.2% → 4.8% Checkout', 'One-Page Payment Flow', 'Mobile-First Catalog'],
+        },
+        {
+            title: 'Nexus AI Ops',
+            tags: 'Automation • Pipeline • Full-Stack',
+            metric: '-64% Manual Ops',
+            image: '/images/projects/project-ai-ops.jpg',
+            summary: 'Automated lead triage and operations workspace integrating OpenAI workflows, queued Laravel workers, and custom operator dashboards.',
+            highlights: ['Automated Lead Triage', 'Queued Worker Pipeline', 'Audit-Ready RBAC'],
+        },
+    ];
+
+    let currentIdx = -1;
+
+    const renderModal = (idx) => {
+        currentIdx = (idx + projects.length) % projects.length;
+        const p = projects[currentIdx];
+        if (modalImage) modalImage.src = p.image;
+        if (modalIndex) modalIndex.textContent = `0${currentIdx + 1} / 0${projects.length}`;
+        if (modalMetric) modalMetric.textContent = p.metric;
+        if (modalTags) modalTags.textContent = p.tags;
+        if (modalTitle) modalTitle.textContent = p.title;
+        if (modalSummary) modalSummary.textContent = p.summary;
+        if (modalHighlights) {
+            modalHighlights.innerHTML = p.highlights
+                .map((h) => `<div class="px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-mono text-slate-700">${h}</div>`)
+                .join('');
+        }
+        modal.classList.remove('hidden');
+        modal.setAttribute('aria-hidden', 'false');
     };
-    rafId = requestAnimationFrame(loop);
+
+    const closeModal = () => {
+        modal.classList.add('hidden');
+        modal.setAttribute('aria-hidden', 'true');
+        currentIdx = -1;
+    };
+
+    cards.forEach((card, idx) => {
+        card.addEventListener('click', (e) => {
+            e.preventDefault();
+            renderModal(idx);
+        });
+    });
+
+    if (modalClose) modalClose.addEventListener('click', closeModal);
+    if (backdrop) backdrop.addEventListener('click', closeModal);
+    if (modalPrev) modalPrev.addEventListener('click', () => renderModal(currentIdx - 1));
+    if (modalNext) modalNext.addEventListener('click', () => renderModal(currentIdx + 1));
+
+    document.addEventListener('keydown', (e) => {
+        if (currentIdx === -1) return;
+        if (e.key === 'Escape') closeModal();
+        if (e.key === 'ArrowLeft') renderModal(currentIdx - 1);
+        if (e.key === 'ArrowRight') renderModal(currentIdx + 1);
+    });
 }
 
 document.addEventListener('DOMContentLoaded', () => {
-    initSpatialStardust();
+    initNicheShowreel();
+    initProjectModal();
     initSmoothScroll();
-    initGlassSpotlights();
     initScrollReveals();
-    initHorizonLightFlow();
     initFaqAccordion();
     initScopeEstimator();
     initAdminShowcaseTabs();
-    initProjectCursorPill();
     initInteractiveTabsAndFilters();
     initMobileNavbar();
     initStickyNavbarState();

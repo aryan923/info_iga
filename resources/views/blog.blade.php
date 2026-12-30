@@ -1,179 +1,106 @@
 @extends('layouts.app')
 
 @section('title', 'Insights & Engineering Blog')
-@section('meta_description', 'Engineering guides on Laravel performance, edge caching, GSAP + Lenis scroll choreography, and conversion-focused web architecture.')
+@section('meta_description', 'Engineering guides on Laravel performance, edge caching, clean UI architecture, and conversion-focused web development.')
 
 @section('content')
-<div class="max-w-7xl mx-auto px-4 md:px-8 space-y-12 md:space-y-14 pb-16 md:pb-24">
+<section class="bg-white py-14 md:py-20 px-4 md:px-8 border-b border-slate-200">
+    <div class="max-w-3xl mx-auto text-center space-y-6">
+        <span data-reveal="hero" class="font-mono text-xs text-[#2563EB] font-semibold uppercase tracking-widest block">Engineering Notes</span>
+        <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
+            Blog &amp; Insights
+        </h1>
+        <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg leading-relaxed">
+            Plain-English guides, frontend performance techniques, and backend architecture notes from our engineering studio.
+        </p>
 
-    <!-- Resend-Inspired Blog Header + Category Pills -->
-    <section class="pt-8 space-y-8 border-b border-white/[0.07] pb-10">
-        <div data-reveal="hero" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-            <div class="space-y-2">
-                <h1 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.035em] text-gradient-hero">
-                    Blog
-                </h1>
+        <div data-reveal="hero" class="flex flex-wrap items-center justify-center gap-2 pt-2">
+            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-[#2563EB] text-white border-[#2563EB] transition-all cursor-pointer">All</button>
+            <button type="button" data-filter-btn="architecture" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-slate-600 border-slate-200 hover:border-slate-300 transition-all cursor-pointer">Architecture</button>
+            <button type="button" data-filter-btn="performance" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-slate-600 border-slate-200 hover:border-slate-300 transition-all cursor-pointer">Performance</button>
+            <button type="button" data-filter-btn="design" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-slate-600 border-slate-200 hover:border-slate-300 transition-all cursor-pointer">Visual UX</button>
+        </div>
+    </div>
+</section>
+
+<section class="bg-[#F8FAFC] py-16 md:py-20 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto space-y-12">
+        @if(isset($posts) && $posts->isNotEmpty())
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($posts as $post)
+                    <article data-filter-item data-filter-tags="architecture,performance" class="clean-card glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                        <div class="space-y-4">
+                            @if($post->image)
+                                <div class="aspect-video rounded-xl overflow-hidden border border-slate-200 bg-slate-100">
+                                    <img src="{{ $post->image }}" alt="{{ $post->title }}" class="w-full h-full object-cover" loading="lazy" />
+                                </div>
+                            @endif
+                            <span class="font-mono text-[10px] text-[#2563EB] tracking-widest uppercase font-semibold block">Published Article</span>
+                            <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                                <a href="{{ route('public.blog.show', $post->slug) }}">{{ $post->title }}</a>
+                            </h2>
+                            <p class="text-[#475569] text-xs leading-relaxed">
+                                {{ \Illuminate\Support\Str::limit(strip_tags($post->content), 140) }}
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-mono">
+                            <span class="text-slate-500">{{ optional($post->created_at)->format('M d, Y') }}</span>
+                            <a href="{{ route('public.blog.show', $post->slug) }}" class="text-[#2563EB] font-semibold hover:underline">Read Article &rarr;</a>
+                        </div>
+                    </article>
+                @endforeach
             </div>
-            <p class="text-[#A1A8B8] text-sm sm:text-base max-w-md leading-relaxed">
-                Plain-English guides, frontend motion techniques, and backend architecture notes from our engineering studio.
-            </p>
-        </div>
+        @endif
 
-        <div data-reveal="hero" class="flex flex-wrap items-center gap-2">
-            <button type="button" data-filter-btn="all" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white text-[#000000] border-white transition-all">All</button>
-            <button type="button" data-filter-btn="architecture" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Architecture</button>
-            <button type="button" data-filter-btn="performance" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Performance</button>
-            <button type="button" data-filter-btn="design" class="px-4 py-1.5 rounded-full text-xs font-mono border bg-white/[0.03] text-slate-300 border-white/10 hover:border-white/25 transition-all">Visual UX</button>
-        </div>
-    </section>
-
-    @if(isset($posts) && $posts->isNotEmpty())
-        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            @foreach($posts as $post)
-                <article data-filter-item data-filter-tags="architecture,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-5 group">
-                    <div class="space-y-4">
-                        @if($post->image)
-                            <div class="aspect-video rounded-2xl overflow-hidden border border-white/[0.07] bg-[#040509]">
-                                <img src="{{ $post->image }}" alt="{{ $post->title }}" class="w-full h-full object-cover" loading="lazy" />
-                            </div>
-                        @endif
-                        <span class="font-mono text-[10px] text-sky-400 tracking-widest uppercase font-semibold block">Published Article</span>
-                        <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-white group-hover:text-sky-300 transition-colors">
-                            <a href="{{ route('public.blog.show', $post->slug) }}">{{ $post->title }}</a>
-                        </h2>
-                        <p class="text-[#A1A8B8] text-xs leading-relaxed">
-                            {{ \Illuminate\Support\Str::limit(strip_tags($post->content), 140) }}
-                        </p>
-                    </div>
-                    <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                        <span class="text-slate-500">{{ optional($post->created_at)->format('M d, Y') }}</span>
-                        <a href="{{ route('public.blog.show', $post->slug) }}" class="text-sky-400 hover:underline">Read Article &rarr;</a>
-                    </div>
-                </article>
-            @endforeach
-        </section>
-    @endif
-
-    <!-- Featured 2-Column Row (Resend Blog Rhythm) -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-8">
-        <!-- Featured Post 1 -->
-        <article data-filter-item data-filter-tags="architecture,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
-            <div class="space-y-5">
-                <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
-                    <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <rect x="12" y="28" width="64" height="44" rx="10" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
-                        <text x="44" y="53" text-anchor="middle" fill="#7DD3FC" class="font-mono text-[10px]">VITE</text>
-                        <line x1="76" y1="50" x2="124" y2="50" class="stroke-sky-400/70 stroke-[1.5] animate-cyber-flow" />
-                        <rect x="124" y="20" width="124" height="60" rx="12" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
-                        <text x="186" y="54" text-anchor="middle" fill="#BAE6FD" class="font-mono text-[10px]">LARAVEL ENGINE</text>
-                    </svg>
-                </div>
-
-                <div class="space-y-2">
-                    <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">Architecture</span>
-                    <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white group-hover:text-neon-cyan transition-colors">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article data-filter-item data-filter-tags="architecture,performance" class="clean-card glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                <div class="space-y-3">
+                    <span class="font-mono text-[10px] text-[#2563EB] tracking-widest uppercase font-semibold block">Architecture</span>
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                         Building Sub-400ms Laravel + Vite Experiences
                     </h2>
-                    <p class="text-[#A1A8B8] text-sm leading-relaxed">
-                        How asset pre-bundling, route caching, and lightweight GSAP motion replace bloated front-end frameworks with near-instant responsiveness.
+                    <p class="text-[#475569] text-sm leading-relaxed">
+                        How asset pre-bundling, route caching, and clean front-end engineering replace bloated stacks with near-instant responsiveness.
                     </p>
                 </div>
-            </div>
-            <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                <span class="text-slate-500">July 20, 2026 &bull; 5 min read</span>
-                <a href="/contact" class="text-neon-cyan hover:underline">Discuss Stack &rarr;</a>
-            </div>
-        </article>
-
-        <!-- Featured Post 2 -->
-        <article data-filter-item data-filter-tags="performance" data-reveal="up" class="glass-panel glass-spotlight rounded-3xl p-6 flex flex-col justify-between space-y-6 group">
-            <div class="space-y-5">
-                <div class="aspect-video bg-[#000000] border border-white/[0.07] rounded-2xl p-6 flex items-center justify-center overflow-hidden">
-                    <svg class="w-full h-full max-h-36" viewBox="0 0 260 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <circle cx="58" cy="50" r="22" class="fill-sky-500/10 stroke-sky-400 stroke-[1.5]" />
-                        <text x="58" y="53" text-anchor="middle" fill="#7DD3FC" class="font-mono text-[9px]">ORIGIN</text>
-                        <path d="M 80 50 Q 130 18 180 50" fill="none" class="stroke-sky-300/60 stroke-[1.5] animate-cyber-flow" />
-                        <circle cx="202" cy="50" r="22" class="fill-sky-400/10 stroke-sky-300 stroke-[1.5]" />
-                        <text x="202" y="53" text-anchor="middle" fill="#BAE6FD" class="font-mono text-[9px]">CACHE</text>
-                    </svg>
+                <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-mono">
+                    <span class="text-slate-500">5 min read</span>
+                    <a href="/contact" class="text-[#2563EB] font-semibold hover:underline">Discuss Stack &rarr;</a>
                 </div>
+            </article>
 
-                <div class="space-y-2">
-                    <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">Performance</span>
-                    <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl text-white group-hover:text-neon-cyan transition-colors">
+            <article data-filter-item data-filter-tags="performance" class="clean-card glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                <div class="space-y-3">
+                    <span class="font-mono text-[10px] text-[#2563EB] tracking-widest uppercase font-semibold block">Performance</span>
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
                         Making Websites Load Instantly with Edge Caching
                     </h2>
-                    <p class="text-[#A1A8B8] text-sm leading-relaxed">
+                    <p class="text-[#475569] text-sm leading-relaxed">
                         Practical caching strategies, database query indexing, and asset compression techniques that keep response times fast under traffic spikes.
                     </p>
                 </div>
-            </div>
-            <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                <span class="text-slate-500">July 18, 2026 &bull; 4 min read</span>
-                <a href="/case-studies" class="text-neon-cyan hover:underline">See Benchmarks &rarr;</a>
-            </div>
-        </article>
-    </section>
-
-    <!-- Secondary Article Row -->
-    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <article data-filter-item data-filter-tags="design" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
-            <div class="space-y-4">
-                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-28 font-mono text-xs text-sky-300">
-                    <span class="px-3 py-1.5 rounded-lg border border-sky-400/25 bg-sky-500/10">Contrast &bull; Clarity</span>
+                <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-mono">
+                    <span class="text-slate-500">4 min read</span>
+                    <a href="/case-studies" class="text-[#2563EB] font-semibold hover:underline">See Benchmarks &rarr;</a>
                 </div>
-                <span class="font-mono text-[10px] text-sky-400 tracking-widest uppercase font-semibold">Visual UX</span>
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
-                    Why High-Contrast Glassmorphism Holds Attention
-                </h3>
-                <p class="text-[#A1A8B8] text-xs leading-relaxed">
-                    How clean typography, restrained dark surfaces, and interactive diagrams increase session duration by up to 40%.
-                </p>
-            </div>
-            <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                <span class="text-slate-500">July 15, 2026</span>
-                <a href="/solutions" class="text-neon-cyan hover:underline">Explore UI &rarr;</a>
-            </div>
-        </article>
+            </article>
 
-        <article data-filter-item data-filter-tags="design,performance" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
-            <div class="space-y-4">
-                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-slate-400">
-                    <span class="px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03]">lerp: 0.09 &bull; 60 FPS</span>
+            <article data-filter-item data-filter-tags="design,performance" class="clean-card glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
+                <div class="space-y-3">
+                    <span class="font-mono text-[10px] text-[#2563EB] tracking-widest uppercase font-semibold block">Visual UX</span>
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                        Conversion-First UI Without Visual Bloat
+                    </h2>
+                    <p class="text-[#475569] text-sm leading-relaxed">
+                        Why crisp light-mode hierarchy, clear typography, and interactive product previews outperform heavy decorative animations.
+                    </p>
                 </div>
-                <span class="font-mono text-[10px] text-neon-cyan tracking-widest uppercase font-semibold">Motion Engineering</span>
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
-                    Restrained Scroll Choreography with GSAP + Lenis
-                </h3>
-                <p class="text-[#A1A8B8] text-xs leading-relaxed">
-                    Why GPU-composited scroll reveals feel crisp and professional without turning a B2B website into a sluggish art project.
-                </p>
-            </div>
-            <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                <span class="text-slate-500">July 12, 2026</span>
-                <a href="/case-studies" class="text-neon-cyan hover:underline">View Work &rarr;</a>
-            </div>
-        </article>
-
-        <article data-filter-item data-filter-tags="architecture" data-reveal="up" class="glass-panel glass-spotlight rounded-2xl p-6 flex flex-col justify-between space-y-5 group">
-            <div class="space-y-4">
-                <div class="bg-[#000000] border border-white/[0.06] rounded-xl p-4 flex items-center justify-center h-32 font-mono text-xs text-emerald-400">
-                    <span class="px-3 py-1.5 rounded-lg border border-emerald-500/25 bg-emerald-500/10">ROI +45% AVG</span>
+                <div class="pt-4 border-t border-slate-100 flex justify-between items-center text-xs font-mono">
+                    <span class="text-slate-500">4 min read</span>
+                    <a href="/solutions" class="text-[#2563EB] font-semibold hover:underline">Explore UI &rarr;</a>
                 </div>
-                <span class="font-mono text-[10px] text-neon-indigo tracking-widest uppercase font-semibold">Conversion Systems</span>
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white group-hover:text-neon-cyan transition-colors">
-                    Turning Passive Visitors Into Qualified Leads
-                </h3>
-                <p class="text-[#A1A8B8] text-xs leading-relaxed">
-                    How interactive ROI calculators and clear architecture walkthroughs shorten sales cycles before the first call.
-                </p>
-            </div>
-            <div class="pt-4 border-t border-white/[0.06] flex justify-between items-center text-xs font-mono">
-                <span class="text-slate-500">July 08, 2026</span>
-                <a href="/contact" class="text-neon-cyan hover:underline">Try Estimator &rarr;</a>
-            </div>
-        </article>
-    </section>
-
-</div>
+            </article>
+        </div>
+    </div>
+</section>
 @endsection
