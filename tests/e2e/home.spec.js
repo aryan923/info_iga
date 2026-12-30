@@ -29,6 +29,10 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
 
     await expect(page.locator('#showreel')).toContainText('Tailored Web & Mobile Interfaces');
     await expect(page.locator('#showreel-video source')).toHaveAttribute('src', '/videos/showreel.webm');
+    await page.locator('#showreel-frame').click();
+    await expect(page.locator('#showreel-dialog')).toHaveAttribute('open', '');
+    await page.locator('#showreel-dialog-close').click();
+    await expect(page.locator('#showreel-dialog')).not.toHaveAttribute('open', '');
 
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Services');

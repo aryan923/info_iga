@@ -546,48 +546,102 @@ function initAdminShowcaseTabs() {
 function initNicheShowreel() {
     const video = document.getElementById('showreel-video');
     const frame = document.getElementById('showreel-frame');
-    const btn = document.getElementById('showreel-play-btn');
-    const label = document.getElementById('showreel-toggle-label');
-    const dot = document.getElementById('showreel-status-dot');
+    const cursor = document.getElementById('showreel-cursor');
+    const dialog = document.getElementById('showreel-dialog');
+    const dialogVideo = document.getElementById('showreel-dialog-video');
+    const closeBtn = document.getElementById('showreel-dialog-close');
     if (!video || !frame) return;
 
-    const syncUI = () => {
-        const paused = video.paused;
-        if (label) label.textContent = paused ? 'Play' : 'Pause';
-        if (dot) {
-            dot.classList.toggle('animate-pulse', !paused);
-            dot.classList.toggle('bg-slate-400', paused);
-            dot.classList.toggle('bg-[#60A5FA]', !paused);
-        }
-        if (btn) {
-            btn.classList.toggle('sm:opacity-100', paused);
-            btn.classList.toggle('sm:opacity-0', !paused);
-        }
-    };
-
-    const toggle = () => {
-        if (video.paused) {
-            video.play().catch(() => {});
-        } else {
-            video.pause();
-        }
-        syncUI();
-    };
-
-    frame.addEventListener('click', (e) => {
-        if (e.target.closest('#showreel-play-btn')) return;
-        toggle();
-    });
-    if (btn) btn.addEventListener('click', toggle);
-
-    video.addEventListener('play', syncUI);
-    video.addEventListener('pause', syncUI);
-
-    if (prefersReducedMotion()) {
-        video.pause();
-        syncUI();
+    // Gentle Baunfire-style scroll-driven scale-in for cinema presence
+    if (!prefersReducedMotion()) {
+        gsap.fromTo(
+            frame,
+            { scale: 0.94 },
+            {
+                scale: 1,
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: frame,
+                    start: 'top 95%',
+                    end: 'center 55%',
+                    scrub: 0.5,
+                },
+            }
+        );
+        video.play().catch(() => {});
     } else {
-        video.play().catch(() => syncUI());
+        video.pause();
+    }
+
+    // Magnetic cursor-following bubble (desktop fine pointers only)
+    if (cursor && window.matchMedia('(pointer: fine)').matches) {
+        if (cursor.parentElement !== document.body) {
+            document.body.appendChild(cursor);
+        }
+        const moveX = gsap.quickTo(cursor, 'x', { duration: 0.18, ease: 'power3.out' });
+        const moveY = gsap.quickTo(cursor, 'y', { duration: 0.18, ease: 'power3.out' });
+
+        frame.addEventListener('pointerenter', () => {
+            cursor.classList.remove('opacity-0', 'scale-75');
+            cursor.classList.add('opacity-100', 'scale-100');
+        });
+        frame.addEventListener('pointermove', (e) => {
+            moveX(e.clientX);
+            moveY(e.clientY);
+        });
+        frame.addEventListener('pointerleave', () => {
+            cursor.classList.add('opacity-0', 'scale-75');
+            cursor.classList.remove('opacity-100', 'scale-100');
+        });
+    }
+
+    // Click to expand into fullscreen lightbox dialog
+    const openDialog = () => {
+        if (!dialog || typeof dialog.showModal !== 'function') {
+            if (video.paused) video.play().catch(() => {});
+            else video.pause();
+            return;
+        }
+        if (cursor) {
+            cursor.classList.add('opacity-0', 'scale-75');
+            cursor.classList.remove('opacity-100', 'scale-100');
+        }
+        video.pause();
+        dialog.showModal();
+        if (dialogVideo) {
+            dialogVideo.currentTime = video.currentTime || 0;
+            dialogVideo.play().catch(() => {});
+        }
+    };
+
+    const closeDialog = () => {
+        if (!dialog) return;
+        if (dialogVideo) {
+            video.currentTime = dialogVideo.currentTime || 0;
+            dialogVideo.pause();
+        }
+        if (dialog.open) dialog.close();
+        if (!prefersReducedMotion()) {
+            video.play().catch(() => {});
+        }
+    };
+
+    frame.addEventListener('click', openDialog);
+    frame.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openDialog();
+        }
+    });
+    if (closeBtn) closeBtn.addEventListener('click', closeDialog);
+    if (dialog) {
+        dialog.addEventListener('click', (e) => {
+            if (e.target === dialog) closeDialog();
+        });
+        dialog.addEventListener('cancel', (e) => {
+            e.preventDefault();
+            closeDialog();
+        });
     }
 }
 

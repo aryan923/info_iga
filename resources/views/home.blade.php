@@ -96,12 +96,12 @@
             </p>
         </div>
 
-        <!-- Continuous Video Frame (Zero Tabs — Click to Play/Pause) -->
-        <div class="max-w-5xl mx-auto">
-            <div id="showreel-frame" class="group relative aspect-video w-full rounded-3xl border border-slate-300/80 bg-[#0F172A] shadow-2xl shadow-slate-900/20 overflow-hidden cursor-pointer">
+        <!-- Continuous Baunfire-Style Interactive Reel Frame (Click to Expand Fullscreen) -->
+        <div class="max-w-6xl mx-auto">
+            <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full rounded-xl border border-slate-200 bg-[#050814] shadow-2xl shadow-slate-900/15 overflow-hidden cursor-pointer sm:cursor-none will-change-transform">
                 <video
                     id="showreel-video"
-                    class="w-full h-full object-cover block"
+                    class="w-full h-full object-cover block pointer-events-none"
                     autoplay
                     loop
                     muted
@@ -112,18 +112,55 @@
                     <source src="/videos/showreel.webm" type="video/webm">
                 </video>
 
-                <!-- Subtle Top-Right Play/Pause Status Badge (Visible on Hover or When Paused) -->
-                <button
-                    type="button"
-                    id="showreel-play-btn"
-                    aria-label="Toggle showreel playback"
-                    class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full bg-[#0F172A]/70 hover:bg-[#0F172A]/95 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                <!-- Magnetic Cursor-Following Bubble (Desktop, pointer: fine) -->
+                <div
+                    id="showreel-cursor"
+                    aria-hidden="true"
+                    class="hidden sm:flex pointer-events-none fixed top-0 left-0 z-50 -translate-x-1/2 -translate-y-1/2 items-center gap-1.5 px-4 py-2 rounded-full bg-[#2563EB] text-white font-mono text-[11px] font-bold tracking-wider uppercase shadow-xl shadow-blue-900/40 opacity-0 scale-75 transition-[opacity,transform] duration-150"
                 >
-                    <span id="showreel-status-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#60A5FA] animate-pulse"></span>
-                    <span id="showreel-toggle-label">Pause</span>
-                </button>
+                    <span class="w-1.5 h-1.5 rounded-full bg-white animate-pulse"></span>
+                    <span>Watch Reel</span>
+                </div>
+
+                <!-- Minimal Mobile Expand Cue (Hidden on Desktop where Magnetic Cursor Works) -->
+                <div class="sm:hidden absolute bottom-3 right-3 z-10 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-[#0F172A]/80 backdrop-blur-md border border-white/15 text-white font-mono text-[10px] font-semibold tracking-wider uppercase pointer-events-none">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#38BDF8] animate-pulse"></span>
+                    <span>Tap to Expand</span>
+                </div>
             </div>
         </div>
+
+        <!-- Fullscreen Interactive Showreel Lightbox Modal -->
+        <dialog id="showreel-dialog" class="backdrop:bg-[#050814]/90 backdrop:backdrop-blur-md bg-transparent p-0 m-auto max-w-6xl w-[94vw] rounded-2xl overflow-visible open:flex flex-col gap-3">
+            <div class="flex items-center justify-between px-1 text-white">
+                <div class="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-slate-300">
+                    <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                    <span>Info IGA — Showreel</span>
+                </div>
+                <button
+                    type="button"
+                    id="showreel-dialog-close"
+                    aria-label="Close showreel modal"
+                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+                >
+                    <span>Close</span>
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-white/15 shadow-2xl">
+                <video
+                    id="showreel-dialog-video"
+                    class="w-full h-full object-contain block bg-black"
+                    controls
+                    loop
+                    playsinline
+                    preload="metadata"
+                    poster="/images/showreel/showreel-poster.jpg"
+                >
+                    <source src="/videos/showreel.webm" type="video/webm">
+                </video>
+            </div>
+        </dialog>
     </div>
 </section>
 
