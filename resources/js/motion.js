@@ -892,30 +892,68 @@ function initHeroTypewriter() {
 function initServicesSplitShowcase() {
     const items = Array.from(document.querySelectorAll('[data-service-item]'));
     const medias = Array.from(document.querySelectorAll('[data-service-media]'));
-    const kicker = document.getElementById('service-media-kicker');
-    const caption = document.getElementById('service-media-caption');
+    const descEl = document.getElementById('service-detail-desc');
+    const tagsEl = document.getElementById('service-detail-tags');
+    const linkEl = document.getElementById('service-detail-link');
+    const quoteEl = document.getElementById('service-detail-quote');
     if (!items.length || !medias.length) return;
 
-    const meta = [
-        { kicker: '01 • WEB ENGINEERING', caption: 'Design Systems, Fast Rendering & Technical SEO' },
-        { kicker: '02 • E-COMMERCE CONVERSION', caption: 'One-Page Checkouts, Variant Flows & SKU Control' },
-        { kicker: '03 • MVP, AI & RETAINERS', caption: 'Custom Dashboards, Automation & 99.9% Uptime SLA' },
+    const servicesData = [
+        {
+            desc: 'Custom high-speed websites built with Laravel, Tailwind v4, and clean SEO structure that convert organic and paid traffic into qualified leads.',
+            tags: ['Sub-400ms Paint', 'Technical SEO', 'Responsive Motion'],
+            href: '/services/website-development',
+            service: 'Website Development',
+        },
+        {
+            desc: 'Conversion-tuned online stores featuring single-page checkouts, Stripe/Razorpay gateways, variant swatches, and real-time SKU inventory management.',
+            tags: ['1-Page Checkout', 'Inventory Sync', 'Multi-Currency'],
+            href: '/services/ecommerce-development',
+            service: 'E-Commerce Website Development',
+        },
+        {
+            desc: 'Bespoke SaaS dashboards, role-gated operator consoles, multi-tenant workflows, and indexed REST/webhook integrations engineered for scale.',
+            tags: ['RBAC Portals', 'Live Telemetry', 'Scalable APIs'],
+            href: '/services/custom-web-apps',
+            service: 'Custom Software / Web App',
+        },
+        {
+            desc: 'High-craft design systems, kinetic typography, micro-interactions, and smooth scroll storytelling that elevate brand authority.',
+            tags: ['Design Systems', 'GSAP Motion', 'Mobile-First UI'],
+            href: '/services/ui-ux-design',
+            service: 'Website Development',
+        },
+        {
+            desc: 'Core Web Vitals audits, database query tuning, automated backups, security patches, and ongoing care retainers with zero vendor lock-in.',
+            tags: ['Speed Audits', 'Automated Backups', '99.9% Uptime SLA'],
+            href: '/services/website-maintenance',
+            service: 'Website Maintenance',
+        },
     ];
 
     const activate = (idx) => {
         items.forEach((item, i) => {
             const active = i === idx;
             item.dataset.active = active ? 'true' : 'false';
-            item.classList.toggle('border-[#2563EB]', active);
-            item.classList.toggle('bg-[#F8FAFC]/80', active);
-            item.classList.toggle('border-transparent', !active);
-            const body = item.querySelector('[data-service-body]');
-            const ind = item.querySelector('[data-service-indicator]');
-            if (body) body.classList.toggle('hidden', !active);
-            if (ind) {
-                ind.textContent = active ? '−' : '+';
-                ind.classList.toggle('text-[#2563EB]', active);
-                ind.classList.toggle('text-slate-400', !active);
+            item.classList.toggle('bg-[#0F172A]', active);
+            item.classList.toggle('border-[#0F172A]', active);
+            item.classList.toggle('text-white', active);
+            item.classList.toggle('shadow-lg', active);
+            item.classList.toggle('shadow-slate-900/10', active);
+
+            item.classList.toggle('bg-[#F8FAFC]', !active);
+            item.classList.toggle('border-slate-200', !active);
+            item.classList.toggle('text-[#0F172A]', !active);
+
+            const sub = item.querySelector('.service-pill-sub');
+            const arrow = item.querySelector('.service-pill-arrow');
+            if (sub) {
+                sub.classList.toggle('text-slate-300', active);
+                sub.classList.toggle('text-slate-500', !active);
+            }
+            if (arrow) {
+                arrow.classList.toggle('text-[#60A5FA]', active);
+                arrow.classList.toggle('text-slate-400', !active);
             }
         });
 
@@ -927,17 +965,20 @@ function initServicesSplitShowcase() {
             img.classList.toggle('scale-105', !active);
         });
 
-        if (meta[idx]) {
-            if (kicker) kicker.textContent = meta[idx].kicker;
-            if (caption) caption.textContent = meta[idx].caption;
+        const data = servicesData[idx];
+        if (!data) return;
+        if (descEl) descEl.textContent = data.desc;
+        if (tagsEl) {
+            tagsEl.innerHTML = data.tags
+                .map((t) => `<span class="spring-chip px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-slate-200">${t}</span>`)
+                .join('');
         }
+        if (linkEl) linkEl.setAttribute('href', data.href);
+        if (quoteEl) quoteEl.setAttribute('onclick', `selectService('${data.service}')`);
     };
 
     items.forEach((item, i) => {
-        item.addEventListener('click', (e) => {
-            if (e.target.closest('a, button')) return;
-            activate(i);
-        });
+        item.addEventListener('click', () => activate(i));
         item.addEventListener('mouseenter', () => activate(i));
     });
 }

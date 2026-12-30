@@ -36,8 +36,8 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
 
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Capabilities');
-    await page.locator('[data-service-item="1"]').click();
-    await expect(page.locator('#service-media-kicker')).toContainText('E-COMMERCE CONVERSION');
+    await page.locator('[data-service-item="3"]').click();
+    await expect(page.locator('#service-detail-desc')).toContainText('High-craft design systems');
     await expect(page.locator('#moving-lines')).toContainText('CUSTOM WEB ENGINEERING');
 
     const admin = page.locator('#admin-showcase');
