@@ -28,8 +28,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await page.goto('/', { waitUntil: 'load' });
 
     await expect(page.locator('#showreel')).toContainText('Tailored Web & Mobile Interfaces');
-    await page.locator('[data-reel-pill="food"]').click();
-    await expect(page.locator('#showreel')).toContainText('bistroflow.menu');
+    await expect(page.locator('#showreel-video source')).toHaveAttribute('src', '/videos/showreel.webm');
 
     await expect(page.locator('#process')).toContainText('How We Ship');
     await expect(page.locator('#services')).toContainText('Specialized Digital Services');

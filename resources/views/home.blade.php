@@ -83,221 +83,45 @@
     </div>
 </section>
 
-<!-- 2. SECTION 2: FAST-PACED MULTI-NICHE UI/UX MONTAGE REEL -->
+<!-- 2. SECTION 2: CONTINUOUS MULTI-NICHE UI/UX SHOWREEL VIDEO -->
 <section id="showreel" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 px-4 md:px-8">
     <div class="max-w-7xl mx-auto space-y-10">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <span class="font-mono text-xs text-[#2563EB] font-semibold uppercase tracking-widest">Interactive Product Showreel</span>
+            <span class="font-mono text-xs text-[#2563EB] font-semibold uppercase tracking-widest">Product Showreel</span>
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.025em] text-[#0F172A]">
                 Tailored Web &amp; Mobile Interfaces Across Industries
             </h2>
             <p class="text-[#475569] text-sm sm:text-base leading-relaxed">
-                Fast-cut montage of our laptop dashboards, web portals, and mobile apps across Medical, Food, Wellness, Tech, and B2B.
+                A continuous montage of multi-device UI prototypes across Medical, Food &amp; Delivery, Wellness, Tech / SaaS, and E-Commerce.
             </p>
         </div>
 
-        <!-- Niche Controls + Play/Pause -->
-        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
-            <div class="flex flex-wrap items-center justify-center gap-2">
-                <button type="button" data-reel-pill="medical" data-active="true" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">01 Medical</button>
-                <button type="button" data-reel-pill="food" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">02 Food &amp; Delivery</button>
-                <button type="button" data-reel-pill="wellness" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">03 Wellness</button>
-                <button type="button" data-reel-pill="tech" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">04 Tech / SaaS</button>
-                <button type="button" data-reel-pill="b2b" data-active="false" class="showreel-pill px-3.5 py-1.5 rounded-full border border-slate-200 bg-white text-xs font-mono font-medium text-slate-600 cursor-pointer transition-all">05 B2B Ops</button>
-            </div>
-            <button type="button" id="showreel-toggle" class="px-3.5 py-1.5 rounded-full border border-slate-300 bg-white hover:bg-slate-50 text-xs font-mono text-[#0F172A] cursor-pointer">
-                <span id="showreel-toggle-label">Pause Reel</span>
-            </button>
-        </div>
+        <!-- Continuous Video Frame (Zero Tabs — Click to Play/Pause) -->
+        <div class="max-w-5xl mx-auto">
+            <div id="showreel-frame" class="group relative aspect-video w-full rounded-3xl border border-slate-300/80 bg-[#0F172A] shadow-2xl shadow-slate-900/20 overflow-hidden cursor-pointer">
+                <video
+                    id="showreel-video"
+                    class="w-full h-full object-cover block"
+                    autoplay
+                    loop
+                    muted
+                    playsinline
+                    preload="auto"
+                    poster="/images/showreel/showreel-poster.jpg"
+                >
+                    <source src="/videos/showreel.webm" type="video/webm">
+                </video>
 
-        <!-- Studio Montage Reel Frame (Deep Navy Backdrop + Multi-Device Cuts) -->
-        <div class="max-w-6xl mx-auto rounded-3xl border border-slate-800 bg-[#0F172A] shadow-2xl shadow-slate-900/20 overflow-hidden relative">
-            <!-- Studio Radial Ambient & Subtle Grid -->
-            <div class="absolute inset-0 pointer-events-none bg-[radial-gradient(ellipse_70%_60%_at_50%_20%,rgba(37,99,235,0.22)_0%,transparent_70%)]"></div>
-
-            <!-- Montage Top Bar + Progress -->
-            <div class="relative z-10 flex items-center justify-between px-5 sm:px-7 py-3.5 border-b border-white/10 bg-[#0F172A]/90">
-                <div class="flex items-center gap-2.5">
-                    <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
-                    <span class="font-mono text-[11px] text-slate-300 uppercase tracking-widest">SHOWREEL &middot; MULTI-DEVICE UI MONTAGE</span>
-                </div>
-                <span id="showreel-timecode" class="font-mono text-[11px] text-[#60A5FA] font-semibold">01 / 05</span>
-            </div>
-            <div class="relative z-10 h-1 w-full bg-white/10">
-                <div id="showreel-progress" class="h-full bg-[#2563EB] w-0"></div>
-            </div>
-
-            <!-- Cut 1: Medical (Laptop Frame + Overlapping Mobile Screen) -->
-            <div data-reel-slide="medical" class="relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
-                <div class="lg:col-span-8 montage-pan">
-                    <!-- Laptop Bezel -->
-                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
-                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-                            <div class="flex gap-1.5"><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span><span class="w-2 h-2 rounded-full bg-slate-300"></span></div>
-                            <span class="font-mono text-[10px] text-slate-500">caresync-clinic.app</span>
-                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">MEDICAL</span>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">VISITS TODAY</div><div class="text-xl font-bold text-[#0F172A]">48</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">WAIT TIME</div><div class="text-xl font-bold text-emerald-600">6m</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LAB SYNC</div><div class="text-xl font-bold text-[#2563EB]">Live</div></div>
-                            </div>
-                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
-                                <div><div class="text-xs font-bold text-[#0F172A]">Dr. Sarah Lin &middot; Cardiology</div><div class="text-[11px] text-slate-500">Next slot: Today 2:30 PM</div></div>
-                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Book Visit</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-4 montage-float">
-                    <!-- Mobile Phone Frame -->
-                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
-                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
-                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>PATIENT APP</span><span class="text-[#2563EB] font-bold">HIPAA</span></div>
-                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
-                            <div class="text-xs font-bold text-[#0F172A]">Video Consult</div>
-                            <div class="text-[11px] text-slate-600">Tomorrow &middot; 10:00 AM</div>
-                        </div>
-                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Join Waiting Room</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cut 2: Food & Delivery (Mobile Split + Tablet Kitchen Screen) -->
-            <div data-reel-slide="food" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
-                <div class="lg:col-span-4 montage-float">
-                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
-                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
-                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>MOBILE ORDER</span><span class="text-emerald-600 font-bold">18m ETA</span></div>
-                        <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 space-y-1">
-                            <div class="text-xs font-bold text-[#0F172A]">Artisan Truffle Bowl</div>
-                            <div class="text-[11px] text-slate-500">2x &middot; Rider Assigned</div>
-                        </div>
-                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden"><div class="h-full w-4/5 bg-[#2563EB] rounded-full"></div></div>
-                    </div>
-                </div>
-                <div class="lg:col-span-8 montage-pan">
-                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
-                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-[10px] text-slate-500">bistroflow.menu / kitchen-pos</span>
-                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">FOOD &amp; DELIVERY</span>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LIVE ORDERS</div><div class="text-xl font-bold text-[#0F172A]">124</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">AVG PREP</div><div class="text-xl font-bold text-emerald-600">14m</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">CHECKOUT</div><div class="text-xl font-bold text-[#2563EB]">1-Tap</div></div>
-                            </div>
-                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
-                                <div><div class="text-xs font-bold text-[#0F172A]">Order #4829 &middot; Dispatch Ready</div><div class="text-[11px] text-slate-500">UPI Paid &middot; Instant Receipt</div></div>
-                                <span class="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-semibold">Track Rider</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cut 3: Wellness (Tablet Studio View + Member Pass Phone) -->
-            <div data-reel-slide="wellness" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
-                <div class="lg:col-span-8 montage-pan">
-                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
-                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-[10px] text-slate-500">aurawellness.co / studio</span>
-                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">WELLNESS</span>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">MEMBERS</div><div class="text-xl font-bold text-[#0F172A]">1,840</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">CLASS FILL</div><div class="text-xl font-bold text-emerald-600">94%</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">RETENTION</div><div class="text-xl font-bold text-[#2563EB]">+28%</div></div>
-                            </div>
-                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
-                                <div><div class="text-xs font-bold text-[#0F172A]">Morning Mobility &amp; Breathwork</div><div class="text-[11px] text-slate-500">07:30 AM &middot; 3 Spots Left</div></div>
-                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">Reserve</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-4 montage-float">
-                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
-                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
-                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>MEMBER PASS</span><span class="text-[#2563EB] font-bold">14d Streak</span></div>
-                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
-                            <div class="text-xs font-bold text-[#0F172A]">Weekly Goal: 4 / 5</div>
-                            <div class="text-[11px] text-slate-600">QR Check-in Ready</div>
-                        </div>
-                        <div class="rounded-xl bg-[#0F172A] text-white py-2 text-center text-xs font-semibold">Scan Studio Pass</div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cut 4: Tech / SaaS (Wide Telemetry Laptop + Status Mobile) -->
-            <div data-reel-slide="tech" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
-                <div class="lg:col-span-4 montage-float">
-                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
-                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
-                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>API MONITOR</span><span class="text-emerald-600 font-bold">ALL GREEN</span></div>
-                        <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3 space-y-1">
-                            <div class="text-xs font-bold text-[#0F172A]">Deploy v4.12 Live</div>
-                            <div class="text-[11px] text-slate-500">E2E Tests: 100% Passed</div>
-                        </div>
-                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Inspect Cluster</div>
-                    </div>
-                </div>
-                <div class="lg:col-span-8 montage-pan">
-                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
-                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-[10px] text-slate-500">metricpulse.io / telemetry</span>
-                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">TECH / SAAS</span>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">API LATENCY</div><div class="text-xl font-bold text-emerald-600">38ms</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">TENANTS</div><div class="text-xl font-bold text-[#0F172A]">3,420</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">UPTIME</div><div class="text-xl font-bold text-[#2563EB]">99.98%</div></div>
-                            </div>
-                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
-                                <div><div class="text-xs font-bold text-[#0F172A]">Webhook Ingestion Pipeline</div><div class="text-[11px] text-slate-500">14,200 events/min processed cleanly</div></div>
-                                <span class="px-3 py-1 rounded-lg bg-[#2563EB] text-white text-[11px] font-semibold">View Logs</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Cut 5: B2B Ops (Laptop Pipeline + Executive Phone) -->
-            <div data-reel-slide="b2b" class="hidden relative z-10 p-5 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center min-h-[380px]">
-                <div class="lg:col-span-8 montage-pan">
-                    <div class="rounded-2xl border-4 border-slate-700 bg-white shadow-2xl overflow-hidden">
-                        <div class="px-4 py-2 bg-slate-100 border-b border-slate-200 flex items-center justify-between">
-                            <span class="font-mono text-[10px] text-slate-500">nexusops.b2b / pipeline</span>
-                            <span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB] font-mono text-[9px] font-bold">B2B ENTERPRISE</span>
-                        </div>
-                        <div class="p-5 space-y-4">
-                            <div class="grid grid-cols-3 gap-3">
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">LEADS</div><div class="text-xl font-bold text-[#0F172A]">86</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">APPROVAL SLA</div><div class="text-xl font-bold text-emerald-600">2.4h</div></div>
-                                <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3"><div class="font-mono text-[9px] text-slate-400">RBAC</div><div class="text-xl font-bold text-[#2563EB]">4 Tiers</div></div>
-                            </div>
-                            <div class="rounded-xl bg-[#F8FAFC] border border-slate-200 p-3.5 flex items-center justify-between">
-                                <div><div class="text-xs font-bold text-[#0F172A]">Enterprise Quote #Q-1094</div><div class="text-[11px] text-slate-500">Assigned to Lead Manager &middot; Ready</div></div>
-                                <span class="px-3 py-1 rounded-lg bg-[#0F172A] text-white text-[11px] font-semibold">Approve</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="lg:col-span-4 montage-float">
-                    <div class="max-w-[260px] mx-auto rounded-[28px] border-4 border-slate-600 bg-white p-4 shadow-2xl space-y-3">
-                        <div class="w-12 h-1 rounded-full bg-slate-200 mx-auto"></div>
-                        <div class="flex items-center justify-between text-[10px] font-mono text-slate-500"><span>EXEC MOBILE</span><span class="text-[#2563EB] font-bold">RBAC</span></div>
-                        <div class="rounded-xl bg-[#EFF6FF] p-3 space-y-1">
-                            <div class="text-xs font-bold text-[#0F172A]">3 Quotes Pending</div>
-                            <div class="text-[11px] text-slate-600">1-Tap Sign-off Ready</div>
-                        </div>
-                        <div class="rounded-xl bg-[#2563EB] text-white py-2 text-center text-xs font-semibold">Open Pipeline</div>
-                    </div>
-                </div>
+                <!-- Subtle Top-Right Play/Pause Status Badge (Visible on Hover or When Paused) -->
+                <button
+                    type="button"
+                    id="showreel-play-btn"
+                    aria-label="Toggle showreel playback"
+                    class="absolute top-2.5 right-2.5 sm:top-4 sm:right-4 z-10 inline-flex items-center gap-1.5 sm:gap-2 px-2.5 py-1 sm:px-3.5 sm:py-2 rounded-full bg-[#0F172A]/70 hover:bg-[#0F172A]/95 backdrop-blur-md border border-white/20 text-white font-mono text-[10px] sm:text-[11px] font-semibold tracking-wider uppercase opacity-80 sm:opacity-0 sm:group-hover:opacity-100 transition-opacity cursor-pointer"
+                >
+                    <span id="showreel-status-dot" class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#60A5FA] animate-pulse"></span>
+                    <span id="showreel-toggle-label">Pause</span>
+                </button>
             </div>
         </div>
     </div>

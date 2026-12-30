@@ -286,11 +286,11 @@ function initStickyNavbarState() {
 
     const onScroll = () => {
         if (window.scrollY > 24) {
-            nav.classList.add('bg-black/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.65)]');
-            nav.classList.remove('bg-black/50', 'border-white/[0.06]');
+            nav.classList.add('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
+            nav.classList.remove('border-slate-200/90', 'bg-white/95');
         } else {
-            nav.classList.remove('bg-black/85', 'border-white/10', 'shadow-[0_12px_36px_rgba(0,0,0,0.65)]');
-            nav.classList.add('bg-black/50', 'border-white/[0.06]');
+            nav.classList.remove('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
+            nav.classList.add('border-slate-200/90', 'bg-white/95');
         }
     };
 
@@ -544,78 +544,51 @@ function initAdminShowcaseTabs() {
 }
 
 function initNicheShowreel() {
-    const root = document.getElementById('showreel');
-    if (!root) return;
+    const video = document.getElementById('showreel-video');
+    const frame = document.getElementById('showreel-frame');
+    const btn = document.getElementById('showreel-play-btn');
+    const label = document.getElementById('showreel-toggle-label');
+    const dot = document.getElementById('showreel-status-dot');
+    if (!video || !frame) return;
 
-    const pills = Array.from(root.querySelectorAll('[data-reel-pill]'));
-    const slides = Array.from(root.querySelectorAll('[data-reel-slide]'));
-    const toggleBtn = document.getElementById('showreel-toggle');
-    const toggleLabel = document.getElementById('showreel-toggle-label');
-    const progressEl = document.getElementById('showreel-progress');
-    const timecodeEl = document.getElementById('showreel-timecode');
-    if (!pills.length || !slides.length) return;
-
-    let activeIdx = 0;
-    let playing = !prefersReducedMotion();
-    const intervalMs = 1750;
-    let timerId = null;
-
-    const showSlide = (idx) => {
-        activeIdx = (idx + slides.length) % slides.length;
-        const activeKey = slides[activeIdx].dataset.reelSlide;
-
-        pills.forEach((pill) => {
-            const isMatch = pill.dataset.reelPill === activeKey;
-            pill.dataset.active = isMatch ? 'true' : 'false';
-        });
-
-        slides.forEach((slide, i) => {
-            const isCurrent = i === activeIdx;
-            slide.classList.toggle('hidden', !isCurrent);
-            slide.classList.toggle('montage-cut-active', isCurrent);
-        });
-
-        if (timecodeEl) {
-            timecodeEl.textContent = `0${activeIdx + 1} / 0${slides.length}`;
+    const syncUI = () => {
+        const paused = video.paused;
+        if (label) label.textContent = paused ? 'Play' : 'Pause';
+        if (dot) {
+            dot.classList.toggle('animate-pulse', !paused);
+            dot.classList.toggle('bg-slate-400', paused);
+            dot.classList.toggle('bg-[#60A5FA]', !paused);
         }
-
-        if (progressEl) {
-            progressEl.style.transition = 'none';
-            progressEl.style.width = '0%';
-            void progressEl.offsetWidth;
-            if (playing) {
-                progressEl.style.transition = `width ${intervalMs}ms linear`;
-                progressEl.style.width = '100%';
-            }
+        if (btn) {
+            btn.classList.toggle('sm:opacity-100', paused);
+            btn.classList.toggle('sm:opacity-0', !paused);
         }
     };
 
-    const restartTimer = () => {
-        if (timerId) clearInterval(timerId);
-        if (!playing) return;
-        timerId = setInterval(() => {
-            if (!document.hidden) showSlide(activeIdx + 1);
-        }, intervalMs);
+    const toggle = () => {
+        if (video.paused) {
+            video.play().catch(() => {});
+        } else {
+            video.pause();
+        }
+        syncUI();
     };
 
-    pills.forEach((pill, i) => {
-        pill.addEventListener('click', () => {
-            showSlide(i);
-            restartTimer();
-        });
+    frame.addEventListener('click', (e) => {
+        if (e.target.closest('#showreel-play-btn')) return;
+        toggle();
     });
+    if (btn) btn.addEventListener('click', toggle);
 
-    if (toggleBtn) {
-        toggleBtn.addEventListener('click', () => {
-            playing = !playing;
-            if (toggleLabel) toggleLabel.textContent = playing ? 'Pause Reel' : 'Play Reel';
-            showSlide(activeIdx);
-            restartTimer();
-        });
+    video.addEventListener('play', syncUI);
+    video.addEventListener('pause', syncUI);
+
+    if (prefersReducedMotion()) {
+        video.pause();
+        syncUI();
+    } else {
+        video.play().catch(() => syncUI());
     }
-
-    showSlide(0);
-    restartTimer();
 }
 
 function initProjectModal() {
