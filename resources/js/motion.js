@@ -824,7 +824,12 @@ function initWorkColorInfusion() {
     const glow = document.getElementById('work-infused-glow');
     if (!work) return;
 
+    let isDark = null;
+
     const setInfused = (active) => {
+        if (isDark === active) return;
+        isDark = active;
+        document.body.classList.toggle('is-site-dark', active);
         work.classList.toggle('is-dark-infused', active);
         if (glow) {
             glow.classList.toggle('opacity-100', active);
@@ -832,17 +837,19 @@ function initWorkColorInfusion() {
         }
     };
 
+    // Midpoint scroll check matching Baunfire: flips only when #work spans the middle 46% of viewport,
+    // and reverts cleanly when scrolling either up (#services) or down (#admin-showcase).
     const checkInView = () => {
         const rect = work.getBoundingClientRect();
         const vh = window.innerHeight || 900;
-        const active = rect.top < vh * 0.72 && rect.bottom > vh * 0.25;
+        const active = rect.top <= vh * 0.46 && rect.bottom >= vh * 0.46;
         setInfused(active);
     };
 
     if ('IntersectionObserver' in window) {
         const io = new IntersectionObserver(
             () => checkInView(),
-            { threshold: [0, 0.15, 0.35, 0.6] }
+            { threshold: [0, 0.1, 0.25, 0.5, 0.75] }
         );
         io.observe(work);
     }
