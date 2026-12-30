@@ -616,12 +616,9 @@
         </div>
 
         <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-7">
-            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px]">
+            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[360px]">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">3.2x Lead Volume</span>
-                        <span class="font-mono text-[11px] text-slate-400">Marketing &amp; Pipeline</span>
-                    </div>
+                    <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">3.2x Lead Volume</span>
                     <p class="text-base sm:text-lg text-[#334155] leading-relaxed">
                         &ldquo;Info IGA rebuilt our marketing site and enquiry pipeline in under three weeks. Load times dropped below 400ms and inbound demo requests tripled without touching our ad spend.&rdquo;
                     </p>
@@ -636,12 +633,9 @@
             </div>
 
             <!-- Dark Obsidian Centerpiece Card for Tonal Variety -->
-            <div data-reveal-item class="rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl shadow-slate-900/15 p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px] text-white">
+            <div data-reveal-item class="rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl shadow-slate-900/15 p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[360px] text-white">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#2563EB]/25 border border-[#3B82F6]/40 font-mono text-xs font-semibold text-[#93C5FD]">4.8% Checkout Rate</span>
-                        <span class="font-mono text-[11px] text-slate-400">E-Commerce Architecture</span>
-                    </div>
+                    <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#2563EB]/25 border border-[#3B82F6]/40 font-mono text-xs font-semibold text-[#93C5FD]">4.8% Checkout Rate</span>
                     <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
                         &ldquo;Replacing our sluggish multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Zero bloat, clean code handoff, and rock-solid uptime during peak traffic.&rdquo;
                     </p>
@@ -655,12 +649,9 @@
                 </div>
             </div>
 
-            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px]">
+            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[360px]">
                 <div class="space-y-4">
-                    <div class="flex items-center justify-between gap-2">
-                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">-64% Manual Ops</span>
-                        <span class="font-mono text-[11px] text-slate-400">Laravel &amp; Operations</span>
-                    </div>
+                    <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">-64% Manual Ops</span>
                     <p class="text-base sm:text-lg text-[#334155] leading-relaxed">
                         &ldquo;Their engineering team delivered clean Laravel APIs, full Git repository ownership, and an operations console our non-technical staff actually enjoys using every day.&rdquo;
                     </p>
@@ -677,55 +668,75 @@
     </div>
 </section>
 
-<!-- 11. FAQ (White Canvas) -->
-<section id="faq" class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-4xl mx-auto space-y-10">
-        <div data-reveal="up" class="text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl tracking-[-0.03em] text-[#0F172A]">
+<!-- 10. FAQ (White Canvas) -->
+<section id="faq" class="bg-white py-24 md:py-32 px-4 md:px-8">
+    <div class="max-w-5xl mx-auto space-y-14">
+        <div data-reveal="up" class="text-center space-y-4">
+            <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
                 Frequently Asked Questions
             </h2>
-            <p class="text-[#475569] text-sm sm:text-base">
-                Straightforward answers on timelines, code ownership, and post-launch care.
+            <p class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto">
+                Straightforward answers on delivery timelines, code ownership, security, and post-launch care.
             </p>
         </div>
 
-        <div class="space-y-3">
+        <div class="space-y-4">
             <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
-                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                    <span class="font-semibold text-sm sm:text-base text-[#0F172A]">How long does a typical project take?</span>
-                    <span data-faq-icon class="font-mono text-lg text-[#2563EB] transition-transform duration-200">+</span>
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">How long does a typical project take?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
                 </button>
-                <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-4">
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
                     Marketing and interactive showcase sites typically launch in 2 to 4 weeks. Custom e-commerce storefronts and web applications take 4 to 8 weeks depending on integrations.
                 </div>
             </div>
 
             <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
-                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                    <span class="font-semibold text-sm sm:text-base text-[#0F172A]">Do we own 100% of the code and hosting?</span>
-                    <span data-faq-icon class="font-mono text-lg text-[#2563EB] transition-transform duration-200">+</span>
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">Do we own 100% of the code and hosting?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
                 </button>
-                <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-4">
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
                     Yes. You receive full ownership of the Git repository, database schema, and deployment pipeline with zero vendor lock-in.
                 </div>
             </div>
 
             <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
-                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                    <span class="font-semibold text-sm sm:text-base text-[#0F172A]">Can you migrate or speed up our existing website?</span>
-                    <span data-faq-icon class="font-mono text-lg text-[#2563EB] transition-transform duration-200">+</span>
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">Can you migrate or speed up our existing website?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
                 </button>
-                <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-4">
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
                     Yes. We regularly audit slow sites, eliminate render-blocking scripts, add query caching, and rebuild front-ends for sub-second loads while preserving SEO rankings.
                 </div>
             </div>
 
             <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
-                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-6 py-5 flex items-center justify-between gap-4 text-left cursor-pointer">
-                    <span class="font-semibold text-sm sm:text-base text-[#0F172A]">What ongoing support is included after launch?</span>
-                    <span data-faq-icon class="font-mono text-lg text-[#2563EB] transition-transform duration-200">+</span>
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">How do you handle security, roles, and admin permissions?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
                 </button>
-                <div data-faq-panel class="hidden px-6 pb-5 text-sm text-[#475569] leading-relaxed border-t border-slate-100 pt-4">
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
+                    Every custom backend ships with role-based access control, CSRF protection, rate limiting, encrypted sessions, and clean permission boundaries tailored to your team.
+                </div>
+            </div>
+
+            <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">How do pricing and milestone payments work?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
+                </button>
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
+                    We work on fixed-scope milestones with clear deliverables—split across kickoff, staging review, and production launch so there are never surprise hourly bills.
+                </div>
+            </div>
+
+            <div data-faq-item class="faq-item clean-card rounded-2xl overflow-hidden">
+                <button type="button" data-faq-toggle aria-expanded="false" class="w-full px-7 sm:px-8 py-6 sm:py-7 flex items-center justify-between gap-4 text-left cursor-pointer">
+                    <span class="font-semibold text-base sm:text-lg text-[#0F172A]">What ongoing support is included after launch?</span>
+                    <span data-faq-icon class="font-mono text-2xl text-[#2563EB] transition-transform duration-200">+</span>
+                </button>
+                <div data-faq-panel class="hidden px-7 sm:px-8 pb-7 text-base text-[#475569] leading-relaxed border-t border-slate-100 pt-5">
                     Every launch includes a 30-day stabilization warranty, plus optional monthly care retainers for feature iterations, security patches, and performance monitoring.
                 </div>
             </div>

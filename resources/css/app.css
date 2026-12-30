@@ -626,137 +626,60 @@
 }
 
 /* ==========================================================================
-   Baunfire-Style Whole-Site Theme Infusion (Delayed Gradual Bloom)
+   Baunfire-Style Infused Color Change on Featured Work (#work.is-dark-infused)
    ========================================================================== */
-@property --site-surface { syntax: "<color>"; initial-value: #FFFFFF; inherits: true; }
-@property --site-surface-soft { syntax: "<color>"; initial-value: #F8FAFC; inherits: true; }
-@property --site-card { syntax: "<color>"; initial-value: #FFFFFF; inherits: true; }
-@property --site-text { syntax: "<color>"; initial-value: #0F172A; inherits: true; }
-@property --site-muted { syntax: "<color>"; initial-value: #475569; inherits: true; }
-@property --site-border { syntax: "<color>"; initial-value: #E2E8F0; inherits: true; }
-@property --site-accent { syntax: "<color>"; initial-value: #2563EB; inherits: true; }
-
-body {
-  transition:
-    --site-surface 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-surface-soft 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-card 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-text 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-muted 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-border 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    --site-accent 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s;
-  background-color: var(--site-surface) !important;
-  color: var(--site-text) !important;
+#work {
+  transition: background-color 0.65s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.65s ease;
 }
 
-body.is-site-dark {
-  --site-surface: #090D18;
-  --site-surface-soft: #0D1322;
-  --site-card: #111827;
-  --site-text: #F8FAFC;
-  --site-muted: #94A3B8;
-  --site-border: #1E293B;
-  --site-accent: #60A5FA;
-}
-
-/* Synchronize whole-page sections, cards & navbar onto typed site surface */
-#hero-section,
-#services,
-#admin-showcase,
-#process,
-#faq {
-  background-color: var(--site-surface) !important;
-}
-
-#showreel,
-#work,
-#industries,
-#testimonials,
-#quick-enquiry {
-  background-color: var(--site-surface-soft) !important;
-  border-color: var(--site-border) !important;
-}
-
-body.is-site-dark #work {
-  background-color: var(--site-surface) !important;
-}
-
-body.is-site-dark #main-navbar {
-  background-color: rgba(9, 13, 24, 0.90) !important;
-  border-color: var(--site-border) !important;
-}
-
-#main-navbar {
-  transition:
-    background-color 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    border-color 0.85s cubic-bezier(0.45, 0.05, 0.55, 1) 0.14s,
-    box-shadow 0.25s ease !important;
-}
-
-body.is-site-dark #main-navbar .rounded-2xl {
-  background-color: var(--site-card) !important;
-  border-color: var(--site-border) !important;
-}
-
-body.is-site-dark #main-navbar a:not(.bg-\[\#2563EB\]),
-body.is-site-dark #main-navbar span:not(.text-\[\#2563EB\]) {
-  color: var(--site-text) !important;
-}
-
-body.is-site-dark #admin-showcase > div > div.rounded-3xl {
-  background-color: var(--site-card) !important;
-  border-color: var(--site-border) !important;
-}
-
-.clean-card {
-  background-color: var(--site-card) !important;
-  border-color: var(--site-border) !important;
-}
-
-#services h2,
-#services h3,
 #work .work-heading,
-#work .work-card-title,
-#admin-showcase h2,
-#admin-showcase h3,
-#industries h2,
-#industries h3 {
-  color: var(--site-text) !important;
+#work .work-card-title {
+  transition: color 0.55s ease;
 }
 
-#services p,
 #work .work-sub,
-#work .work-card-tags,
-#admin-showcase p,
-#industries p {
-  color: var(--site-muted) !important;
+#work .work-card-tags {
+  transition: color 0.55s ease;
 }
 
-#services .service-editorial-row,
-#services > div > div > div {
-  border-color: var(--site-border) !important;
+#work .work-card {
+  transition: background-color 0.55s ease, border-color 0.55s ease, box-shadow 0.55s ease, transform 0.3s ease;
 }
 
-#work .work-kicker,
-#work .project-card-arrow,
-#services .font-serif {
-  color: var(--site-accent) !important;
+#work.is-dark-infused {
+  background-color: #090D18 !important;
+  border-color: #1E293B !important;
 }
 
-#work .work-metric-badge {
-  background-color: var(--site-card) !important;
-  border-color: var(--site-border) !important;
-  color: var(--site-accent) !important;
+#work.is-dark-infused .work-heading,
+#work.is-dark-infused .work-card-title {
+  color: #F8FAFC !important;
 }
 
-body.is-site-dark #work .work-card {
-  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.72), 0 0 0 1px rgba(96, 165, 250, 0.14) !important;
+#work.is-dark-infused .work-sub,
+#work.is-dark-infused .work-card-tags {
+  color: #94A3B8 !important;
 }
 
-body.is-site-dark #admin-scale-viewport,
-body.is-site-dark #admin-showcase .bg-\[\#F8FAFC\] {
-  background-color: var(--site-surface-soft) !important;
-  border-color: var(--site-border) !important;
+#work.is-dark-infused .work-kicker,
+#work.is-dark-infused .project-card-arrow {
+  color: #60A5FA !important;
+}
+
+#work.is-dark-infused .work-card {
+  background-color: #111827 !important;
+  border-color: #1E293B !important;
+  box-shadow: 0 24px 48px -18px rgba(0, 0, 0, 0.7), 0 0 0 1px rgba(96, 165, 250, 0.1) !important;
+}
+
+#work.is-dark-infused .work-card:hover {
+  border-color: rgba(96, 165, 250, 0.45) !important;
+}
+
+#work.is-dark-infused .work-metric-badge {
+  background-color: rgba(15, 23, 42, 0.92) !important;
+  border-color: rgba(96, 165, 250, 0.35) !important;
+  color: #93C5FD !important;
 }
 
 /* ==========================================================================
