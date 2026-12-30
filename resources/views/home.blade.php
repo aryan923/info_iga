@@ -348,284 +348,7 @@
     </div>
 </section>
 
-<!-- 5. CUSTOM ADMIN SYSTEMS SHOWCASE (Centered Heading, White Canvas) -->
-<section id="admin-showcase" class="bg-white py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
-        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
-                Custom Admin Systems Built for Operators
-            </h2>
-            <p class="text-[#475569] text-base leading-relaxed">
-                Beyond public storefronts, we engineer tailored back-office dashboards for live revenue telemetry, SKU inventory control, and customer lifecycle management.
-            </p>
-        </div>
-
-        <div data-reveal="up" class="rounded-3xl border border-slate-200 bg-white shadow-xl shadow-slate-900/5 overflow-hidden">
-            <!-- Window Header & Interactive Module Tabs -->
-            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 px-5 sm:px-7 py-4 border-b border-slate-200 bg-[#F8FAFC]">
-                <div class="flex items-center gap-3">
-                    <div class="flex items-center gap-1.5">
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
-                    </div>
-                    <span class="font-mono text-[11px] text-slate-500 tracking-wider uppercase">Info IGA &middot; Operations Suite</span>
-                </div>
-
-                <div class="flex flex-wrap items-center gap-1.5">
-                    <button type="button" data-admin-tab="overview" data-active="true"
-                        class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-[#2563EB] bg-[#2563EB] text-white font-mono text-[11px] transition-all cursor-pointer">
-                        Store Overview
-                    </button>
-                    <button type="button" data-admin-tab="catalog" data-active="false"
-                        class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 hover:text-[#0F172A] font-mono text-[11px] transition-all cursor-pointer">
-                        Product Catalog
-                    </button>
-                    <button type="button" data-admin-tab="customers" data-active="false"
-                        class="admin-tab-btn px-3.5 py-1.5 rounded-xl border border-slate-200 bg-slate-100 text-slate-600 hover:text-[#0F172A] font-mono text-[11px] transition-all cursor-pointer">
-                        Customer Directory
-                    </button>
-                </div>
-            </div>
-
-            <!-- Scaled Desktop Viewport on Mobile so Whole Dashboard is Visible at Once -->
-            <div id="admin-scale-viewport" class="relative w-full overflow-hidden bg-white">
-                <div id="admin-scale-canvas" class="w-[820px] md:w-full origin-top-left">
-
-                    <!-- Panel 1: Store Performance Overview -->
-                    <div data-admin-panel="overview" class="p-6 sm:p-8 space-y-6">
-                        <div class="flex items-center justify-between gap-4">
-                            <div>
-                                <div class="flex items-center gap-2.5">
-                                    <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Store Performance Overview</h3>
-                                    <span class="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200 font-mono text-[10px] text-emerald-700">&bull; LIVE</span>
-                                </div>
-                                <p class="text-xs text-slate-500 mt-0.5">Monitor sales, fulfillment pipelines, inventory stock levels, and customer orders.</p>
-                            </div>
-                            <div class="flex items-center gap-2 font-mono text-[10px] shrink-0">
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-600">7 Days</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-[#2563EB] text-white">30 Days</span>
-                                <span class="px-2.5 py-1 rounded-lg bg-slate-100 border border-slate-200 text-slate-700">Currency: INR (&#8377;)</span>
-                            </div>
-                        </div>
-
-                        <!-- 4 KPI Telemetry Cards -->
-                        <div class="grid grid-cols-4 gap-4">
-                            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2">
-                                <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                    <span>Total Store Revenue</span>
-                                    <span class="w-6 h-6 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">$</span>
-                                </div>
-                                <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-[#0F172A]">&#8377;999.96</div>
-                                <div class="font-mono text-[11px] text-emerald-600">+Active <span class="text-slate-500">lifetime captured</span></div>
-                            </div>
-
-                            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2">
-                                <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                    <span>Period Sales (30d)</span>
-                                    <span class="w-6 h-6 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">&#8599;</span>
-                                </div>
-                                <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-emerald-600">&#8377;0.00</div>
-                                <div class="font-mono text-[11px] text-slate-500">0 orders in selected window</div>
-                            </div>
-
-                            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2">
-                                <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                    <span>Total Orders</span>
-                                    <span class="w-6 h-6 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">#</span>
-                                </div>
-                                <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-[#0F172A]">4</div>
-                                <div class="font-mono text-[11px] text-[#2563EB]">0 <span class="text-slate-500">in pipeline</span></div>
-                            </div>
-
-                            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-4 space-y-2">
-                                <div class="flex items-center justify-between font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                    <span>Average Order Value</span>
-                                    <span class="w-6 h-6 rounded-lg bg-[#EFF6FF] text-[#2563EB] flex items-center justify-center">&#10022;</span>
-                                </div>
-                                <div class="font-[family-name:var(--font-display)] font-bold text-2xl text-[#2563EB]">&#8377;249.99</div>
-                                <div class="font-mono text-[11px] text-slate-500">Avg customer spend</div>
-                            </div>
-                        </div>
-
-                        <!-- Fulfillment Pipeline + Payment Channels -->
-                        <div class="grid grid-cols-12 gap-4">
-                            <div class="col-span-7 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-[#0F172A]">Order Fulfillment Pipeline</h4>
-                                    <span class="font-mono text-[11px] text-[#2563EB]">6 Stages Synced</span>
-                                </div>
-                                <div class="grid grid-cols-3 gap-3 font-mono">
-                                    <div class="rounded-xl border border-slate-200 bg-white p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">0</div>
-                                        <div class="text-[10px] text-slate-500 mt-0.5">UNPAID</div>
-                                    </div>
-                                    <div class="rounded-xl border border-slate-200 bg-white p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">0</div>
-                                        <div class="text-[10px] text-[#2563EB] mt-0.5">PAID</div>
-                                    </div>
-                                    <div class="rounded-xl border border-slate-200 bg-white p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">0</div>
-                                        <div class="text-[10px] text-slate-600 mt-0.5">PROCESSING</div>
-                                    </div>
-                                    <div class="rounded-xl border border-slate-200 bg-white p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">0</div>
-                                        <div class="text-[10px] text-[#2563EB] mt-0.5">SHIPPED</div>
-                                    </div>
-                                    <div class="rounded-xl border border-emerald-200 bg-emerald-50 p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">4</div>
-                                        <div class="text-[10px] text-emerald-700 mt-0.5">DELIVERED</div>
-                                    </div>
-                                    <div class="rounded-xl border border-slate-200 bg-white p-3">
-                                        <div class="text-base font-bold text-[#0F172A]">0</div>
-                                        <div class="text-[10px] text-rose-600 mt-0.5">CANCELLED</div>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="col-span-5 rounded-2xl border border-slate-200 bg-[#F8FAFC] p-5 flex flex-col justify-between space-y-4">
-                                <div class="flex items-center justify-between">
-                                    <h4 class="font-[family-name:var(--font-display)] font-semibold text-sm text-[#0F172A]">Payment Channels</h4>
-                                    <span class="font-mono text-[11px] text-slate-500">By Share</span>
-                                </div>
-                                <div class="space-y-2.5 font-mono text-xs">
-                                    <div class="flex items-center justify-between">
-                                        <span class="text-slate-700">COD</span>
-                                        <span class="text-[#2563EB] font-semibold">&#8377;999.96 (100%)</span>
-                                    </div>
-                                    <div class="h-2 rounded-full bg-slate-200 overflow-hidden">
-                                        <div class="h-full w-full bg-[#2563EB] rounded-full"></div>
-                                    </div>
-                                    <p class="text-[11px] font-sans text-slate-500 pt-1">
-                                        Supports Razorpay, Stripe, UPI, and Cash on Delivery telemetry out of the box.
-                                    </p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Panel 2: Product & Inventory Catalog -->
-                    <div data-admin-panel="catalog" class="hidden p-6 sm:p-8 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div class="flex flex-wrap items-center gap-2 font-mono text-[11px]">
-                                <span class="px-3 py-1 rounded-full bg-[#2563EB] text-white font-semibold">All Products 12</span>
-                                <span class="px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">&bull; Active Live</span>
-                                <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-600">&bull; Drafts</span>
-                                <span class="px-3 py-1 rounded-full bg-slate-100 border border-slate-200 text-slate-500">Archived</span>
-                            </div>
-                            <span class="font-mono text-[11px] text-slate-500">SKU Search &bull; Bulk Status &bull; Multi-Currency</span>
-                        </div>
-
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-                            <table class="w-full text-left border-collapse min-w-[640px]">
-                                <thead>
-                                    <tr class="border-b border-slate-200 bg-[#F8FAFC] font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                        <th class="py-3 px-4">Product Title &amp; SKU</th>
-                                        <th class="py-3 px-4">Type</th>
-                                        <th class="py-3 px-4">Pricing (INR)</th>
-                                        <th class="py-3 px-4">Status</th>
-                                        <th class="py-3 px-4 text-right">Actions</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 text-xs">
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4">
-                                            <div class="font-semibold text-[#0F172A]">High-Rise Pleated Tailored Black Pants</div>
-                                            <div class="font-mono text-[10px] text-slate-500 mt-0.5">SKU: PRD-TY8WKEAQ &middot; <span class="text-[#2563EB]">Men's Collection</span></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">SIMPLE</span></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;280.00</div><div class="text-[10px] text-slate-400 line-through">&#8377;240.00</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">Active</span></td>
-                                        <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-500">Edit &middot; Clone</td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4">
-                                            <div class="font-semibold text-[#0F172A]">Monogram Silk-Cotton Fitted Black Shirt</div>
-                                            <div class="font-mono text-[10px] text-slate-500 mt-0.5">SKU: PRD-UEXIEFVJ &middot; <span class="text-[#2563EB]">Luxora Atelier</span></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">SIMPLE</span></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;195.00</div><div class="text-[10px] text-slate-400 line-through">&#8377;160.00</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">Active</span></td>
-                                        <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-500">Edit &middot; Clone</td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4">
-                                            <div class="font-semibold text-[#0F172A]">Satin-Lapel Tailored Dinner Jacket</div>
-                                            <div class="font-mono text-[10px] text-slate-500 mt-0.5">SKU: PRD-R6GGPZWI &middot; <span class="text-[#2563EB]">Men's Collection</span></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2 py-0.5 rounded bg-[#EFF6FF] text-[#2563EB]">SIMPLE</span></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;750.00</div><div class="text-[10px] text-slate-400 line-through">&#8377;640.00</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">Active</span></td>
-                                        <td class="py-3.5 px-4 text-right font-mono text-[11px] text-slate-500">Edit &middot; Clone</td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-
-                    <!-- Panel 3: Customer Directory & Lifecycle -->
-                    <div data-admin-panel="customers" class="hidden p-6 sm:p-8 space-y-5">
-                        <div class="flex flex-wrap items-center justify-between gap-3">
-                            <div>
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-[#0F172A]">Customer Directory &amp; Access Control</h3>
-                                <p class="text-xs text-slate-500 mt-0.5">Track lifetime spend, order history, and account status with instant profile drill-down.</p>
-                            </div>
-                            <span class="font-mono text-[11px] text-[#2563EB] font-semibold">RBAC + Audit Ready</span>
-                        </div>
-
-                        <div class="overflow-x-auto rounded-2xl border border-slate-200 bg-white">
-                            <table class="w-full text-left border-collapse min-w-[640px]">
-                                <thead>
-                                    <tr class="border-b border-slate-200 bg-[#F8FAFC] font-mono text-[10px] text-slate-500 uppercase tracking-wider">
-                                        <th class="py-3 px-4">Customer Profile</th>
-                                        <th class="py-3 px-4">Contact Information</th>
-                                        <th class="py-3 px-4">Orders &amp; Spend</th>
-                                        <th class="py-3 px-4">Account Status</th>
-                                        <th class="py-3 px-4 text-right">Action</th>
-                                    </tr>
-                                </thead>
-                                <tbody class="divide-y divide-slate-100 text-xs">
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4 flex items-center gap-3">
-                                            <span class="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-semibold flex items-center justify-center shrink-0">E</span>
-                                            <div><div class="font-semibold text-[#0F172A]">Emily Davis</div><div class="font-mono text-[10px] text-slate-500">ID: #4</div></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[11px] text-slate-700">emily.davis@example.com<div class="text-[10px] text-slate-400">+15550192837</div></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">&bull; ACTIVE ACCOUNT</span></td>
-                                        <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-mono text-[10px]">View Profile</span></td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4 flex items-center gap-3">
-                                            <span class="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-semibold flex items-center justify-center shrink-0">M</span>
-                                            <div><div class="font-semibold text-[#0F172A]">Michael Brown</div><div class="font-mono text-[10px] text-slate-500">ID: #3</div></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[11px] text-slate-700">michael.b@example.com<div class="text-[10px] text-slate-400">+15550192836</div></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-rose-50 border border-rose-200 text-rose-700">&bull; SUSPENDED</span></td>
-                                        <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-mono text-[10px]">View Profile</span></td>
-                                    </tr>
-                                    <tr class="hover:bg-slate-50">
-                                        <td class="py-3.5 px-4 flex items-center gap-3">
-                                            <span class="w-8 h-8 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-semibold flex items-center justify-center shrink-0">S</span>
-                                            <div><div class="font-semibold text-[#0F172A]">Sarah Jenkins</div><div class="font-mono text-[10px] text-slate-500">ID: #2</div></div>
-                                        </td>
-                                        <td class="py-3.5 px-4 font-mono text-[11px] text-slate-700">sarah.j@example.com<div class="text-[10px] text-slate-400">+15550192835</div></td>
-                                        <td class="py-3.5 px-4 font-mono"><div class="text-[#0F172A] font-semibold">&#8377;249.99</div><div class="text-[10px] text-slate-500">1 order placed</div></td>
-                                        <td class="py-3.5 px-4 font-mono text-[10px]"><span class="px-2.5 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700">&bull; ACTIVE ACCOUNT</span></td>
-                                        <td class="py-3.5 px-4 text-right"><span class="px-3 py-1.5 rounded-lg bg-[#EFF6FF] border border-blue-200 text-[#2563EB] font-mono text-[10px]">View Profile</span></td>
-                                    </tr>
-                                </tbody>
-                            </table>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- 6. INDUSTRIES WE SERVE (Left-to-Right Travelling Editorial Still Showcase) -->
+<!-- 5. INDUSTRIES WE SERVE (Left-to-Right Travelling Editorial Still Showcase) -->
 <section id="industries" class="bg-[#F8FAFC] border-y border-slate-200 py-16 md:py-24 overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 md:px-8 space-y-10">
         <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
@@ -682,57 +405,119 @@
     </div>
 </section>
 
-<!-- 7. TECHNOLOGIES & STACK MATRIX (High-Contrast Deep Navy Band + Tactile Spring Pills) -->
-<section id="technologies" class="relative bg-[#0F172A] text-white py-18 md:py-24 px-4 md:px-8 overflow-hidden">
+<!-- 6. TECHNOLOGIES & STACK MATRIX (High-Contrast Deep Navy Band + Expanded Architecture Cards) -->
+<section id="technologies" class="relative bg-[#0F172A] text-white py-24 md:py-32 px-4 md:px-8 overflow-hidden">
     <div aria-hidden="true" class="absolute inset-0 opacity-20 pointer-events-none" style="background-image:radial-gradient(#334155 1px, transparent 1px); background-size:28px 28px;"></div>
-    <div class="relative z-10 max-w-7xl mx-auto space-y-12">
-        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-white">
+    <div class="relative z-10 max-w-7xl mx-auto space-y-16">
+        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-4">
+            <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-white">
                 Modern Technologies Behind Every Build
             </h2>
-            <p class="text-slate-300 text-base leading-relaxed">
-                Proven frameworks, databases, and cloud infrastructure engineered for speed, maintainability, and scale.
+            <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+                Proven frameworks, high-throughput databases, security hardening, and cloud infrastructure engineered for speed, maintainability, and long-term scale.
             </p>
         </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div data-reveal-item class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-4">
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Frontend</h3>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-200">
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">React &amp; Next.js</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Tailwind v4</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">TypeScript</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Vite &amp; GSAP</span>
+        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Frontend &amp; Interactive UI</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Responsive interfaces, fluid motion choreography, and accessible component systems tuned for sub-second Core Web Vitals.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">React &amp; Next.js</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Tailwind CSS v4</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">TypeScript</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Vite &amp; GSAP</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Blade Templates</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Alpine.js</span>
                 </div>
             </div>
 
-            <div data-reveal-item class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-4">
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Backend</h3>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-200">
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Laravel 10 / 11</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">PHP 8.2+</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Node.js</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Python / FastAPI</span>
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Backend &amp; API Engineering</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Modular server-side architectures, clean REST and GraphQL contracts, and async job queues built for high-concurrency workloads.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Laravel 10 / 11</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">PHP 8.2+</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Node.js</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Python / FastAPI</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">REST &amp; GraphQL</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Queue Workers</span>
                 </div>
             </div>
 
-            <div data-reveal-item class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-4">
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Data &amp; CMS</h3>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-200">
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">MySQL 8</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">PostgreSQL</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Redis Cache</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Shopify / Woo</span>
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Databases &amp; Commerce</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Relational schemas, low-latency caching layers, full-text search, and headless commerce engines ready for rapid catalog growth.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">MySQL 8</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">PostgreSQL</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Redis Cache</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Elasticsearch</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Shopify Headless</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">WooCommerce</span>
                 </div>
             </div>
 
-            <div data-reveal-item class="rounded-2xl border border-slate-800 bg-slate-900/80 p-6 space-y-4">
-                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg text-white">Cloud &amp; AI</h3>
-                <div class="flex flex-wrap gap-2 font-mono text-[11px] text-slate-200">
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">AWS &amp; Cloudflare</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Docker &amp; CI/CD</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">OpenAI API</span>
-                    <span class="spring-chip px-2.5 py-1 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Stripe / Razorpay</span>
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Cloud, DevOps &amp; Edge</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Containerized deployments, global edge caching, automated CI/CD pipelines, and zero-downtime release orchestration.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">AWS EC2 / S3</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Cloudflare CDN</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Docker</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">GitHub Actions</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Nginx / Octane</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Zero-Downtime CI</span>
+                </div>
+            </div>
+
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Security &amp; Governance</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Role-based access control, encrypted sessions, strict rate limiting, and audit-ready permission boundaries across every endpoint.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Role-Based Access</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">OAuth 2.0 / Sanctum</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">CSRF &amp; Rate Limits</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Audit Logging</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Encrypted Backups</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">SSL / WAF</span>
+                </div>
+            </div>
+
+            <div data-reveal-item class="rounded-3xl border border-slate-800 bg-slate-900/85 p-8 sm:p-9 space-y-5 flex flex-col justify-between">
+                <div class="space-y-2.5">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">Payments &amp; AI Automation</h3>
+                    <p class="text-sm text-slate-400 leading-relaxed">
+                        Seamless checkout gateways, automated CRM sync, webhook pipelines, and practical AI workflows wired directly into operations.
+                    </p>
+                </div>
+                <div class="flex flex-wrap gap-2.5 font-mono text-xs text-slate-200 pt-2">
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Stripe Billing</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Razorpay &amp; UPI</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">OpenAI API</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Webhooks &amp; Sync</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">CRM Integrations</span>
+                    <span class="spring-chip px-3 py-1.5 rounded-lg bg-slate-800/90 border border-slate-700 hover:border-[#3B82F6]">Custom Telemetry</span>
                 </div>
             </div>
         </div>
@@ -792,123 +577,99 @@
     </div>
 </section>
 
-<!-- 9. DARK OBSIDIAN MOVING LINES SHOWCASE (Replaces Solid Blue Banner) -->
-<section id="moving-lines" class="relative bg-[#070A12] text-white border-y border-slate-800/80 py-14 md:py-20 overflow-hidden">
+<!-- 8. DARK OBSIDIAN MOVING LINE TICKER (Single Compact Line) -->
+<section id="moving-lines" class="relative bg-[#070A12] text-white border-y border-slate-800/80 py-5 md:py-7 overflow-hidden">
     <!-- Horizontal Laser Stream Tracks -->
-    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col justify-between py-6 opacity-80">
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 flex flex-col justify-between py-1.5 opacity-80">
         <div class="relative w-full h-px bg-slate-800/70 overflow-hidden"><div class="moving-line-beam"></div></div>
-        <div class="relative w-full h-px bg-slate-800/50 overflow-hidden"><div class="moving-line-beam-rev" style="animation-delay:-1.8s"></div></div>
-        <div class="relative w-full h-px bg-slate-800/50 overflow-hidden"><div class="moving-line-beam" style="animation-delay:-3.1s"></div></div>
         <div class="relative w-full h-px bg-slate-800/70 overflow-hidden"><div class="moving-line-beam-rev" style="animation-delay:-0.9s"></div></div>
     </div>
 
-    <div class="relative z-10 space-y-6 md:space-y-8">
-        <!-- Moving Line 1 (Left -> Right) -->
-        <div class="overflow-hidden">
-            <div class="marquee-ltr-track gap-12 items-center font-[family-name:var(--font-display)] font-extrabold text-3xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-white">
-                @for($l = 0; $l < 2; $l++)
-                    <div class="flex items-center gap-12 shrink-0 pr-12" @if($l === 1) aria-hidden="true" @endif>
-                        <span>CUSTOM WEB ENGINEERING</span>
-                        <span class="w-3 h-3 rounded-full bg-[#2563EB]"></span>
-                        <span class="outline-display-text">SUB-400MS PERFORMANCE</span>
-                        <span class="w-3 h-3 rounded-full bg-[#38BDF8]"></span>
-                        <span>100% CODE OWNERSHIP</span>
-                        <span class="w-3 h-3 rounded-full bg-[#2563EB]"></span>
-                    </div>
-                @endfor
-            </div>
-        </div>
-
-        <!-- Moving Line 2 (Right -> Left, Mixed Serif Italic Contrast) -->
-        <div class="overflow-hidden">
-            <div class="marquee-rtl-track gap-12 items-center text-3xl sm:text-5xl lg:text-6xl tracking-[-0.02em] text-slate-300">
-                @for($l = 0; $l < 2; $l++)
-                    <div class="flex items-center gap-12 shrink-0 pr-12" @if($l === 1) aria-hidden="true" @endif>
-                        <span class="font-serif italic text-[#60A5FA]">Conversion Storefronts</span>
-                        <span class="font-mono text-sm text-slate-600">//</span>
-                        <span class="font-[family-name:var(--font-display)] font-bold text-white">Role-Gated Admin Systems</span>
-                        <span class="font-mono text-sm text-slate-600">//</span>
-                        <span class="font-serif italic text-slate-200">Scalable Laravel APIs</span>
-                        <span class="font-mono text-sm text-slate-600">//</span>
-                    </div>
-                @endfor
-            </div>
-        </div>
-
-        <!-- Moving Line 3 (Left -> Right) -->
-        <div class="overflow-hidden">
-            <div class="marquee-ltr-track gap-10 items-center font-mono text-xs sm:text-sm uppercase tracking-[0.24em] text-slate-400" style="animation-duration: 28s;">
-                @for($l = 0; $l < 2; $l++)
-                    <div class="flex items-center gap-10 shrink-0 pr-10" @if($l === 1) aria-hidden="true" @endif>
-                        <span>24h Scope Response</span><span class="text-[#2563EB]">&bull;</span>
-                        <span>Zero Lock-In Git Handoff</span><span class="text-[#2563EB]">&bull;</span>
-                        <span>Audited Core Web Vitals</span><span class="text-[#2563EB]">&bull;</span>
-                        <span>Built to Scale</span><span class="text-[#2563EB]">&bull;</span>
-                    </div>
-                @endfor
-            </div>
+    <div class="relative z-10 overflow-hidden">
+        <div class="marquee-ltr-track gap-12 items-center font-[family-name:var(--font-display)] font-extrabold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.03em] text-white">
+            @for($l = 0; $l < 2; $l++)
+                <div class="flex items-center gap-12 shrink-0 pr-12" @if($l === 1) aria-hidden="true" @endif>
+                    <span>CUSTOM WEB ENGINEERING</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                    <span class="outline-display-text">SUB-400MS PERFORMANCE</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+                    <span>100% CODE OWNERSHIP</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#2563EB]"></span>
+                    <span class="font-serif italic font-normal text-[#60A5FA]">Scalable Laravel APIs</span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-[#38BDF8]"></span>
+                </div>
+            @endfor
         </div>
     </div>
 </section>
 
-<!-- 10. TESTIMONIALS (Soft Slate Canvas + Dark Centerpiece Card Contrast) -->
-<section id="testimonials" class="bg-[#F8FAFC] border-b border-slate-200 py-16 md:py-24 px-4 md:px-8">
-    <div class="max-w-7xl mx-auto space-y-12">
-        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-3">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-5xl tracking-[-0.03em] text-[#0F172A]">
+<!-- 9. TESTIMONIALS (Soft Slate Canvas + Expanded Cards) -->
+<section id="testimonials" class="bg-[#F8FAFC] border-b border-slate-200 py-24 md:py-32 px-4 md:px-8">
+    <div class="max-w-7xl mx-auto space-y-16">
+        <div data-reveal="up" class="max-w-3xl mx-auto text-center space-y-4">
+            <h2 class="font-[family-name:var(--font-display)] font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
                 Trusted by Teams Who <span class="font-serif italic font-normal text-[#2563EB]">Ship Fast</span>
             </h2>
-            <p class="text-[#475569] text-base leading-relaxed">
-                Measurable results from founders and product leads we have partnered with.
+            <p class="text-[#475569] text-base sm:text-lg leading-relaxed">
+                Measurable business outcomes from founders, engineering leaders, and growth teams we have partnered with.
             </p>
         </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <div data-reveal-item class="clean-card glass-spotlight rounded-2xl p-7 flex flex-col justify-between space-y-6">
-                <div class="space-y-3">
-                    <span class="spring-chip inline-block px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-[11px] font-semibold text-[#2563EB]">3.2x Lead Volume</span>
-                    <p class="text-sm text-[#334155] leading-relaxed">
-                        &ldquo;Info IGA rebuilt our marketing site and enquiry pipeline in under three weeks. Load times dropped below 400ms and inbound demo requests tripled.&rdquo;
+        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-3 gap-7">
+            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px]">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">3.2x Lead Volume</span>
+                        <span class="font-mono text-[11px] text-slate-400">Marketing &amp; Pipeline</span>
+                    </div>
+                    <p class="text-base sm:text-lg text-[#334155] leading-relaxed">
+                        &ldquo;Info IGA rebuilt our marketing site and enquiry pipeline in under three weeks. Load times dropped below 400ms and inbound demo requests tripled without touching our ad spend.&rdquo;
                     </p>
                 </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">MV</span>
+                <div class="pt-6 border-t border-slate-100 flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-full bg-[#0F172A] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">MV</span>
                     <div>
-                        <div class="text-sm font-bold text-[#0F172A]">Marcus Vance</div>
-                        <div class="font-mono text-[11px] text-slate-500">Founder, PulseFin</div>
+                        <div class="text-base font-bold text-[#0F172A]">Marcus Vance</div>
+                        <div class="font-mono text-xs text-slate-500">Founder, PulseFin</div>
                     </div>
                 </div>
             </div>
 
             <!-- Dark Obsidian Centerpiece Card for Tonal Variety -->
-            <div data-reveal-item class="rounded-2xl bg-[#0F172A] border border-slate-800 shadow-xl shadow-slate-900/15 p-7 flex flex-col justify-between space-y-6 text-white">
-                <div class="space-y-3">
-                    <span class="spring-chip inline-block px-2.5 py-1 rounded-full bg-[#2563EB]/25 border border-[#3B82F6]/40 font-mono text-[11px] font-semibold text-[#93C5FD]">4.8% Checkout Rate</span>
-                    <p class="text-sm text-slate-200 leading-relaxed">
-                        &ldquo;Replacing our sluggish multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Zero bloat and rock-solid uptime.&rdquo;
+            <div data-reveal-item class="rounded-3xl bg-[#0F172A] border border-slate-800 shadow-2xl shadow-slate-900/15 p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px] text-white">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#2563EB]/25 border border-[#3B82F6]/40 font-mono text-xs font-semibold text-[#93C5FD]">4.8% Checkout Rate</span>
+                        <span class="font-mono text-[11px] text-slate-400">E-Commerce Architecture</span>
+                    </div>
+                    <p class="text-base sm:text-lg text-slate-200 leading-relaxed">
+                        &ldquo;Replacing our sluggish multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Zero bloat, clean code handoff, and rock-solid uptime during peak traffic.&rdquo;
                     </p>
                 </div>
-                <div class="pt-4 border-t border-slate-800 flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-full bg-[#2563EB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">ER</span>
+                <div class="pt-6 border-t border-slate-800 flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-full bg-[#2563EB] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">ER</span>
                     <div>
-                        <div class="text-sm font-bold text-white">Elena Rostova</div>
-                        <div class="font-mono text-[11px] text-slate-400">Head of Growth, Veloce</div>
+                        <div class="text-base font-bold text-white">Elena Rostova</div>
+                        <div class="font-mono text-xs text-slate-400">Head of Growth, Veloce</div>
                     </div>
                 </div>
             </div>
 
-            <div data-reveal-item class="clean-card glass-spotlight rounded-2xl p-7 flex flex-col justify-between space-y-6">
-                <div class="space-y-3">
-                    <span class="spring-chip inline-block px-2.5 py-1 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-[11px] font-semibold text-[#2563EB]">-64% Manual Ops</span>
-                    <p class="text-sm text-[#334155] leading-relaxed">
-                        &ldquo;Their engineering team delivered clean Laravel APIs, full code ownership, and an admin console our non-technical team actually loves using.&rdquo;
+            <div data-reveal-item class="clean-card glass-spotlight rounded-3xl p-9 sm:p-11 flex flex-col justify-between space-y-8 min-h-[340px]">
+                <div class="space-y-4">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="spring-chip inline-block px-3.5 py-1.5 rounded-full bg-[#EFF6FF] border border-blue-100 font-mono text-xs font-semibold text-[#2563EB]">-64% Manual Ops</span>
+                        <span class="font-mono text-[11px] text-slate-400">Laravel &amp; Operations</span>
+                    </div>
+                    <p class="text-base sm:text-lg text-[#334155] leading-relaxed">
+                        &ldquo;Their engineering team delivered clean Laravel APIs, full Git repository ownership, and an operations console our non-technical staff actually enjoys using every day.&rdquo;
                     </p>
                 </div>
-                <div class="pt-4 border-t border-slate-100 flex items-center gap-3">
-                    <span class="w-9 h-9 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">PN</span>
+                <div class="pt-6 border-t border-slate-100 flex items-center gap-4">
+                    <span class="w-12 h-12 rounded-full bg-[#0F172A] text-white font-mono text-sm font-bold flex items-center justify-center shrink-0">PN</span>
                     <div>
-                        <div class="text-sm font-bold text-[#0F172A]">Priya Nair</div>
-                        <div class="font-mono text-[11px] text-slate-500">VP of Operations</div>
+                        <div class="text-base font-bold text-[#0F172A]">Priya Nair</div>
+                        <div class="font-mono text-xs text-slate-500">VP of Operations</div>
                     </div>
                 </div>
             </div>
