@@ -65,16 +65,42 @@
 
 @section('content')
 
-<!-- 1. CENTERED HERO SECTION (Option 1A: Dot-Matrix + Soft Cobalt Glow + Continuous Side Rails) -->
+<!-- 1. CENTERED HERO SECTION (Dot-Matrix + Whisper-Quiet Side Code + Twin Neon Edge Glows) -->
 <section id="hero-section" class="relative bg-white overflow-hidden px-4 md:px-8">
     <div class="section-rail py-16 md:py-24 px-4 sm:px-8 lg:px-12 relative">
-        <!-- Corner Crosshair Markers (Option 3A) -->
+        <!-- Corner Crosshair Markers -->
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
 
-        <!-- Masked Dot-Matrix & Subtle Centered Cobalt Glow -->
-        <div aria-hidden="true" class="hero-dot-matrix absolute inset-0 pointer-events-none"></div>
-        <div aria-hidden="true" class="absolute top-4 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-[#DBEAFE]/45 blur-[100px] pointer-events-none"></div>
+        <!-- Vertical Neon Light Traces Sliding Along Side Rails -->
+        <div aria-hidden="true" class="hidden sm:block hero-rail-trace-left"></div>
+        <div aria-hidden="true" class="hidden sm:block hero-rail-trace-right"></div>
+
+        <!-- Masked Dot-Matrix, Soft Neon Edge Halos & Whisper-Quiet Flank Code -->
+        <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
+            <div class="hero-dot-matrix absolute inset-0"></div>
+            <div class="hero-neon-halo absolute -left-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#38BDF8]/18 blur-[95px]"></div>
+            <div class="hero-neon-halo absolute -right-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#2563EB]/16 blur-[95px]" style="animation-delay:-3.7s"></div>
+            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-[520px] h-[250px] rounded-full bg-[#DBEAFE]/40 blur-[100px]"></div>
+
+            <div class="hidden xl:block hero-code-flank absolute left-6 top-1/2 w-[225px] select-none">
+                <pre class="font-mono text-[11px] leading-6 text-slate-400/55 overflow-hidden"><span class="text-[#2563EB]/55">Route::middleware</span>(['auth'])
+  -&gt;prefix('api/v1')
+  -&gt;group(function () {
+    <span class="text-sky-500/55">Route::post</span>('/orders');
+    <span class="text-sky-500/55">Route::get</span>('/metrics');
+  });</pre>
+            </div>
+
+            <div class="hidden xl:block hero-code-flank hero-code-flank-right absolute right-6 top-1/2 w-[225px] text-right select-none">
+                <pre class="font-mono text-[11px] leading-6 text-slate-400/55 overflow-hidden"><span class="text-[#2563EB]/55">export async</span> function init(
+  root: HTMLElement
+): Promise&lt;void&gt; {
+  const data = await sync();
+  <span class="text-sky-500/55">hydrateView</span>(root, data);
+}</pre>
+            </div>
+        </div>
 
         <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
             <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">

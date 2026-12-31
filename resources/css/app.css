@@ -134,6 +134,81 @@
   mask-image: radial-gradient(ellipse 72% 66% at 50% 42%, #000 28%, transparent 94%);
 }
 
+/* Whisper-quiet Hero Flank Code & Twin Neon Edge Glows */
+@keyframes hero-neon-breathe {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hero-rail-trace {
+  0% {
+    transform: translateY(-90px);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(520px);
+    opacity: 0;
+  }
+}
+
+@keyframes hero-code-drift {
+  0%, 100% {
+    transform: translateY(-50%);
+  }
+  50% {
+    transform: translateY(calc(-50% - 6px));
+  }
+}
+
+.hero-neon-halo {
+  animation: hero-neon-breathe 7.5s ease-in-out infinite;
+}
+
+.hero-rail-trace-left,
+.hero-rail-trace-right {
+  position: absolute;
+  top: 0;
+  width: 2px;
+  height: 84px;
+  border-radius: 9999px;
+  background: linear-gradient(180deg, transparent 0%, #2563EB 45%, #38BDF8 72%, transparent 100%);
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.55);
+  pointer-events: none;
+  z-index: 25;
+  animation: hero-rail-trace 5.6s linear infinite;
+}
+
+.hero-rail-trace-left {
+  left: -1px;
+}
+
+.hero-rail-trace-right {
+  right: -1px;
+  animation-delay: -2.8s;
+}
+
+.hero-code-flank {
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0%, #000 22%, #000 78%, transparent 100%);
+  animation: hero-code-drift 8s ease-in-out infinite;
+}
+
+.hero-code-flank-right {
+  animation-delay: -4s;
+}
+
 /* Attio-Style Continuous Architectural Rails & Crosshairs (Option 3A) */
 .section-rail {
   max-width: 80rem; /* max-w-7xl */
