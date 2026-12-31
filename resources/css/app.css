@@ -126,14 +126,39 @@
   transform: translate(3px, -3px);
 }
 
-/* Subtle Masked Engineering Grid for Hero */
-.hero-blueprint-grid {
-  background-image:
-    linear-gradient(to right, rgba(148, 163, 184, 0.20) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(148, 163, 184, 0.20) 1px, transparent 1px);
-  background-size: 48px 48px;
-  -webkit-mask-image: radial-gradient(ellipse 76% 68% at 35% 42%, #000 32%, transparent 96%);
-  mask-image: radial-gradient(ellipse 76% 68% at 35% 42%, #000 32%, transparent 96%);
+/* Masked Dot-Matrix Background for Centered Hero (Option 1A) */
+.hero-dot-matrix {
+  background-image: radial-gradient(rgba(148, 163, 184, 0.42) 1px, transparent 1px);
+  background-size: 24px 24px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 66% at 50% 42%, #000 28%, transparent 94%);
+  mask-image: radial-gradient(ellipse 72% 66% at 50% 42%, #000 28%, transparent 94%);
+}
+
+/* Attio-Style Continuous Architectural Rails & Crosshairs (Option 3A) */
+.section-rail {
+  max-width: 80rem; /* max-w-7xl */
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  border-left: 1px solid rgba(226, 232, 240, 0.85);
+  border-right: 1px solid rgba(226, 232, 240, 0.85);
+}
+
+.section-rail-dark {
+  max-width: 80rem;
+  margin-left: auto;
+  margin-right: auto;
+  position: relative;
+  border-left: 1px solid rgba(30, 41, 59, 0.95);
+  border-right: 1px solid rgba(30, 41, 59, 0.95);
+}
+
+@media (max-width: 639px) {
+  .section-rail,
+  .section-rail-dark {
+    border-left: 0;
+    border-right: 0;
+  }
 }
 
 /* Masked vertical button text slide on hover */
