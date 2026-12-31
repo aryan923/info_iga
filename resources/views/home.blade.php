@@ -65,40 +65,61 @@
 
 @section('content')
 
-<!-- 1. CENTERED HERO SECTION (Dot-Matrix + Whisper-Quiet Side Code + Twin Neon Edge Glows) -->
+<!-- 1. CENTERED HERO SECTION (Option 2: Architectural Brackets + Syntax Tokens + Soft Backlit Neon Aura) -->
 <section id="hero-section" class="relative bg-white overflow-hidden px-4 md:px-8">
     <div class="section-rail py-16 md:py-24 px-4 sm:px-8 lg:px-12 relative">
         <!-- Corner Crosshair Markers -->
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
 
-        <!-- Vertical Neon Light Traces Sliding Along Side Rails -->
-        <div aria-hidden="true" class="hidden sm:block hero-rail-trace-left"></div>
-        <div aria-hidden="true" class="hidden sm:block hero-rail-trace-right"></div>
-
-        <!-- Masked Dot-Matrix, Soft Neon Edge Halos & Whisper-Quiet Flank Code -->
+        <!-- Masked Dot-Matrix, Soft Backlit Neon Aura & Side Brackets -->
         <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="hero-dot-matrix absolute inset-0"></div>
-            <div class="hero-neon-halo absolute -left-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#38BDF8]/18 blur-[95px]"></div>
-            <div class="hero-neon-halo absolute -right-24 top-1/2 -translate-y-1/2 w-[320px] h-[320px] rounded-full bg-[#2563EB]/16 blur-[95px]" style="animation-delay:-3.7s"></div>
-            <div class="absolute top-4 left-1/2 -translate-x-1/2 w-[520px] h-[250px] rounded-full bg-[#DBEAFE]/40 blur-[100px]"></div>
+            <div class="hero-neon-aura absolute top-6 left-1/2 w-[620px] h-[290px] rounded-full bg-gradient-to-tr from-[#38BDF8]/18 via-[#2563EB]/14 to-[#6366F1]/16 blur-[105px]"></div>
 
-            <div class="hidden xl:block hero-code-flank absolute left-6 top-1/2 w-[225px] select-none">
-                <pre class="font-mono text-[11px] leading-6 text-slate-400/55 overflow-hidden"><span class="text-[#2563EB]/55">Route::middleware</span>(['auth'])
-  -&gt;prefix('api/v1')
-  -&gt;group(function () {
-    <span class="text-sky-500/55">Route::post</span>('/orders');
-    <span class="text-sky-500/55">Route::get</span>('/metrics');
-  });</pre>
+            <!-- Left Bracket { } Architectural Stroke & Syntax Chips -->
+            <div class="hidden xl:flex flex-col hero-bracket-flank absolute left-6 top-1/2 items-start gap-3 select-none">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute inset-1 rounded-full bg-[#2563EB]/20 blur-2xl"></div>
+                    <svg class="relative w-20 h-28" viewBox="0 0 96 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bracket-left-grad" x1="0" y1="0" x2="96" y2="144" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.45"/>
+                                <stop offset="50%" stop-color="#2563EB" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M38 18C26 18 22 24 22 36v22c0 8-6 14-12 14 6 0 12 6 12 14v22c0 12 4 18 16 18" stroke="url(#bracket-left-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M58 18c12 0 16 6 16 18v22c0 8 6 14 12 14-6 0-12 6-12 14v22c0 12-4 18-16 18" stroke="url(#bracket-left-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-slate-200/90 shadow-xs font-mono text-[10px] text-slate-500">GET /api/orders</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-blue-200/80 shadow-xs font-mono text-[10px] text-[#2563EB]">200 OK</span>
+                </div>
             </div>
 
-            <div class="hidden xl:block hero-code-flank hero-code-flank-right absolute right-6 top-1/2 w-[225px] text-right select-none">
-                <pre class="font-mono text-[11px] leading-6 text-slate-400/55 overflow-hidden"><span class="text-[#2563EB]/55">export async</span> function init(
-  root: HTMLElement
-): Promise&lt;void&gt; {
-  const data = await sync();
-  <span class="text-sky-500/55">hydrateView</span>(root, data);
-}</pre>
+            <!-- Right Bracket < /> Architectural Stroke & Deploy Chips -->
+            <div class="hidden xl:flex flex-col hero-bracket-flank hero-bracket-flank-right absolute right-6 top-1/2 items-end gap-3 select-none">
+                <div class="relative flex items-center justify-center">
+                    <div class="absolute inset-1 rounded-full bg-[#38BDF8]/22 blur-2xl"></div>
+                    <svg class="relative w-24 h-28" viewBox="0 0 112 144" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <linearGradient id="bracket-right-grad" x1="0" y1="0" x2="112" y2="144" gradientUnits="userSpaceOnUse">
+                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
+                                <stop offset="50%" stop-color="#2563EB" stop-opacity="0.7"/>
+                                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.45"/>
+                            </linearGradient>
+                        </defs>
+                        <path d="M34 44L12 72l22 28" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M64 34L48 110" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round"/>
+                        <path d="M78 44l22 28-22 28" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <div class="flex flex-wrap justify-end gap-1.5">
+                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-slate-200/90 shadow-xs font-mono text-[10px] text-slate-500">build: verified</span>
+                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-sky-200/90 shadow-xs font-mono text-[10px] text-[#2563EB]">deploy: live</span>
+                </div>
             </div>
         </div>
 
