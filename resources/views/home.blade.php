@@ -65,60 +65,58 @@
 
 @section('content')
 
-<!-- 1. CENTERED HERO SECTION (Option 2: Architectural Brackets + Syntax Tokens + Soft Backlit Neon Aura) -->
+<!-- 1. CENTERED HERO SECTION (Option C: Frosted Editor Wireframes + Dual-Tone Neon Edge Aura) -->
 <section id="hero-section" class="relative bg-white overflow-hidden px-4 md:px-8">
     <div class="section-rail py-16 md:py-24 px-4 sm:px-8 lg:px-12 relative">
         <!-- Corner Crosshair Markers -->
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
         <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
 
-        <!-- Masked Dot-Matrix, Soft Backlit Neon Aura & Side Brackets -->
+        <!-- Masked Dot-Matrix, Dual-Tone Neon Edge Aura & Slanted Frosted Wireframes -->
         <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
             <div class="hero-dot-matrix absolute inset-0"></div>
-            <div class="hero-neon-aura absolute top-6 left-1/2 w-[620px] h-[290px] rounded-full bg-gradient-to-tr from-[#38BDF8]/18 via-[#2563EB]/14 to-[#6366F1]/16 blur-[105px]"></div>
+            <div class="hero-neon-edge absolute -left-20 top-1/2 -translate-y-1/2 w-[310px] h-[310px] rounded-full bg-[#2563EB]/16 blur-[95px]"></div>
+            <div class="hero-neon-edge absolute -right-20 top-1/2 -translate-y-1/2 w-[310px] h-[310px] rounded-full bg-[#06B6D4]/16 blur-[95px]" style="animation-delay:-3.7s"></div>
+            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[500px] h-[240px] rounded-full bg-[#DBEAFE]/35 blur-[100px]"></div>
 
-            <!-- Left Bracket { } Architectural Stroke & Syntax Chips -->
-            <div class="hidden xl:flex flex-col hero-bracket-flank absolute left-6 top-1/2 items-start gap-3 select-none">
-                <div class="relative flex items-center justify-center">
-                    <div class="absolute inset-1 rounded-full bg-[#2563EB]/20 blur-2xl"></div>
-                    <svg class="relative w-20 h-28" viewBox="0 0 96 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="bracket-left-grad" x1="0" y1="0" x2="96" y2="144" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.45"/>
-                                <stop offset="50%" stop-color="#2563EB" stop-opacity="0.7"/>
-                                <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.45"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M38 18C26 18 22 24 22 36v22c0 8-6 14-12 14 6 0 12 6 12 14v22c0 12 4 18 16 18" stroke="url(#bracket-left-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M58 18c12 0 16 6 16 18v22c0 8 6 14 12 14-6 0-12 6-12 14v22c0 12-4 18-16 18" stroke="url(#bracket-left-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <div class="flex flex-wrap gap-1.5">
-                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-slate-200/90 shadow-xs font-mono text-[10px] text-slate-500">GET /api/orders</span>
-                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-blue-200/80 shadow-xs font-mono text-[10px] text-[#2563EB]">200 OK</span>
+            <!-- Left Frosted Editor Wireframe (Route / API Tree) -->
+            <div class="hidden xl:block hero-wireframe-left absolute left-4 top-1/2 w-[235px] select-none">
+                <div class="rounded-xl bg-white/85 backdrop-blur-sm border border-blue-200/80 shadow-[0_14px_34px_-12px_rgba(37,99,235,0.28)] overflow-hidden">
+                    <div class="flex items-center justify-between px-3 py-2 border-b border-slate-100 bg-slate-50/70">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        </div>
+                        <span class="font-mono text-[9px] text-slate-400">routes/web.php</span>
+                    </div>
+                    <div class="p-3.5 space-y-2 font-mono text-[10px] text-slate-500">
+                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/</span></div>
+                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/solutions</span></div>
+                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/case-studies</span></div>
+                        <div class="flex items-center gap-2"><span class="text-sky-600">POST</span><span>/enquiries</span></div>
+                        <div class="pt-1 border-t border-slate-100 text-[9px] text-slate-400">middleware: auth, rate-limit</div>
+                    </div>
                 </div>
             </div>
 
-            <!-- Right Bracket < /> Architectural Stroke & Deploy Chips -->
-            <div class="hidden xl:flex flex-col hero-bracket-flank hero-bracket-flank-right absolute right-6 top-1/2 items-end gap-3 select-none">
-                <div class="relative flex items-center justify-center">
-                    <div class="absolute inset-1 rounded-full bg-[#38BDF8]/22 blur-2xl"></div>
-                    <svg class="relative w-24 h-28" viewBox="0 0 112 144" fill="none" xmlns="http://www.w3.org/2000/svg">
-                        <defs>
-                            <linearGradient id="bracket-right-grad" x1="0" y1="0" x2="112" y2="144" gradientUnits="userSpaceOnUse">
-                                <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.45"/>
-                                <stop offset="50%" stop-color="#2563EB" stop-opacity="0.7"/>
-                                <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.45"/>
-                            </linearGradient>
-                        </defs>
-                        <path d="M34 44L12 72l22 28" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                        <path d="M64 34L48 110" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round"/>
-                        <path d="M78 44l22 28-22 28" stroke="url(#bracket-right-grad)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
-                    </svg>
-                </div>
-                <div class="flex flex-wrap justify-end gap-1.5">
-                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-slate-200/90 shadow-xs font-mono text-[10px] text-slate-500">build: verified</span>
-                    <span class="px-2.5 py-1 rounded-md bg-white/90 border border-sky-200/90 shadow-xs font-mono text-[10px] text-[#2563EB]">deploy: live</span>
+            <!-- Right Frosted Editor Wireframe (Component / UI Layout) -->
+            <div class="hidden xl:block hero-wireframe-right absolute right-4 top-1/2 w-[235px] select-none">
+                <div class="rounded-xl bg-white/85 backdrop-blur-sm border border-cyan-200/85 shadow-[0_14px_34px_-12px_rgba(6,182,212,0.28)] overflow-hidden">
+                    <div class="flex items-center justify-between px-3 py-2 border-b border-slate-100 bg-slate-50/70">
+                        <span class="font-mono text-[9px] text-slate-400">AppLayout.blade.php</span>
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2 h-2 rounded-full bg-cyan-400/70"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        </div>
+                    </div>
+                    <div class="p-3.5 space-y-2 font-mono text-[10px] text-slate-500">
+                        <div>&lt;<span class="text-cyan-600">Navbar</span> sticky /&gt;</div>
+                        <div class="pl-2">&lt;<span class="text-[#2563EB]">Hero</span> align="center" /&gt;</div>
+                        <div class="pl-2">&lt;<span class="text-[#2563EB]">Showreel</span> loop /&gt;</div>
+                        <div class="pl-2">&lt;<span class="text-[#2563EB]">CaseStudies</span> /&gt;</div>
+                        <div class="pt-1 border-t border-slate-100 text-[9px] text-slate-400">status: compiled &bull; ready</div>
+                    </div>
                 </div>
             </div>
         </div>
