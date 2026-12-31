@@ -40,39 +40,20 @@ function initSmoothScroll() {
 function initScrollReveals() {
     if (prefersReducedMotion()) return;
 
-    const heroWords = document.querySelectorAll('[data-hero-word]');
     const heroItems = document.querySelectorAll('[data-reveal="hero"]');
-    if (heroWords.length || heroItems.length) {
-        const tl = gsap.timeline();
-        if (heroWords.length) {
-            tl.fromTo(
-                heroWords,
-                { yPercent: 115, opacity: 0 },
-                {
-                    yPercent: 0,
-                    opacity: 1,
-                    duration: 0.62,
-                    stagger: 0.045,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                }
-            );
-        }
-        if (heroItems.length) {
-            tl.fromTo(
-                heroItems,
-                { y: 18, opacity: 0 },
-                {
-                    y: 0,
-                    opacity: 1,
-                    duration: 0.58,
-                    stagger: 0.09,
-                    ease: 'power3.out',
-                    clearProps: 'transform,opacity',
-                },
-                heroWords.length ? '-=0.32' : 0
-            );
-        }
+    if (heroItems.length) {
+        gsap.fromTo(
+            heroItems,
+            { y: 18, opacity: 0 },
+            {
+                y: 0,
+                opacity: 1,
+                duration: 0.62,
+                stagger: 0.08,
+                ease: 'power3.out',
+                clearProps: 'transform,opacity',
+            }
+        );
     }
 
     const observeReveal = (elements, onEnter) => {
@@ -290,12 +271,13 @@ function initHeroBlueprintSpotlight() {
 function initHeroTypewriter() {
     const el = document.getElementById('hero-typed-word');
     const wrap = document.getElementById('hero-typed-wrap');
-    if (!el || prefersReducedMotion()) return;
+    if (!el || el.dataset.typedInit === '1') return;
+    el.dataset.typedInit = '1';
 
     const words = ['perform', 'convert', 'scale', 'stand out'];
     let wordIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
+    let charIdx = words[0].length;
+    let deleting = true;
 
     const setComplete = (done) => {
         if (wrap) wrap.classList.toggle('is-word-complete', done);
@@ -310,9 +292,9 @@ function initHeroTypewriter() {
                 if (charIdx === current.length) {
                     setComplete(true);
                     deleting = true;
-                    setTimeout(tick, 1900);
+                    setTimeout(tick, 1800);
                 } else {
-                    setTimeout(tick, 68);
+                    setTimeout(tick, 70);
                 }
             }
         } else {
@@ -320,7 +302,7 @@ function initHeroTypewriter() {
             if (charIdx > 0) {
                 charIdx -= 1;
                 el.textContent = charIdx === 0 ? '\u200B' : current.slice(0, charIdx);
-                setTimeout(tick, 38);
+                setTimeout(tick, 42);
             } else {
                 deleting = false;
                 wordIdx = (wordIdx + 1) % words.length;
@@ -329,9 +311,8 @@ function initHeroTypewriter() {
         }
     };
 
-    // Start typing immediately after the headline words reveal cleanly
-    el.textContent = '\u200B';
-    setTimeout(tick, 420);
+    setComplete(true);
+    setTimeout(tick, 950);
 }
 
 function initNicheShowreel() {
@@ -671,7 +652,7 @@ window.selectService = (serviceName) => {
     }
 };
 
-document.addEventListener('DOMContentLoaded', () => {
+const bootSiteMotion = () => {
     initHeroBlueprintSpotlight();
     initHeroTypewriter();
     initServicesSplitShowcase();
@@ -684,4 +665,10 @@ document.addEventListener('DOMContentLoaded', () => {
     initMobileNavbar();
     initStickyNavbarState();
     initContactPackagePreselect();
-});
+};
+
+if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', bootSiteMotion);
+} else {
+    bootSiteMotion();
+}

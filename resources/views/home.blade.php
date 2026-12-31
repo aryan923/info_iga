@@ -81,10 +81,9 @@
         <div aria-hidden="true" id="hero-blueprint-glow" class="hero-blueprint-glow absolute inset-0 pointer-events-none"></div>
         <div aria-hidden="true" id="hero-cursor-wash" class="hero-cursor-wash absolute inset-0 pointer-events-none"></div>
 
-        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-            <h1 class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.08] tracking-[-0.035em] text-[#0F172A]">
-                <span class="inline-block overflow-hidden align-bottom py-0.5"><span data-hero-word class="inline-block">Websites and web apps built to</span></span>
-                <span id="hero-typed-wrap" class="hero-typed-wrap text-[#2563EB]"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span><span class="hero-typed-underline" aria-hidden="true"></span></span>
+        <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
+            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[3.65rem] leading-[1.1] tracking-[-0.035em] text-[#0F172A]">
+                Websites and web apps <span class="sm:whitespace-nowrap">built to <span id="hero-typed-wrap" class="hero-typed-wrap text-[#2563EB]"><span id="hero-typed-word">perform</span><span class="hero-caret" aria-hidden="true"></span>.<span class="hero-typed-underline" aria-hidden="true"></span></span></span>
             </h1>
 
             <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">

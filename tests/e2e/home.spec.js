@@ -6,6 +6,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await page.goto('/', { waitUntil: 'load' });
     await expect(page.locator('h1')).toBeVisible();
     await expect(page.locator('body')).toHaveText(/Websites and web apps built/i);
+    await expect(page.locator('#hero-typed-word')).not.toHaveText('perform', { timeout: 4000 });
   });
 
   test('navigate to about page', async ({ page }) => {
