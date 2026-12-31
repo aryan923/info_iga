@@ -23,59 +23,41 @@ function initSmoothScroll() {
     });
     gsap.ticker.lagSmoothing(0);
 
-    // Smooth anchor navigation
     document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
         anchor.addEventListener('click', (e) => {
             const targetId = anchor.getAttribute('href');
             if (!targetId || targetId === '#') return;
-            if (targetId === '#work' && window.innerWidth >= 768 && document.getElementById('work-pin-stage')) return;
             const targetEl = document.querySelector(targetId);
             if (!targetEl) return;
             e.preventDefault();
-            lenis.scrollTo(targetEl, { offset: -96 });
+            lenis.scrollTo(targetEl, { offset: -80 });
         });
     });
 
     return lenis;
 }
 
-function initGlassSpotlights() {
-    const cards = document.querySelectorAll('.glass-spotlight');
-    if (!cards.length) return;
-
-    cards.forEach((card) => {
-        card.addEventListener('pointermove', (e) => {
-            const rect = card.getBoundingClientRect();
-            const x = ((e.clientX - rect.left) / rect.width) * 100;
-            const y = ((e.clientY - rect.top) / rect.height) * 100;
-            card.style.setProperty('--mouse-x', `${x.toFixed(2)}%`);
-            card.style.setProperty('--mouse-y', `${y.toFixed(2)}%`);
-        });
-    });
-}
-
 function initScrollReveals() {
-    // Hero above-the-fold stagger (always runs cleanly)
+    if (prefersReducedMotion()) return;
+
     const heroItems = document.querySelectorAll('[data-reveal="hero"]');
     if (heroItems.length) {
         gsap.fromTo(
             heroItems,
-            { y: 20, opacity: 0 },
+            { y: 18, opacity: 0 },
             {
                 y: 0,
                 opacity: 1,
-                duration: 0.7,
-                stagger: 0.08,
+                duration: 0.65,
+                stagger: 0.07,
                 ease: 'power3.out',
                 clearProps: 'transform,opacity',
             }
         );
     }
 
-    // Rock-solid IntersectionObserver reveals (never gets stuck at opacity: 0)
     const observeReveal = (elements, onEnter) => {
-        if (!elements.length) return;
-        if (!('IntersectionObserver' in window)) return;
+        if (!elements.length || !('IntersectionObserver' in window)) return;
         const io = new IntersectionObserver(
             (entries) => {
                 entries.forEach((entry) => {
@@ -89,7 +71,7 @@ function initScrollReveals() {
         elements.forEach((el) => {
             const rect = el.getBoundingClientRect();
             if (rect.top < window.innerHeight * 0.92) return;
-            gsap.set(el, { opacity: 0, y: 24 });
+            gsap.set(el, { opacity: 0, y: 20 });
             io.observe(el);
         });
     };
@@ -98,7 +80,7 @@ function initScrollReveals() {
         gsap.to(el, {
             y: 0,
             opacity: 1,
-            duration: 0.62,
+            duration: 0.58,
             ease: 'power3.out',
             clearProps: 'transform,opacity',
         });
@@ -115,8 +97,8 @@ function initScrollReveals() {
                     gsap.to(items, {
                         y: 0,
                         opacity: 1,
-                        duration: 0.55,
-                        stagger: 0.08,
+                        duration: 0.5,
+                        stagger: 0.07,
                         ease: 'power3.out',
                         clearProps: 'transform,opacity',
                     });
@@ -129,7 +111,7 @@ function initScrollReveals() {
             if (rect.top < window.innerHeight * 0.92) return;
             const items = container.querySelectorAll('[data-reveal-item]');
             if (!items.length) return;
-            gsap.set(items, { opacity: 0, y: 24 });
+            gsap.set(items, { opacity: 0, y: 20 });
             ioStagger.observe(container);
         });
     }
@@ -137,57 +119,24 @@ function initScrollReveals() {
     observeReveal(document.querySelectorAll('[data-reveal="media"]'), (el) => {
         gsap.fromTo(
             el,
-            { clipPath: 'inset(0 0 12% 0)', opacity: 0.35, y: 24 },
+            { opacity: 0.35, y: 20 },
             {
-                clipPath: 'inset(0 0 0% 0)',
                 opacity: 1,
                 y: 0,
-                duration: 0.72,
+                duration: 0.65,
                 ease: 'power3.out',
-                clearProps: 'clipPath,transform,opacity',
+                clearProps: 'transform,opacity',
             }
         );
     });
 
-    // Scroll-linked subtle horizontal drift on Industries showcase
-    const indRail = document.getElementById('industries-scroll-rail');
-    if (indRail) {
-        gsap.fromTo(
-            indRail,
-            { x: -32 },
-            {
-                x: 32,
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: indRail,
-                    start: 'top bottom',
-                    end: 'bottom top',
-                    scrub: 0.6,
-                },
-            }
-        );
-    }
-
-    if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(() => ScrollTrigger.refresh());
-    }
-    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
-    if ('ResizeObserver' in window) {
-        let rafId = null;
-        new ResizeObserver(() => {
-            if (rafId) cancelAnimationFrame(rafId);
-            rafId = requestAnimationFrame(() => ScrollTrigger.refresh());
-        }).observe(document.body);
-    }
-
-    // Lusion-style subtle column drift on Featured Work
     if (window.innerWidth >= 768) {
         document.querySelectorAll('[data-parallax-col]').forEach((col) => {
             gsap.fromTo(
                 col,
-                { y: 36 },
+                { y: 24 },
                 {
-                    y: -12,
+                    y: -10,
                     ease: 'none',
                     scrollTrigger: {
                         trigger: col,
@@ -200,13 +149,12 @@ function initScrollReveals() {
         });
     }
 
-    // Case Study animated metric bars
     document.querySelectorAll('[data-bar-grow]').forEach((bar) => {
         const axis = bar.dataset.barGrow === 'height' ? 'scaleY' : 'scaleX';
         gsap.from(bar, {
             [axis]: 0,
             transformOrigin: axis === 'scaleY' ? 'bottom center' : 'left center',
-            duration: 0.9,
+            duration: 0.85,
             ease: 'power3.out',
             scrollTrigger: {
                 trigger: bar,
@@ -216,420 +164,98 @@ function initScrollReveals() {
         });
     });
 
-    // About vertical timeline scrub line
-    const timelineLine = document.querySelector('[data-timeline-progress]');
-    if (timelineLine) {
-        gsap.fromTo(
-            timelineLine,
-            { scaleY: 0 },
-            {
-                scaleY: 1,
-                transformOrigin: 'top center',
-                ease: 'none',
-                scrollTrigger: {
-                    trigger: timelineLine.parentElement,
-                    start: 'top 75%',
-                    end: 'bottom 70%',
-                    scrub: 0.5,
-                },
+    if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => ScrollTrigger.refresh());
+    }
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
+}
+
+function initServicesSplitShowcase() {
+    const items = Array.from(document.querySelectorAll('[data-service-item]'));
+    const medias = Array.from(document.querySelectorAll('[data-service-media]'));
+    if (!items.length || !medias.length) return;
+
+    const activate = (idx) => {
+        items.forEach((item, i) => {
+            const active = i === idx;
+            item.dataset.active = active ? 'true' : 'false';
+            item.classList.toggle('border-[#2563EB]', active);
+            item.classList.toggle('border-transparent', !active);
+
+            const title = item.querySelector('h3');
+            const desc = item.querySelector('p');
+            const arrow = item.querySelector('.service-row-arrow');
+            const actions = item.querySelector('[data-service-actions]');
+
+            if (title) {
+                title.classList.toggle('text-[#0F172A]', active);
+                title.classList.toggle('text-slate-600', !active);
             }
-        );
-    }
-}
-
-function initProjectCursorPill() {
-    const pill = document.getElementById('project-cursor-pill');
-    const cards = document.querySelectorAll('.project-card');
-    if (!pill || !cards.length || !window.matchMedia('(pointer: fine)').matches) return;
-
-    const moveX = gsap.quickTo(pill, 'x', { duration: 0.25, ease: 'power3.out' });
-    const moveY = gsap.quickTo(pill, 'y', { duration: 0.25, ease: 'power3.out' });
-
-    cards.forEach((card) => {
-        card.addEventListener('pointerenter', () => {
-            const label = card.dataset.cursorLabel || 'VIEW CASE';
-            const labelEl = pill.querySelector('span');
-            if (labelEl) labelEl.textContent = label;
-            pill.classList.remove('opacity-0', 'scale-90');
-            pill.classList.add('opacity-100', 'scale-100');
+            if (desc) {
+                desc.classList.toggle('text-[#475569]', active);
+                desc.classList.toggle('text-slate-500', !active);
+            }
+            if (arrow) {
+                arrow.classList.toggle('text-[#2563EB]', active);
+                arrow.classList.toggle('text-slate-400', !active);
+            }
+            if (actions) actions.classList.toggle('hidden', !active);
         });
 
-        card.addEventListener('pointermove', (e) => {
-            moveX(e.clientX + 16);
-            moveY(e.clientY - 18);
+        medias.forEach((img, i) => {
+            const active = i === idx;
+            img.classList.toggle('opacity-100', active);
+            img.classList.toggle('scale-100', active);
+            img.classList.toggle('opacity-0', !active);
+            img.classList.toggle('scale-105', !active);
         });
-
-        card.addEventListener('pointerleave', () => {
-            pill.classList.add('opacity-0', 'scale-90');
-            pill.classList.remove('opacity-100', 'scale-100');
-        });
-    });
-}
-
-function initInteractiveTabsAndFilters() {
-    // Bento Code/Telemetry Tabs
-    const bentoTabs = document.querySelectorAll('[data-bento-tab]');
-    const bentoPanels = document.querySelectorAll('[data-bento-panel]');
-    if (bentoTabs.length && bentoPanels.length) {
-        bentoTabs.forEach((tab) => {
-            tab.addEventListener('click', () => {
-                const target = tab.dataset.bentoTab;
-                bentoTabs.forEach((t) => {
-                    t.classList.remove('bg-white/10', 'text-white', 'border-white/20');
-                    t.classList.add('text-slate-400', 'border-transparent');
-                });
-                tab.classList.add('bg-white/10', 'text-white', 'border-white/20');
-                tab.classList.remove('text-slate-400', 'border-transparent');
-
-                bentoPanels.forEach((panel) => {
-                    panel.classList.toggle('hidden', panel.dataset.bentoPanel !== target);
-                });
-            });
-        });
-    }
-
-    // Filter pills (Blog & Case Studies)
-    const filterButtons = document.querySelectorAll('[data-filter-btn]');
-    const filterItems = document.querySelectorAll('[data-filter-item]');
-    if (filterButtons.length && filterItems.length) {
-        filterButtons.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const cat = btn.dataset.filterBtn;
-                filterButtons.forEach((b) => {
-                    b.classList.remove('bg-white', 'text-black', 'border-white');
-                    b.classList.add('bg-white/[0.03]', 'text-slate-300', 'border-white/10');
-                });
-                btn.classList.add('bg-white', 'text-black', 'border-white');
-                btn.classList.remove('bg-white/[0.03]', 'text-slate-300', 'border-white/10');
-
-                filterItems.forEach((item) => {
-                    const tags = (item.dataset.filterTags || '').split(',');
-                    const match = cat === 'all' || tags.includes(cat);
-                    item.classList.toggle('hidden', !match);
-                });
-            });
-        });
-    }
-
-    // Solutions Pricing mode toggle (One-Time Build vs Managed Retainer)
-    const pricingToggles = document.querySelectorAll('[data-pricing-mode]');
-    const priceValues = document.querySelectorAll('[data-price-build]');
-    if (pricingToggles.length && priceValues.length) {
-        pricingToggles.forEach((btn) => {
-            btn.addEventListener('click', () => {
-                const mode = btn.dataset.pricingMode;
-                pricingToggles.forEach((b) => {
-                    b.classList.remove('bg-white/10', 'text-white', 'shadow-sm');
-                    b.classList.add('text-slate-400');
-                });
-                btn.classList.add('bg-white/10', 'text-white', 'shadow-sm');
-                btn.classList.remove('text-slate-400');
-
-                priceValues.forEach((el) => {
-                    const priceEl = el.querySelector('[data-price-amount]');
-                    const unitEl = el.querySelector('[data-price-unit]');
-                    if (mode === 'retainer') {
-                        if (priceEl) priceEl.textContent = el.dataset.priceRetainer || '';
-                        if (unitEl) unitEl.textContent = el.dataset.unitRetainer || '/ month';
-                    } else {
-                        if (priceEl) priceEl.textContent = el.dataset.priceBuild || '';
-                        if (unitEl) unitEl.textContent = el.dataset.unitBuild || 'one-time build';
-                    }
-                });
-            });
-        });
-    }
-}
-
-function initMobileNavbar() {
-    const toggle = document.getElementById('mobile-nav-toggle');
-    const drawer = document.getElementById('mobile-nav-drawer');
-    if (!toggle || !drawer) return;
-
-    toggle.addEventListener('click', () => {
-        const isHidden = drawer.classList.contains('hidden');
-        drawer.classList.toggle('hidden', !isHidden);
-        toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
-    });
-}
-
-function initStickyNavbarState() {
-    const nav = document.getElementById('main-navbar');
-    if (!nav) return;
-
-    const onScroll = () => {
-        if (window.scrollY > 24) {
-            nav.classList.add('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
-            nav.classList.remove('border-slate-200/90', 'bg-white/95');
-        } else {
-            nav.classList.remove('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
-            nav.classList.add('border-slate-200/90', 'bg-white/95');
-        }
     };
 
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
-}
-
-function initContactPackagePreselect() {
-    const params = new URLSearchParams(window.location.search);
-    const pkg = params.get('package');
-    const select = document.getElementById('pipeline');
-    if (!pkg || !select) return;
-
-    const map = {
-        infographic: 'frontend',
-        ecommerce: 'backend',
-        custom: 'fullstack',
-    };
-    if (map[pkg]) {
-        select.value = map[pkg];
-    }
-}
-
-function initHorizonLightFlow() {
-    const wrap = document.getElementById('horizon-flow-wrap');
-    if (!wrap) return;
-
-    const sections = wrap.querySelectorAll('.horizon-section');
-
-    if (prefersReducedMotion()) {
-        sections.forEach((sec) => sec.classList.add('is-horizon-lit'));
-        return;
-    }
-
-    // Activate volumetric blue section blooms & illuminated glass card rims as scroll enters each section
-    sections.forEach((sec) => {
-        ScrollTrigger.create({
-            trigger: sec,
-            start: 'top 78%',
-            onEnter: () => sec.classList.add('is-horizon-lit'),
-            onLeaveBack: () => sec.classList.remove('is-horizon-lit'),
+    items.forEach((item, i) => {
+        item.addEventListener('click', (e) => {
+            if (e.target.closest('a, button')) return;
+            activate(i);
         });
+        item.addEventListener('mouseenter', () => activate(i));
     });
 }
 
-function initFaqAccordion() {
-    const toggles = document.querySelectorAll('[data-faq-toggle]');
-    if (!toggles.length) return;
-
-    toggles.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const item = btn.closest('.faq-item');
-            const panel = item?.querySelector('[data-faq-panel]');
-            const icon = btn.querySelector('[data-faq-icon]');
-            if (!panel) return;
-
-            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
-
-            // Collapse all others for clean single-open rhythm
-            toggles.forEach((other) => {
-                const otherItem = other.closest('.faq-item');
-                const otherPanel = otherItem?.querySelector('[data-faq-panel]');
-                const otherIcon = other.querySelector('[data-faq-icon]');
-                other.setAttribute('aria-expanded', 'false');
-                if (otherPanel) otherPanel.classList.add('hidden');
-                if (otherIcon) {
-                    otherIcon.classList.remove('rotate-45', 'text-sky-300');
-                    otherIcon.classList.add('text-slate-400');
-                }
-            });
-
-            if (!isExpanded) {
-                btn.setAttribute('aria-expanded', 'true');
-                panel.classList.remove('hidden');
-                if (icon) {
-                    icon.classList.add('rotate-45', 'text-sky-300');
-                    icon.classList.remove('text-slate-400');
-                }
-            }
-        });
-    });
-}
-
-function initScopeEstimator() {
-    const section = document.getElementById('scope-estimator');
+function initIndustriesTabs() {
+    const section = document.getElementById('industries');
     if (!section) return;
 
-    const typeBtns = section.querySelectorAll('[data-scope-type]');
-    const motionBtns = section.querySelectorAll('[data-scope-motion]');
-    const addonBtns = section.querySelectorAll('[data-scope-addon]');
-    const timelineOut = document.getElementById('scope-timeline-output');
-    const listOut = document.getElementById('scope-deliverables-output') || document.getElementById('scope-deliverables-list');
-    const applyBtn = document.getElementById('apply-scope-btn') || document.getElementById('scope-apply-btn');
-
-    let selectedType = { label: 'Brand & Marketing', weeks: 2, service: 'Website Development' };
-    let selectedMotion = { label: 'Interactive UI', weeks: 1 };
-    const selectedAddons = new Map([['Technical SEO', 0.5]]);
-
-    const activeBtnClasses = ['border-[#2563EB]', 'bg-[#2563EB]', 'text-white'];
-    const inactiveBtnClasses = ['border-slate-200', 'bg-slate-50', 'text-slate-700'];
-
-    const setGroupState = (buttons, activeBtn) => {
-        buttons.forEach((b) => {
-            const isActive = b === activeBtn;
-            b.dataset.active = isActive ? 'true' : 'false';
-            b.classList.remove(...(isActive ? inactiveBtnClasses : activeBtnClasses));
-            b.classList.add(...(isActive ? activeBtnClasses : inactiveBtnClasses));
-        });
-    };
-
-    // Initialize default active flags cleanly
-    if (typeBtns[0]) setGroupState(typeBtns, typeBtns[0]);
-    if (motionBtns[1]) setGroupState(motionBtns, motionBtns[1]);
-    addonBtns.forEach((b) => {
-        b.dataset.active = selectedAddons.has(b.dataset.scopeAddon) ? 'true' : 'false';
-    });
-
-    const render = () => {
-        let addonWeeks = 0;
-        selectedAddons.forEach((w) => { addonWeeks += w; });
-        const minWeeks = Math.max(2, Math.round(selectedType.weeks + selectedMotion.weeks + addonWeeks));
-        const maxWeeks = minWeeks + 1;
-
-        if (timelineOut) {
-            timelineOut.textContent = `${minWeeks}–${maxWeeks} Weeks`;
-        }
-
-        if (listOut) {
-            const items = [
-                `${selectedType.label} Tailwind v4 + Laravel architecture`,
-                `${selectedMotion.label} components & transitions`,
-                ...Array.from(selectedAddons.keys()),
-            ];
-            listOut.innerHTML = items
-                .map((txt) => `<li class="flex items-center gap-2"><span class="text-[#2563EB] font-bold">&#10003;</span><span>${txt}</span></li>`)
-                .join('');
-        }
-    };
-
-    typeBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            setGroupState(typeBtns, btn);
-            selectedType = {
-                label: btn.textContent.trim(),
-                weeks: parseFloat(btn.dataset.weeks || '2'),
-                service: btn.dataset.service || 'Website Development',
-            };
-            render();
-        });
-    });
-
-    motionBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            setGroupState(motionBtns, btn);
-            selectedMotion = {
-                label: btn.textContent.trim(),
-                weeks: parseFloat(btn.dataset.extraWeeks || '0'),
-            };
-            render();
-        });
-    });
-
-    addonBtns.forEach((btn) => {
-        btn.addEventListener('click', () => {
-            const name = btn.dataset.scopeAddon;
-            const w = parseFloat(btn.dataset.addonWeeks || '0.5');
-            if (selectedAddons.has(name)) {
-                selectedAddons.delete(name);
-                btn.dataset.active = 'false';
-                btn.classList.remove(...activeBtnClasses);
-                btn.classList.add(...inactiveBtnClasses);
-                btn.textContent = `+ ${name}`;
-            } else {
-                selectedAddons.set(name, w);
-                btn.dataset.active = 'true';
-                btn.classList.add(...activeBtnClasses);
-                btn.classList.remove(...inactiveBtnClasses);
-                btn.innerHTML = `&#10003; ${name}`;
-            }
-            render();
-        });
-    });
-
-    if (applyBtn) {
-        applyBtn.addEventListener('click', () => {
-            const select = document.getElementById('service_select');
-            const message = document.getElementById('message');
-            const enquiry = document.getElementById('quick-enquiry');
-            if (select) select.value = selectedType.service;
-            if (message) {
-                const addons = selectedAddons.size ? Array.from(selectedAddons.keys()).join(', ') : 'Core setup';
-                const tl = timelineOut ? timelineOut.textContent.trim() : '';
-                message.value = `Hi, I'm interested in a ${selectedType.label} build (${selectedMotion.label}, modules: ${addons}). Estimated timeline: ${tl}. Please share a quote and roadmap.`;
-            }
-            if (enquiry) enquiry.scrollIntoView({ behavior: 'smooth' });
-        });
-    }
-
-    render();
-}
-
-function initAdminShowcaseTabs() {
-    const section = document.getElementById('admin-showcase');
-    if (!section) return;
-
-    const tabs = section.querySelectorAll('[data-admin-tab]');
-    const panels = section.querySelectorAll('[data-admin-panel]');
-    const viewport = document.getElementById('admin-scale-viewport');
-    const canvas = document.getElementById('admin-scale-canvas');
+    const tabs = Array.from(section.querySelectorAll('[data-industry-tab]'));
+    const panels = Array.from(section.querySelectorAll('[data-industry-panel]'));
     if (!tabs.length || !panels.length) return;
-
-    const updateAdminScale = () => {
-        if (!viewport || !canvas) return;
-        if (window.innerWidth >= 768) {
-            canvas.style.transform = '';
-            viewport.style.height = '';
-            return;
-        }
-        const availW = viewport.clientWidth;
-        const baseW = 820;
-        const scale = Math.min(1, availW / baseW);
-        canvas.style.transform = `scale(${scale})`;
-        viewport.style.height = `${Math.ceil(canvas.offsetHeight * scale)}px`;
-    };
 
     tabs.forEach((btn) => {
         btn.addEventListener('click', () => {
-            const target = btn.dataset.adminTab;
+            const target = btn.dataset.industryTab;
             tabs.forEach((t) => {
                 const active = t === btn;
                 t.dataset.active = active ? 'true' : 'false';
-                t.classList.toggle('border-[#2563EB]', active);
-                t.classList.toggle('bg-[#2563EB]', active);
-                t.classList.toggle('text-white', active);
-                t.classList.toggle('border-slate-200', !active);
-                t.classList.toggle('bg-slate-100', !active);
-                t.classList.toggle('text-slate-600', !active);
+                t.setAttribute('aria-selected', active ? 'true' : 'false');
             });
-
             panels.forEach((panel) => {
-                panel.classList.toggle('hidden', panel.dataset.adminPanel !== target);
+                panel.classList.toggle('hidden', panel.dataset.industryPanel !== target);
             });
-
-            updateAdminScale();
             ScrollTrigger.refresh();
         });
     });
-
-    window.addEventListener('resize', updateAdminScale, { passive: true });
-    updateAdminScale();
 }
 
 function initNicheShowreel() {
     const video = document.getElementById('showreel-video');
     const frame = document.getElementById('showreel-frame');
-    const cursor = document.getElementById('showreel-cursor');
     const dialog = document.getElementById('showreel-dialog');
     const dialogVideo = document.getElementById('showreel-dialog-video');
     const closeBtn = document.getElementById('showreel-dialog-close');
     if (!video || !frame) return;
 
-    // Gentle Baunfire-style scroll-driven scale-in for cinema presence
     if (!prefersReducedMotion()) {
         gsap.fromTo(
             frame,
-            { scale: 0.94 },
+            { scale: 0.96 },
             {
                 scale: 1,
                 ease: 'none',
@@ -646,38 +272,11 @@ function initNicheShowreel() {
         video.pause();
     }
 
-    // Magnetic cursor-following bubble (desktop fine pointers only)
-    if (cursor && window.matchMedia('(pointer: fine)').matches) {
-        if (cursor.parentElement !== document.body) {
-            document.body.appendChild(cursor);
-        }
-        const moveX = gsap.quickTo(cursor, 'x', { duration: 0.18, ease: 'power3.out' });
-        const moveY = gsap.quickTo(cursor, 'y', { duration: 0.18, ease: 'power3.out' });
-
-        frame.addEventListener('pointerenter', () => {
-            cursor.classList.remove('opacity-0', 'scale-75');
-            cursor.classList.add('opacity-100', 'scale-100');
-        });
-        frame.addEventListener('pointermove', (e) => {
-            moveX(e.clientX);
-            moveY(e.clientY);
-        });
-        frame.addEventListener('pointerleave', () => {
-            cursor.classList.add('opacity-0', 'scale-75');
-            cursor.classList.remove('opacity-100', 'scale-100');
-        });
-    }
-
-    // Click to expand into fullscreen lightbox dialog
     const openDialog = () => {
         if (!dialog || typeof dialog.showModal !== 'function') {
             if (video.paused) video.play().catch(() => {});
             else video.pause();
             return;
-        }
-        if (cursor) {
-            cursor.classList.add('opacity-0', 'scale-75');
-            cursor.classList.remove('opacity-100', 'scale-100');
         }
         video.pause();
         dialog.showModal();
@@ -741,7 +340,7 @@ function initProjectModal() {
     const projects = [
         {
             title: 'PulseFin Analytics',
-            tags: 'Web • Data Viz • Laravel • Motion',
+            tags: 'Web • Data Viz • Laravel',
             metric: '+310% Engagement',
             image: '/images/projects/project-fintech.jpg',
             summary: 'Interactive financial analytics platform engineered with sub-second Eloquent caching, live KPI streaming, and high-contrast visual telemetry.',
@@ -749,7 +348,7 @@ function initProjectModal() {
         },
         {
             title: 'Aether Cloud Console',
-            tags: 'Systems • UI/UX • Architecture • API',
+            tags: 'Systems • UI/UX • API',
             metric: '350ms Load Time',
             image: '/images/projects/project-cloud.jpg',
             summary: 'Enterprise multi-region cloud infrastructure console replacing legacy sluggish screens with instant Vite bundling and indexed API queries.',
@@ -757,7 +356,7 @@ function initProjectModal() {
         },
         {
             title: 'Veloce Commerce',
-            tags: 'E-Commerce • Checkout • Speed • SEO',
+            tags: 'E-Commerce • Checkout • SEO',
             metric: '4.8% Checkout Rate',
             image: '/images/projects/project-commerce.jpg',
             summary: 'Conversion-focused D2C storefront featuring a streamlined one-page checkout, Stripe/Razorpay integration, and live inventory controls.',
@@ -819,124 +418,156 @@ function initProjectModal() {
     });
 }
 
-function initWorkColorInfusion() {
-    const work = document.getElementById('work');
-    const glow = document.getElementById('work-infused-glow');
-    if (!work) return;
+function initFaqAccordion() {
+    const toggles = document.querySelectorAll('[data-faq-toggle]');
+    if (!toggles.length) return;
 
-    const setInfused = (active) => {
-        work.classList.toggle('is-dark-infused', active);
-        if (glow) {
-            glow.classList.toggle('opacity-100', active);
-            glow.classList.toggle('opacity-0', !active);
-        }
-    };
+    toggles.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            const item = btn.closest('.faq-item');
+            const panel = item?.querySelector('[data-faq-panel]');
+            const icon = btn.querySelector('[data-faq-icon]');
+            if (!panel) return;
 
-    const checkInView = () => {
-        const rect = work.getBoundingClientRect();
-        const vh = window.innerHeight || 900;
-        const active = rect.top < vh * 0.72 && rect.bottom > vh * 0.25;
-        setInfused(active);
-    };
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
 
-    if ('IntersectionObserver' in window) {
-        const io = new IntersectionObserver(
-            () => checkInView(),
-            { threshold: [0, 0.15, 0.35, 0.6] }
-        );
-        io.observe(work);
-    }
-    window.addEventListener('scroll', checkInView, { passive: true });
-    checkInView();
-}
+            toggles.forEach((other) => {
+                const otherItem = other.closest('.faq-item');
+                const otherPanel = otherItem?.querySelector('[data-faq-panel]');
+                const otherIcon = other.querySelector('[data-faq-icon]');
+                other.setAttribute('aria-expanded', 'false');
+                if (otherPanel) otherPanel.classList.add('hidden');
+                if (otherIcon) {
+                    otherIcon.classList.remove('rotate-45');
+                }
+            });
 
-function initHeroTypewriter() {
-    const el = document.getElementById('hero-typed-word');
-    if (!el) return;
-
-    const words = ['convert', 'scale', 'perform', 'explain'];
-    let wordIdx = 0;
-    let charIdx = words[0].length;
-    let deleting = false;
-
-    const tick = () => {
-        const current = words[wordIdx];
-        if (!deleting) {
-            if (charIdx < current.length) {
-                charIdx += 1;
-                el.textContent = current.slice(0, charIdx);
-                setTimeout(tick, 65);
-            } else {
-                deleting = true;
-                setTimeout(tick, 1800);
+            if (!isExpanded) {
+                btn.setAttribute('aria-expanded', 'true');
+                panel.classList.remove('hidden');
+                if (icon) {
+                    icon.classList.add('rotate-45');
+                }
             }
-        } else {
-            if (charIdx > 0) {
-                charIdx -= 1;
-                el.textContent = charIdx === 0 ? '\u200B' : current.slice(0, charIdx);
-                setTimeout(tick, 38);
-            } else {
-                deleting = false;
-                wordIdx = (wordIdx + 1) % words.length;
-                setTimeout(tick, 180);
-            }
-        }
-    };
-
-    setTimeout(() => {
-        deleting = true;
-        tick();
-    }, 900);
-}
-
-function initServicesSplitShowcase() {
-    const items = Array.from(document.querySelectorAll('[data-service-item]'));
-    const medias = Array.from(document.querySelectorAll('[data-service-media]'));
-    if (!items.length || !medias.length) return;
-
-    const activate = (idx) => {
-        items.forEach((item, i) => {
-            const active = i === idx;
-            item.dataset.active = active ? 'true' : 'false';
-            item.classList.toggle('border-[#2563EB]', active);
-            item.classList.toggle('border-transparent', !active);
-
-            const title = item.querySelector('h3');
-            const desc = item.querySelector('p');
-            const arrow = item.querySelector('.service-row-arrow');
-            const actions = item.querySelector('[data-service-actions]');
-
-            if (title) {
-                title.classList.toggle('text-[#0F172A]', active);
-                title.classList.toggle('text-slate-600', !active);
-            }
-            if (desc) {
-                desc.classList.toggle('text-[#475569]', active);
-                desc.classList.toggle('text-slate-500', !active);
-            }
-            if (arrow) {
-                arrow.classList.toggle('text-[#2563EB]', active);
-                arrow.classList.toggle('text-slate-400', !active);
-            }
-            if (actions) actions.classList.toggle('hidden', !active);
         });
-
-        medias.forEach((img, i) => {
-            const active = i === idx;
-            img.classList.toggle('opacity-100', active);
-            img.classList.toggle('scale-100', active);
-            img.classList.toggle('opacity-0', !active);
-            img.classList.toggle('scale-105', !active);
-        });
-    };
-
-    items.forEach((item, i) => {
-        item.addEventListener('click', (e) => {
-            if (e.target.closest('a, button')) return;
-            activate(i);
-        });
-        item.addEventListener('mouseenter', () => activate(i));
     });
+}
+
+function initInteractiveTabsAndFilters() {
+    const bentoTabs = document.querySelectorAll('[data-bento-tab]');
+    const bentoPanels = document.querySelectorAll('[data-bento-panel]');
+    if (bentoTabs.length && bentoPanels.length) {
+        bentoTabs.forEach((tab) => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.bentoTab;
+                bentoTabs.forEach((t) => {
+                    t.classList.remove('bg-[#2563EB]', 'text-white', 'border-[#2563EB]');
+                    t.classList.add('text-slate-600', 'border-transparent');
+                });
+                tab.classList.add('bg-[#2563EB]', 'text-white', 'border-[#2563EB]');
+                tab.classList.remove('text-slate-600', 'border-transparent');
+                bentoPanels.forEach((panel) => {
+                    panel.classList.toggle('hidden', panel.dataset.bentoPanel !== target);
+                });
+            });
+        });
+    }
+
+    const filterButtons = document.querySelectorAll('[data-filter-btn]');
+    const filterItems = document.querySelectorAll('[data-filter-item]');
+    if (filterButtons.length && filterItems.length) {
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const cat = btn.dataset.filterBtn;
+                filterButtons.forEach((b) => {
+                    b.classList.remove('bg-[#2563EB]', 'text-white', 'border-[#2563EB]');
+                    b.classList.add('bg-white', 'text-slate-600', 'border-slate-200');
+                });
+                btn.classList.add('bg-[#2563EB]', 'text-white', 'border-[#2563EB]');
+                btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-200');
+
+                filterItems.forEach((item) => {
+                    const tags = (item.dataset.filterTags || '').split(',');
+                    const match = cat === 'all' || tags.includes(cat);
+                    item.classList.toggle('hidden', !match);
+                });
+            });
+        });
+    }
+
+    const pricingToggles = document.querySelectorAll('[data-pricing-mode]');
+    const priceValues = document.querySelectorAll('[data-price-build]');
+    if (pricingToggles.length && priceValues.length) {
+        pricingToggles.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const mode = btn.dataset.pricingMode;
+                pricingToggles.forEach((b) => {
+                    b.classList.remove('bg-[#2563EB]', 'text-white', 'shadow-sm');
+                    b.classList.add('text-slate-600');
+                });
+                btn.classList.add('bg-[#2563EB]', 'text-white', 'shadow-sm');
+                btn.classList.remove('text-slate-600');
+
+                priceValues.forEach((el) => {
+                    const priceEl = el.querySelector('[data-price-amount]');
+                    const unitEl = el.querySelector('[data-price-unit]');
+                    if (mode === 'retainer') {
+                        if (priceEl) priceEl.textContent = el.dataset.priceRetainer || '';
+                        if (unitEl) unitEl.textContent = el.dataset.unitRetainer || '/ month';
+                    } else {
+                        if (priceEl) priceEl.textContent = el.dataset.priceBuild || '';
+                        if (unitEl) unitEl.textContent = el.dataset.unitBuild || 'one-time build';
+                    }
+                });
+            });
+        });
+    }
+}
+
+function initMobileNavbar() {
+    const toggle = document.getElementById('mobile-nav-toggle');
+    const drawer = document.getElementById('mobile-nav-drawer');
+    if (!toggle || !drawer) return;
+
+    toggle.addEventListener('click', () => {
+        const isHidden = drawer.classList.contains('hidden');
+        drawer.classList.toggle('hidden', !isHidden);
+        toggle.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+    });
+}
+
+function initStickyNavbarState() {
+    const nav = document.getElementById('main-navbar');
+    if (!nav) return;
+
+    const onScroll = () => {
+        if (window.scrollY > 24) {
+            nav.classList.add('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
+            nav.classList.remove('border-slate-200/90', 'bg-white/95');
+        } else {
+            nav.classList.remove('shadow-sm', 'shadow-slate-900/5', 'border-slate-200', 'bg-white');
+            nav.classList.add('border-slate-200/90', 'bg-white/95');
+        }
+    };
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+}
+
+function initContactPackagePreselect() {
+    const params = new URLSearchParams(window.location.search);
+    const pkg = params.get('package');
+    const select = document.getElementById('pipeline');
+    if (!pkg || !select) return;
+
+    const map = {
+        infographic: 'frontend',
+        ecommerce: 'backend',
+        custom: 'fullstack',
+    };
+    if (map[pkg]) {
+        select.value = map[pkg];
+    }
 }
 
 window.selectService = (serviceName) => {
@@ -951,16 +582,13 @@ window.selectService = (serviceName) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    initHeroTypewriter();
     initServicesSplitShowcase();
-    initWorkColorInfusion();
+    initIndustriesTabs();
     initNicheShowreel();
     initProjectModal();
     initSmoothScroll();
     initScrollReveals();
     initFaqAccordion();
-    initScopeEstimator();
-    initAdminShowcaseTabs();
     initInteractiveTabsAndFilters();
     initMobileNavbar();
     initStickyNavbarState();

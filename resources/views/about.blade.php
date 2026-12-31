@@ -4,28 +4,35 @@
 @section('meta_description', 'Learn how Info IGA engineers sub-400ms Laravel, Tailwind v4, and modern JS web platforms built for speed, security, and measurable conversion.')
 
 @section('content')
-<section class="bg-white py-14 md:py-20 px-4 md:px-8 border-b border-slate-200">
-    <div class="max-w-3xl mx-auto text-center space-y-6">
-        <span data-reveal="hero" class="font-mono text-xs text-[#2563EB] font-semibold uppercase tracking-widest block">About Info IGA</span>
-        <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.03em] text-[#0F172A]">
-            Our Story in Numbers
-        </h1>
-        <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg leading-relaxed">
-            We build high-performance interactive web systems. Instead of vague agency slogans, we prove capability through load speeds, clean architecture, and measurable conversion gains.
-        </p>
+<section class="bg-white py-14 md:py-18 px-4 md:px-8 border-b border-slate-200">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-6 space-y-5">
+            <span data-reveal="hero" class="font-mono text-xs text-[#2563EB] font-semibold uppercase tracking-widest block">About Info IGA</span>
+            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[3.5rem] leading-[1.08] tracking-[-0.03em] text-[#0F172A]">
+                Engineered for clarity, speed, and full ownership.
+            </h1>
+            <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg leading-relaxed">
+                We partner with founders and growing product teams to replace slow, patchwork websites with clean Laravel architectures, responsive interfaces, and maintainable codebases.
+            </p>
+            <div data-reveal="hero" class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
+                <div>
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-[#0F172A]">Sub-400ms</div>
+                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Load Target</div>
+                </div>
+                <div>
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-[#2563EB]">100%</div>
+                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Git Ownership</div>
+                </div>
+                <div>
+                    <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-600">Full-Stack</div>
+                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Laravel + JS</div>
+                </div>
+            </div>
+        </div>
 
-        <div data-reveal="hero" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-slate-200">
-            <div class="clean-card rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-[#0F172A]">Sub-400ms</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Target Response</div>
-            </div>
-            <div class="clean-card rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-[#2563EB]">100%</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Code Ownership</div>
-            </div>
-            <div class="clean-card rounded-2xl p-4">
-                <div class="font-mono text-2xl sm:text-3xl font-bold text-emerald-600">Full-Stack</div>
-                <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Laravel + Modern JS</div>
+        <div data-reveal="media" class="lg:col-span-6">
+            <div class="rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-lg aspect-[16/10]">
+                <img src="/images/studio-team.jpg" alt="Info IGA engineering and product design collaboration" class="w-full h-full object-cover" />
             </div>
         </div>
     </div>

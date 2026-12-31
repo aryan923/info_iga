@@ -38,10 +38,13 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#services')).toContainText('Specialized Digital Capabilities');
     await page.locator('[data-service-item="3"]').click();
     await expect(page.locator('[data-service-item="3"]')).toHaveAttribute('data-active', 'true');
-    await expect(page.locator('#moving-lines')).toContainText('CUSTOM WEB ENGINEERING');
+    await expect(page.locator('#moving-lines')).toHaveCount(0);
+
+    await page.locator('[data-industry-tab="ecommerce"]').click();
+    await expect(page.locator('[data-industry-panel="ecommerce"]')).toBeVisible();
 
     await expect(page.locator('#admin-showcase')).toHaveCount(0);
-    await expect(page.locator('#technologies')).toContainText('Security & Governance');
+    await expect(page.locator('#technologies')).toContainText('Cloud & Security');
 
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
     await expect(page.locator('#scope-estimator')).toHaveCount(0);

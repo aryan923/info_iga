@@ -24,7 +24,7 @@
                     <span>Services</span>
                     <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                 </a>
-                <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-150 z-50">
+                <div class="absolute left-0 top-full pt-2 w-72 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150 z-50">
                     <div class="rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                         <a href="/services/website-development" class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
                             <div class="text-xs font-semibold text-[#0F172A]">Website Development</div>
@@ -60,7 +60,7 @@
                     <span>Industries</span>
                     <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                 </a>
-                <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-150 z-50">
+                <div class="absolute left-0 top-full pt-2 w-60 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150 z-50">
                     <div class="rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                         <a href="/industries/startups" class="block px-3.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-[#2563EB] hover:bg-slate-50">SaaS &amp; Startups</a>
                         <a href="/industries/ecommerce" class="block px-3.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-[#2563EB] hover:bg-slate-50">E-Commerce &amp; Retail</a>
@@ -86,7 +86,7 @@
                     <span>Company</span>
                     <svg class="w-3.5 h-3.5 text-slate-400 group-hover:text-[#2563EB] transition-transform duration-150 group-hover:rotate-180" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" /></svg>
                 </a>
-                <div class="absolute left-0 top-full pt-2 w-56 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 transition-all duration-150 z-50">
+                <div class="absolute left-0 top-full pt-2 w-56 opacity-0 invisible translate-y-1.5 group-hover:opacity-100 group-hover:visible group-hover:translate-y-0 group-focus-within:opacity-100 group-focus-within:visible group-focus-within:translate-y-0 transition-all duration-150 z-50">
                     <div class="rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                         <a href="/about" class="block px-3.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-[#2563EB] hover:bg-slate-50">About Us</a>
                         <a href="/#process" class="block px-3.5 py-2 rounded-xl text-xs font-medium text-slate-700 hover:text-[#2563EB] hover:bg-slate-50">How We Ship</a>
@@ -104,13 +104,10 @@
             @endauth
         </div>
 
-        <!-- Auth Actions & Primary CTA -->
-        <div class="hidden md:flex items-center space-x-5">
+        <!-- Primary CTA & Authenticated Actions -->
+        <div class="hidden md:flex items-center space-x-4">
             @guest
-                <a href="/login" class="text-[13px] font-medium text-slate-600 hover:text-[#0F172A] transition-colors duration-150">
-                    Log in
-                </a>
-                <a href="/contact" class="px-4 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold shadow-sm transition-colors inline-flex items-center gap-1.5">
+                <a href="/contact" class="px-4.5 py-2 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-[13px] font-semibold shadow-sm transition-colors inline-flex items-center gap-1.5">
                     <span>Start a Project</span>
                     <span class="text-blue-200 text-xs">&rarr;</span>
                 </a>
@@ -168,10 +165,9 @@
                 <a href="/admin" class="py-1.5 text-[#2563EB] font-semibold">Dashboard</a>
             @endauth
         </div>
-        <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-3">
+        <div class="pt-3 border-t border-slate-100 flex items-center justify-end gap-3">
             @guest
-                <a href="/login" class="text-sm text-slate-600 hover:text-[#0F172A]">Log in</a>
-                <a href="/contact" class="px-4 py-2 rounded-xl bg-[#2563EB] text-white text-xs font-semibold">Start a Project &rarr;</a>
+                <a href="/contact" class="w-full text-center px-4 py-2.5 rounded-xl bg-[#2563EB] text-white text-xs font-semibold">Start a Project &rarr;</a>
             @else
                 <form action="{{ route('logout') }}" method="POST" class="w-full">
                     @csrf
