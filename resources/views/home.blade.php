@@ -65,104 +65,130 @@
 
 @section('content')
 
-<!-- 1. FULL-BLEED INTERACTIVE CURSOR-ILLUMINATED BLUEPRINT HERO -->
-<section id="hero-section" class="relative w-full bg-white overflow-hidden py-20 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8">
-    <!-- Edge-to-Edge Blueprint Grid + Cursor-Tracking Illuminated Grid + Soft Wash -->
-    <div aria-hidden="true" class="hero-blueprint-base absolute inset-0 pointer-events-none"></div>
-    <div aria-hidden="true" id="hero-blueprint-glow" class="hero-blueprint-glow absolute inset-0 pointer-events-none"></div>
-    <div aria-hidden="true" id="hero-cursor-wash" class="hero-cursor-wash absolute inset-0 pointer-events-none"></div>
-    <div aria-hidden="true" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#DBEAFE]/45 blur-[110px] pointer-events-none"></div>
-
-    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
-        <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
-            Websites and web apps built to <span class="text-[#2563EB] inline-flex items-baseline whitespace-nowrap"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span></span>
-        </h1>
-
-        <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-            We design and build fast business websites, custom web portals, and conversion-focused online stores tailored to how your team works.
-        </p>
-
-        <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 max-w-xs sm:max-w-none mx-auto">
-            <a href="/contact" class="btn-slide px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors text-center">
-                <span class="btn-slide-track">
-                    <span class="btn-slide-primary">Start a Project &rarr;</span>
-                    <span class="btn-slide-clone" aria-hidden="true">Start a Project &rarr;</span>
-                </span>
-            </a>
-            <a href="#work" class="btn-slide px-7 py-3.5 rounded-xl bg-white/95 hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-sm font-semibold transition-colors text-center">
-                <span class="btn-slide-track">
-                    <span class="btn-slide-primary">Explore Case Studies</span>
-                    <span class="btn-slide-clone" aria-hidden="true">Explore Case Studies</span>
-                </span>
-            </a>
-        </div>
-
-        <div data-reveal="hero" class="pt-6 mt-4 border-t border-slate-200/80 max-w-xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
-            <span>Custom Web &amp; SaaS</span>
-            <span class="text-slate-300">&bull;</span>
-            <span>100% Source Code Ownership</span>
-            <span class="text-slate-300">&bull;</span>
-            <span>Dedicated Post-Launch Support</span>
-        </div>
+<!-- 1 + 2. CONTINUOUS OPENING STAGE: ANIMATED SOFT MESH + BLUEPRINT HERO + BROWSER SHOWREEL -->
+<div class="relative w-full overflow-hidden bg-gradient-to-b from-white via-[#F4F8FF] to-white border-b border-slate-200/80">
+    <!-- Continuous Full-Bleed Animated Soft Mesh Waves -->
+    <div aria-hidden="true" class="absolute inset-0 pointer-events-none overflow-hidden">
+        <div class="hero-mesh-orb-1 absolute -top-24 -left-24 w-[62vw] max-w-[820px] h-[520px] rounded-full bg-gradient-to-br from-[#DBEAFE]/75 via-[#E0F2FE]/65 to-transparent blur-[110px]"></div>
+        <div class="hero-mesh-orb-2 absolute top-16 -right-24 w-[58vw] max-w-[780px] h-[500px] rounded-full bg-gradient-to-bl from-[#E0E7FF]/70 via-[#DBEAFE]/55 to-transparent blur-[110px]"></div>
+        <div class="absolute bottom-12 left-1/2 -translate-x-1/2 w-[75vw] max-w-[960px] h-[340px] rounded-full bg-[#E0F2FE]/55 blur-[120px]"></div>
     </div>
-</section>
 
-<!-- 2. INTERACTIVE SHOWREEL (Full-Bleed Cool Stone Canvas) -->
-<section id="showreel" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto">
+    <!-- 1. HERO -->
+    <section id="hero-section" class="relative w-full pt-16 pb-10 md:pt-24 md:pb-14 px-4 sm:px-6 lg:px-8">
+        <!-- Edge-to-Edge Blueprint Grid + Cursor-Tracking Illuminated Grid + Soft Wash -->
+        <div aria-hidden="true" class="hero-blueprint-base absolute inset-0 pointer-events-none"></div>
+        <div aria-hidden="true" id="hero-blueprint-glow" class="hero-blueprint-glow absolute inset-0 pointer-events-none"></div>
+        <div aria-hidden="true" id="hero-cursor-wash" class="hero-cursor-wash absolute inset-0 pointer-events-none"></div>
 
-        <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full rounded-2xl border border-slate-200 bg-[#050814] shadow-xl shadow-slate-900/10 overflow-hidden cursor-pointer">
-            <video
-                id="showreel-video"
-                class="w-full h-full object-cover block pointer-events-none"
-                autoplay
-                loop
-                muted
-                playsinline
-                preload="auto"
-                poster="/images/showreel/showreel-poster.jpg"
-            >
-                <source src="/videos/showreel.webm" type="video/webm">
-            </video>
+        <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
+                Websites and web apps built to <span class="text-[#2563EB] inline-flex items-baseline whitespace-nowrap"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span></span>
+            </h1>
 
-            <div class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-[#0F172A] font-mono text-xs font-semibold tracking-wide shadow-md group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors pointer-events-none">
-                <span>Watch Showreel</span>
-                <span aria-hidden="true">&nearr;</span>
+            <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+                We design and build fast business websites, custom web portals, and conversion-focused online stores tailored to how your team works.
+            </p>
+
+            <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 max-w-xs sm:max-w-none mx-auto">
+                <a href="/contact" class="btn-slide px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors text-center">
+                    <span class="btn-slide-track">
+                        <span class="btn-slide-primary">Start a Project &rarr;</span>
+                        <span class="btn-slide-clone" aria-hidden="true">Start a Project &rarr;</span>
+                    </span>
+                </a>
+                <a href="#work" class="btn-slide px-7 py-3.5 rounded-xl bg-white/95 hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-sm font-semibold transition-colors text-center">
+                    <span class="btn-slide-track">
+                        <span class="btn-slide-primary">Explore Case Studies</span>
+                        <span class="btn-slide-clone" aria-hidden="true">Explore Case Studies</span>
+                    </span>
+                </a>
+            </div>
+
+            <div data-reveal="hero" class="pt-6 mt-4 border-t border-slate-200/75 max-w-xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+                <span>Custom Web &amp; SaaS</span>
+                <span class="text-slate-300">&bull;</span>
+                <span>100% Source Code Ownership</span>
+                <span class="text-slate-300">&bull;</span>
+                <span>Dedicated Post-Launch Support</span>
             </div>
         </div>
+    </section>
 
-        <dialog id="showreel-dialog" class="backdrop:bg-[#050814]/90 backdrop:backdrop-blur-md bg-transparent p-0 m-auto max-w-6xl w-[94vw] rounded-2xl overflow-visible open:flex flex-col gap-3">
-            <div class="flex items-center justify-between px-1 text-white">
-                <div class="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-slate-300">
-                    <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
-                    <span>Info IGA &mdash; Showreel</span>
+    <!-- 2. SEAMLESS BROWSER-FRAMED SHOWREEL STAGE -->
+    <section id="showreel" class="relative z-10 pt-4 pb-16 md:pt-6 md:pb-22 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="rounded-2xl border border-slate-200/90 bg-white/95 backdrop-blur-md shadow-[0_28px_72px_-18px_rgba(15,23,42,0.18)] overflow-hidden">
+                <!-- Clean Browser Top Chrome -->
+                <div class="px-4 sm:px-5 py-3 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between gap-4">
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                        <span class="w-2.5 h-2.5 rounded-full bg-slate-300"></span>
+                    </div>
+                    <div class="px-4 py-1 rounded-md bg-white border border-slate-200/80 text-[11px] font-mono text-slate-500 truncate">
+                        infoiga.com / showcase
+                    </div>
+                    <div class="hidden sm:block text-[11px] font-mono text-slate-400 shrink-0">
+                        Showreel Preview
+                    </div>
                 </div>
-                <button
-                    type="button"
-                    id="showreel-dialog-close"
-                    aria-label="Close showreel modal"
-                    class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition-colors"
-                >
-                    <span>Close</span>
-                    <span aria-hidden="true">&times;</span>
-                </button>
+
+                <!-- Interactive Video Canvas -->
+                <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full bg-[#050814] overflow-hidden cursor-pointer">
+                    <video
+                        id="showreel-video"
+                        class="w-full h-full object-cover block pointer-events-none"
+                        autoplay
+                        loop
+                        muted
+                        playsinline
+                        preload="auto"
+                        poster="/images/showreel/showreel-poster.jpg"
+                    >
+                        <source src="/videos/showreel.webm" type="video/webm">
+                    </video>
+
+                    <div class="absolute bottom-4 right-4 z-10 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/95 backdrop-blur-md border border-slate-200 text-[#0F172A] font-mono text-xs font-semibold tracking-wide shadow-md group-hover:bg-[#2563EB] group-hover:text-white group-hover:border-[#2563EB] transition-colors pointer-events-none">
+                        <span>Watch Showreel</span>
+                        <span aria-hidden="true">&nearr;</span>
+                    </div>
+                </div>
             </div>
-            <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-white/15 shadow-2xl">
-                <video
-                    id="showreel-dialog-video"
-                    class="w-full h-full object-contain block bg-black"
-                    controls
-                    loop
-                    playsinline
-                    preload="metadata"
-                    poster="/images/showreel/showreel-poster.jpg"
-                >
-                    <source src="/videos/showreel.webm" type="video/webm">
-                </video>
-            </div>
-        </dialog>
-    </div>
-</section>
+
+            <dialog id="showreel-dialog" class="backdrop:bg-[#050814]/90 backdrop:backdrop-blur-md bg-transparent p-0 m-auto max-w-6xl w-[94vw] rounded-2xl overflow-visible open:flex flex-col gap-3">
+                <div class="flex items-center justify-between px-1 text-white">
+                    <div class="inline-flex items-center gap-2 font-mono text-xs tracking-widest uppercase text-slate-300">
+                        <span class="w-2 h-2 rounded-full bg-[#2563EB]"></span>
+                        <span>Info IGA &mdash; Showreel</span>
+                    </div>
+                    <button
+                        type="button"
+                        id="showreel-dialog-close"
+                        aria-label="Close showreel modal"
+                        class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-white font-mono text-[11px] font-semibold uppercase tracking-wider cursor-pointer transition-colors"
+                    >
+                        <span>Close</span>
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="aspect-video w-full rounded-xl overflow-hidden bg-black border border-white/15 shadow-2xl">
+                    <video
+                        id="showreel-dialog-video"
+                        class="w-full h-full object-contain block bg-black"
+                        controls
+                        loop
+                        playsinline
+                        preload="metadata"
+                        poster="/images/showreel/showreel-poster.jpg"
+                    >
+                        <source src="/videos/showreel.webm" type="video/webm">
+                    </video>
+                </div>
+            </dialog>
+        </div>
+    </section>
+</div>
 
 <!-- 3. SPECIALIZED DIGITAL CAPABILITIES (5/7 Hairline Selector + Image Stage) -->
 <section id="services" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
@@ -258,9 +284,10 @@
     </div>
 </section>
 
-<!-- 4. FEATURED WORK (Cool Stone Canvas, Evenly Aligned Asymmetric Rows) -->
-<section id="work" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
+<!-- 4. FEATURED WORK (Cool Stone Canvas + Subtle Corner Mesh Wash) -->
+<section id="work" class="relative overflow-hidden bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div aria-hidden="true" class="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#DBEAFE]/45 blur-[120px] pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="max-w-2xl space-y-2 text-left">
@@ -562,9 +589,10 @@
     </div>
 </section>
 
-<!-- 8. TESTIMONIALS (Pure White Canvas — 7/5 Featured Spotlight + Stacked Quotes) -->
-<section id="testimonials" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
+<!-- 8. TESTIMONIALS (Pure White Canvas + Soft Ambient Corner Wash) -->
+<section id="testimonials" class="relative overflow-hidden bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div aria-hidden="true" class="absolute -bottom-24 left-0 w-[420px] h-[420px] rounded-full bg-[#EFF6FF]/75 blur-[110px] pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="max-w-2xl space-y-2 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
