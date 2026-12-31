@@ -65,102 +65,51 @@
 
 @section('content')
 
-<!-- 1. CENTERED HERO SECTION (Option C: Frosted Editor Wireframes + Dual-Tone Neon Edge Aura) -->
-<section id="hero-section" class="relative bg-white overflow-hidden px-4 md:px-8">
-    <div class="section-rail py-16 md:py-24 px-4 sm:px-8 lg:px-12 relative">
-        <!-- Corner Crosshair Markers -->
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<!-- 1. FULL-BLEED INTERACTIVE CURSOR-ILLUMINATED BLUEPRINT HERO -->
+<section id="hero-section" class="relative w-full bg-white overflow-hidden py-20 md:py-28 lg:py-32 px-4 sm:px-6 lg:px-8">
+    <!-- Edge-to-Edge Blueprint Grid + Cursor-Tracking Illuminated Grid + Soft Wash -->
+    <div aria-hidden="true" class="hero-blueprint-base absolute inset-0 pointer-events-none"></div>
+    <div aria-hidden="true" id="hero-blueprint-glow" class="hero-blueprint-glow absolute inset-0 pointer-events-none"></div>
+    <div aria-hidden="true" id="hero-cursor-wash" class="hero-cursor-wash absolute inset-0 pointer-events-none"></div>
+    <div aria-hidden="true" class="absolute -top-24 left-1/2 -translate-x-1/2 w-[720px] h-[320px] rounded-full bg-[#DBEAFE]/45 blur-[110px] pointer-events-none"></div>
 
-        <!-- Masked Dot-Matrix, Dual-Tone Neon Edge Aura & Slanted Frosted Wireframes -->
-        <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
-            <div class="hero-dot-matrix absolute inset-0"></div>
-            <div class="hero-neon-edge absolute -left-20 top-1/2 -translate-y-1/2 w-[310px] h-[310px] rounded-full bg-[#2563EB]/16 blur-[95px]"></div>
-            <div class="hero-neon-edge absolute -right-20 top-1/2 -translate-y-1/2 w-[310px] h-[310px] rounded-full bg-[#06B6D4]/16 blur-[95px]" style="animation-delay:-3.7s"></div>
-            <div class="absolute top-6 left-1/2 -translate-x-1/2 w-[500px] h-[240px] rounded-full bg-[#DBEAFE]/35 blur-[100px]"></div>
+    <div class="relative z-10 max-w-4xl mx-auto text-center space-y-6">
+        <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[4rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
+            Websites and web apps built to <span class="text-[#2563EB] inline-flex items-baseline whitespace-nowrap"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span></span>
+        </h1>
 
-            <!-- Left Frosted Editor Wireframe (Route / API Tree) -->
-            <div class="hidden xl:block hero-wireframe-left absolute left-4 top-1/2 w-[235px] select-none">
-                <div class="rounded-xl bg-white/85 backdrop-blur-sm border border-blue-200/80 shadow-[0_14px_34px_-12px_rgba(37,99,235,0.28)] overflow-hidden">
-                    <div class="flex items-center justify-between px-3 py-2 border-b border-slate-100 bg-slate-50/70">
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                        </div>
-                        <span class="font-mono text-[9px] text-slate-400">routes/web.php</span>
-                    </div>
-                    <div class="p-3.5 space-y-2 font-mono text-[10px] text-slate-500">
-                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/</span></div>
-                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/solutions</span></div>
-                        <div class="flex items-center gap-2"><span class="text-[#2563EB]">GET</span><span>/case-studies</span></div>
-                        <div class="flex items-center gap-2"><span class="text-sky-600">POST</span><span>/enquiries</span></div>
-                        <div class="pt-1 border-t border-slate-100 text-[9px] text-slate-400">middleware: auth, rate-limit</div>
-                    </div>
-                </div>
-            </div>
+        <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
+            We design and build fast business websites, custom web portals, and conversion-focused online stores tailored to how your team works.
+        </p>
 
-            <!-- Right Frosted Editor Wireframe (Component / UI Layout) -->
-            <div class="hidden xl:block hero-wireframe-right absolute right-4 top-1/2 w-[235px] select-none">
-                <div class="rounded-xl bg-white/85 backdrop-blur-sm border border-cyan-200/85 shadow-[0_14px_34px_-12px_rgba(6,182,212,0.28)] overflow-hidden">
-                    <div class="flex items-center justify-between px-3 py-2 border-b border-slate-100 bg-slate-50/70">
-                        <span class="font-mono text-[9px] text-slate-400">AppLayout.blade.php</span>
-                        <div class="flex items-center gap-1.5">
-                            <span class="w-2 h-2 rounded-full bg-cyan-400/70"></span>
-                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
-                        </div>
-                    </div>
-                    <div class="p-3.5 space-y-2 font-mono text-[10px] text-slate-500">
-                        <div>&lt;<span class="text-cyan-600">Navbar</span> sticky /&gt;</div>
-                        <div class="pl-2">&lt;<span class="text-[#2563EB]">Hero</span> align="center" /&gt;</div>
-                        <div class="pl-2">&lt;<span class="text-[#2563EB]">Showreel</span> loop /&gt;</div>
-                        <div class="pl-2">&lt;<span class="text-[#2563EB]">CaseStudies</span> /&gt;</div>
-                        <div class="pt-1 border-t border-slate-100 text-[9px] text-slate-400">status: compiled &bull; ready</div>
-                    </div>
-                </div>
-            </div>
+        <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 max-w-xs sm:max-w-none mx-auto">
+            <a href="/contact" class="btn-slide px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors text-center">
+                <span class="btn-slide-track">
+                    <span class="btn-slide-primary">Start a Project &rarr;</span>
+                    <span class="btn-slide-clone" aria-hidden="true">Start a Project &rarr;</span>
+                </span>
+            </a>
+            <a href="#work" class="btn-slide px-7 py-3.5 rounded-xl bg-white/95 hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-sm font-semibold transition-colors text-center">
+                <span class="btn-slide-track">
+                    <span class="btn-slide-primary">Explore Case Studies</span>
+                    <span class="btn-slide-clone" aria-hidden="true">Explore Case Studies</span>
+                </span>
+            </a>
         </div>
 
-        <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-            <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
-                Websites and web apps built to <span class="text-[#2563EB] inline-flex items-baseline whitespace-nowrap"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span></span>
-            </h1>
-
-            <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                We design and build fast business websites, custom web portals, and conversion-focused online stores tailored to how your team works.
-            </p>
-
-            <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 max-w-xs sm:max-w-none mx-auto">
-                <a href="/contact" class="btn-slide px-7 py-3.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-sm font-semibold shadow-sm shadow-blue-600/20 transition-colors text-center">
-                    <span class="btn-slide-track">
-                        <span class="btn-slide-primary">Start a Project &rarr;</span>
-                        <span class="btn-slide-clone" aria-hidden="true">Start a Project &rarr;</span>
-                    </span>
-                </a>
-                <a href="#work" class="btn-slide px-7 py-3.5 rounded-xl bg-white hover:bg-slate-50 border border-slate-300 text-[#0F172A] text-sm font-semibold transition-colors text-center">
-                    <span class="btn-slide-track">
-                        <span class="btn-slide-primary">Explore Case Studies</span>
-                        <span class="btn-slide-clone" aria-hidden="true">Explore Case Studies</span>
-                    </span>
-                </a>
-            </div>
-
-            <div data-reveal="hero" class="pt-6 mt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
-                <span>Custom Web &amp; SaaS</span>
-                <span class="text-slate-300">&bull;</span>
-                <span>100% Source Code Ownership</span>
-                <span class="text-slate-300">&bull;</span>
-                <span>Dedicated Post-Launch Support</span>
-            </div>
+        <div data-reveal="hero" class="pt-6 mt-4 border-t border-slate-200/80 max-w-xl mx-auto flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+            <span>Custom Web &amp; SaaS</span>
+            <span class="text-slate-300">&bull;</span>
+            <span>100% Source Code Ownership</span>
+            <span class="text-slate-300">&bull;</span>
+            <span>Dedicated Post-Launch Support</span>
         </div>
     </div>
 </section>
 
-<!-- 2. INTERACTIVE SHOWREEL (Cool Stone Canvas, Aligned to max-w-7xl Rails) -->
-<section id="showreel" class="bg-[#F4F5F7] border-y border-slate-200 px-4 md:px-8">
-    <div class="section-rail py-12 md:py-16 px-4 sm:px-8 lg:px-12 relative">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<!-- 2. INTERACTIVE SHOWREEL (Full-Bleed Cool Stone Canvas) -->
+<section id="showreel" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto">
 
         <div id="showreel-frame" role="button" tabindex="0" aria-label="Expand full showreel" class="group relative aspect-video w-full rounded-2xl border border-slate-200 bg-[#050814] shadow-xl shadow-slate-900/10 overflow-hidden cursor-pointer">
             <video
@@ -216,10 +165,8 @@
 </section>
 
 <!-- 3. SPECIALIZED DIGITAL CAPABILITIES (5/7 Hairline Selector + Image Stage) -->
-<section id="services" class="bg-white px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative space-y-10">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="services" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="max-w-2xl space-y-2.5 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
@@ -312,10 +259,8 @@
 </section>
 
 <!-- 4. FEATURED WORK (Cool Stone Canvas, Evenly Aligned Asymmetric Rows) -->
-<section id="work" class="bg-[#F4F5F7] border-y border-slate-200 px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative space-y-10">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="work" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
             <div class="max-w-2xl space-y-2 text-left">
@@ -442,8 +387,8 @@
     ];
 @endphp
 
-<section id="industries" class="bg-white px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative space-y-10">
+<section id="industries" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
         <div data-reveal="up" class="max-w-2xl space-y-2.5 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
                 Industries We Build For
@@ -487,12 +432,8 @@
 </section>
 
 <!-- 6. SINGLE DARK ANCHOR BAND: ENGINEERING ARCHITECTURE & STACK (#0F172A) -->
-<section id="technologies" class="bg-[#0F172A] text-white px-4 md:px-8">
-    <div class="section-rail-dark py-14 md:py-20 px-4 sm:px-8 lg:px-12 relative space-y-10">
-        <svg aria-hidden="true" class="hidden sm:block absolute -top-[7px] -left-[7px] w-3.5 h-3.5 text-slate-600 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -top-[7px] -right-[7px] w-3.5 h-3.5 text-slate-600 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-600 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-600 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="technologies" class="bg-[#0F172A] text-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="max-w-2xl space-y-2.5 text-left">
@@ -562,10 +503,8 @@
 </section>
 
 <!-- 7. HOW WE SHIP (Soft Ice-Blue Wash + Open Numbered Delivery Phases) -->
-<section id="process" class="bg-[#F3F7FF] border-b border-slate-200 px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative space-y-10">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="process" class="bg-[#F3F7FF] border-b border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="max-w-2xl space-y-2 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
@@ -624,10 +563,8 @@
 </section>
 
 <!-- 8. TESTIMONIALS (Pure White Canvas — 7/5 Featured Spotlight + Stacked Quotes) -->
-<section id="testimonials" class="bg-white px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative space-y-10">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="testimonials" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="max-w-2xl space-y-2 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
@@ -684,10 +621,8 @@
 </section>
 
 <!-- 9. FAQ (Cool Stone Canvas — 5/7 Sticky Split Layout) -->
-<section id="faq" class="bg-[#F4F5F7] border-y border-slate-200 px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 relative grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -left-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
-        <svg aria-hidden="true" class="hidden sm:block absolute -bottom-[7px] -right-[7px] w-3.5 h-3.5 text-slate-300 z-20" viewBox="0 0 14 14" fill="none"><path d="M7 1v12M1 7h12" stroke="currentColor" stroke-width="1.25"/></svg>
+<section id="faq" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         <div data-reveal="up" class="lg:col-span-5 lg:sticky lg:top-24 space-y-4 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
@@ -769,8 +704,8 @@
 </section>
 
 <!-- 10. QUICK ENQUIRY (White Canvas into Deep Navy Footer, Aligned Left) -->
-<section id="quick-enquiry" class="bg-white px-4 md:px-8">
-    <div class="section-rail py-14 md:py-18 px-4 sm:px-8 lg:px-12 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+<section id="quick-enquiry" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
         <div data-reveal="up" class="lg:col-span-6 space-y-5 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A] leading-tight">
                 Ready to ship a faster, higher-converting website?

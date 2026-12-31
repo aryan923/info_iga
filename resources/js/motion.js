@@ -220,6 +220,54 @@ function initServicesSplitShowcase() {
     });
 }
 
+function initHeroBlueprintSpotlight() {
+    const hero = document.getElementById('hero-section');
+    const gridGlow = document.getElementById('hero-blueprint-glow');
+    const wash = document.getElementById('hero-cursor-wash');
+    if (!hero || !gridGlow) return;
+
+    let targetX = hero.clientWidth * 0.5;
+    let targetY = hero.clientHeight * 0.42;
+    let currentX = targetX;
+    let currentY = targetY;
+    let rafId = null;
+
+    const updateFrame = () => {
+        currentX += (targetX - currentX) * 0.14;
+        currentY += (targetY - currentY) * 0.14;
+        const posX = `${currentX.toFixed(1)}px`;
+        const posY = `${currentY.toFixed(1)}px`;
+
+        gridGlow.style.setProperty('--hx', posX);
+        gridGlow.style.setProperty('--hy', posY);
+        if (wash) {
+            wash.style.setProperty('--hx', posX);
+            wash.style.setProperty('--hy', posY);
+        }
+
+        if (Math.abs(targetX - currentX) > 0.3 || Math.abs(targetY - currentY) > 0.3) {
+            rafId = requestAnimationFrame(updateFrame);
+        } else {
+            rafId = null;
+        }
+    };
+
+    if (!prefersReducedMotion() && window.matchMedia('(pointer: fine)').matches) {
+        hero.addEventListener('pointermove', (e) => {
+            const rect = hero.getBoundingClientRect();
+            targetX = e.clientX - rect.left;
+            targetY = e.clientY - rect.top;
+            if (!rafId) rafId = requestAnimationFrame(updateFrame);
+        });
+
+        hero.addEventListener('pointerleave', () => {
+            targetX = hero.clientWidth * 0.5;
+            targetY = hero.clientHeight * 0.42;
+            if (!rafId) rafId = requestAnimationFrame(updateFrame);
+        });
+    }
+}
+
 function initHeroTypewriter() {
     const el = document.getElementById('hero-typed-word');
     if (!el || prefersReducedMotion()) return;
@@ -597,6 +645,7 @@ window.selectService = (serviceName) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
+    initHeroBlueprintSpotlight();
     initHeroTypewriter();
     initServicesSplitShowcase();
     initNicheShowreel();
