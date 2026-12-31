@@ -40,20 +40,39 @@ function initSmoothScroll() {
 function initScrollReveals() {
     if (prefersReducedMotion()) return;
 
+    const heroWords = document.querySelectorAll('[data-hero-word]');
     const heroItems = document.querySelectorAll('[data-reveal="hero"]');
-    if (heroItems.length) {
-        gsap.fromTo(
-            heroItems,
-            { y: 18, opacity: 0 },
-            {
-                y: 0,
-                opacity: 1,
-                duration: 0.65,
-                stagger: 0.07,
-                ease: 'power3.out',
-                clearProps: 'transform,opacity',
-            }
-        );
+    if (heroWords.length || heroItems.length) {
+        const tl = gsap.timeline();
+        if (heroWords.length) {
+            tl.fromTo(
+                heroWords,
+                { yPercent: 115, opacity: 0 },
+                {
+                    yPercent: 0,
+                    opacity: 1,
+                    duration: 0.62,
+                    stagger: 0.045,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                }
+            );
+        }
+        if (heroItems.length) {
+            tl.fromTo(
+                heroItems,
+                { y: 18, opacity: 0 },
+                {
+                    y: 0,
+                    opacity: 1,
+                    duration: 0.58,
+                    stagger: 0.09,
+                    ease: 'power3.out',
+                    clearProps: 'transform,opacity',
+                },
+                heroWords.length ? '-=0.32' : 0
+            );
+        }
     }
 
     const observeReveal = (elements, onEnter) => {
@@ -270,12 +289,17 @@ function initHeroBlueprintSpotlight() {
 
 function initHeroTypewriter() {
     const el = document.getElementById('hero-typed-word');
+    const wrap = document.getElementById('hero-typed-wrap');
     if (!el || prefersReducedMotion()) return;
 
-    const words = ['perform', 'convert', 'scale', 'last'];
+    const words = ['perform', 'convert', 'scale', 'stand out'];
     let wordIdx = 0;
-    let charIdx = words[0].length;
+    let charIdx = 0;
     let deleting = false;
+
+    const setComplete = (done) => {
+        if (wrap) wrap.classList.toggle('is-word-complete', done);
+    };
 
     const tick = () => {
         const current = words[wordIdx];
@@ -283,28 +307,31 @@ function initHeroTypewriter() {
             if (charIdx < current.length) {
                 charIdx += 1;
                 el.textContent = current.slice(0, charIdx);
-                setTimeout(tick, 75);
-            } else {
-                deleting = true;
-                setTimeout(tick, 1850);
+                if (charIdx === current.length) {
+                    setComplete(true);
+                    deleting = true;
+                    setTimeout(tick, 1900);
+                } else {
+                    setTimeout(tick, 68);
+                }
             }
         } else {
+            setComplete(false);
             if (charIdx > 0) {
                 charIdx -= 1;
                 el.textContent = charIdx === 0 ? '\u200B' : current.slice(0, charIdx);
-                setTimeout(tick, 42);
+                setTimeout(tick, 38);
             } else {
                 deleting = false;
                 wordIdx = (wordIdx + 1) % words.length;
-                setTimeout(tick, 200);
+                setTimeout(tick, 180);
             }
         }
     };
 
-    setTimeout(() => {
-        deleting = true;
-        tick();
-    }, 1000);
+    // Start typing immediately after the headline words reveal cleanly
+    el.textContent = '\u200B';
+    setTimeout(tick, 420);
 }
 
 function initNicheShowreel() {

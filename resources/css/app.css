@@ -194,7 +194,32 @@
   vertical-align: -0.06em;
   background-color: #2563EB;
   border-radius: 2px;
-  animation: hero-caret-blink 0.95s step-end infinite;
+  box-shadow: 0 0 10px rgba(37, 99, 235, 0.45);
+  animation: hero-caret-blink 0.88s step-end infinite;
+}
+
+.hero-typed-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.hero-typed-underline {
+  position: absolute;
+  left: 0;
+  right: 6px;
+  bottom: 0.04em;
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #2563EB 0%, #38BDF8 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0.38;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease;
+}
+
+.hero-typed-wrap.is-word-complete .hero-typed-underline {
+  transform: scaleX(1);
 }
 
 /* Masked vertical button text slide on hover */
