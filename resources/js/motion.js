@@ -220,55 +220,43 @@ function initServicesSplitShowcase() {
     });
 }
 
-function initHeroWordRotator() {
-    const el = document.getElementById('hero-rotating-word');
+function initHeroTypewriter() {
+    const el = document.getElementById('hero-typed-word');
     if (!el || prefersReducedMotion()) return;
 
-    const words = ['perform', 'convert', 'scale', 'deliver'];
-    let idx = 0;
+    const words = ['perform', 'convert', 'scale', 'last'];
+    let wordIdx = 0;
+    let charIdx = words[0].length;
+    let deleting = false;
 
-    setInterval(() => {
-        idx = (idx + 1) % words.length;
-        gsap.to(el, {
-            y: -10,
-            opacity: 0,
-            duration: 0.24,
-            ease: 'power2.in',
-            onComplete: () => {
-                el.textContent = words[idx];
-                gsap.fromTo(
-                    el,
-                    { y: 12, opacity: 0 },
-                    { y: 0, opacity: 1, duration: 0.34, ease: 'power3.out', clearProps: 'transform,opacity' }
-                );
-            },
-        });
-    }, 2600);
-}
-
-function initMetricCounters() {
-    const counters = document.querySelectorAll('[data-count-to]');
-    if (!counters.length) return;
-
-    counters.forEach((el) => {
-        const target = parseInt(el.dataset.countTo || '0', 10);
-        const prefix = el.dataset.countPrefix || '';
-        const suffix = el.dataset.countSuffix || '';
-        if (prefersReducedMotion()) {
-            el.textContent = `${prefix}${target}${suffix}`;
-            return;
+    const tick = () => {
+        const current = words[wordIdx];
+        if (!deleting) {
+            if (charIdx < current.length) {
+                charIdx += 1;
+                el.textContent = current.slice(0, charIdx);
+                setTimeout(tick, 75);
+            } else {
+                deleting = true;
+                setTimeout(tick, 1850);
+            }
+        } else {
+            if (charIdx > 0) {
+                charIdx -= 1;
+                el.textContent = charIdx === 0 ? '\u200B' : current.slice(0, charIdx);
+                setTimeout(tick, 42);
+            } else {
+                deleting = false;
+                wordIdx = (wordIdx + 1) % words.length;
+                setTimeout(tick, 200);
+            }
         }
-        const state = { val: 0 };
-        gsap.to(state, {
-            val: target,
-            duration: 1.1,
-            delay: 0.2,
-            ease: 'power2.out',
-            onUpdate: () => {
-                el.textContent = `${prefix}${Math.round(state.val)}${suffix}`;
-            },
-        });
-    });
+    };
+
+    setTimeout(() => {
+        deleting = true;
+        tick();
+    }, 1000);
 }
 
 function initNicheShowreel() {
@@ -367,35 +355,35 @@ function initProjectModal() {
     const projects = [
         {
             title: 'PulseFin Analytics',
-            tags: 'Web • Data Viz • Laravel',
-            metric: '+310% Engagement',
+            tags: 'Financial Web Application & Dashboard',
+            metric: 'Web Platform',
             image: '/images/projects/project-fintech.jpg',
-            summary: 'Interactive financial analytics platform engineered with sub-second Eloquent caching, live KPI streaming, and high-contrast visual telemetry.',
-            highlights: ['350ms First Paint', 'Role-Gated Telemetry', 'Zero-Layout-Shift Charts'],
+            summary: 'Interactive financial analytics platform built with clean data caching, live reporting workflows, and responsive visualization.',
+            highlights: ['Fast Initial Load', 'Role-Based Access', 'Responsive Charts'],
         },
         {
             title: 'Aether Cloud Console',
-            tags: 'Systems • UI/UX • API',
-            metric: '350ms Load Time',
+            tags: 'Cloud Operations & Web Portal',
+            metric: 'Systems Portal',
             image: '/images/projects/project-cloud.jpg',
-            summary: 'Enterprise multi-region cloud infrastructure console replacing legacy sluggish screens with instant Vite bundling and indexed API queries.',
-            highlights: ['2.8s → 0.35s Load', 'REST + Webhook Sync', '99.98% Uptime Target'],
+            summary: 'Multi-region cloud management console replacing legacy screens with clean modular navigation and indexed API endpoints.',
+            highlights: ['Fast Navigation', 'REST & Webhooks', 'Reliable Uptime'],
         },
         {
             title: 'Veloce Commerce',
-            tags: 'E-Commerce • Checkout • SEO',
-            metric: '4.8% Checkout Rate',
+            tags: 'Custom E-Commerce Storefront',
+            metric: 'Online Store',
             image: '/images/projects/project-commerce.jpg',
-            summary: 'Conversion-focused D2C storefront featuring a streamlined one-page checkout, Stripe/Razorpay integration, and live inventory controls.',
-            highlights: ['1.2% → 4.8% Checkout', 'One-Page Payment Flow', 'Mobile-First Catalog'],
+            summary: 'Conversion-focused storefront featuring a streamlined single-page checkout, Stripe and Razorpay integration, and live inventory control.',
+            highlights: ['One-Page Checkout', 'Integrated Payments', 'Mobile Catalog'],
         },
         {
             title: 'Nexus AI Ops',
-            tags: 'Automation • Pipeline • Full-Stack',
-            metric: '-64% Manual Ops',
+            tags: 'Operations & Workflow Automation',
+            metric: 'Web Application',
             image: '/images/projects/project-ai-ops.jpg',
-            summary: 'Automated lead triage and operations workspace integrating OpenAI workflows, queued Laravel workers, and custom operator dashboards.',
-            highlights: ['Automated Lead Triage', 'Queued Worker Pipeline', 'Audit-Ready RBAC'],
+            summary: 'Automated lead triage and operations workspace integrating background job queues and custom role-gated operator consoles.',
+            highlights: ['Automated Lead Triage', 'Background Queues', 'Audit-Ready Access'],
         },
     ];
 
@@ -609,8 +597,7 @@ window.selectService = (serviceName) => {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-    initHeroWordRotator();
-    initMetricCounters();
+    initHeroTypewriter();
     initServicesSplitShowcase();
     initNicheShowreel();
     initProjectModal();

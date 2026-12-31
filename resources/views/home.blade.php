@@ -77,17 +77,12 @@
         <div aria-hidden="true" class="absolute top-4 left-1/2 -translate-x-1/2 w-[560px] h-[280px] rounded-full bg-[#DBEAFE]/45 blur-[100px] pointer-events-none"></div>
 
         <div class="relative z-10 max-w-3xl mx-auto text-center space-y-6">
-            <div data-reveal="hero" class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/95 border border-slate-200 text-[#2563EB] font-mono text-[11px] font-semibold tracking-wider uppercase shadow-xs">
-                <span>Full-Stack Web &amp; Product Engineering</span>
-            </div>
-
             <h1 data-reveal="hero" class="font-[family-name:var(--font-display)] font-extrabold text-4xl sm:text-5xl lg:text-[3.75rem] leading-[1.06] tracking-[-0.035em] text-[#0F172A]">
-                Websites and web apps built to
-                <span class="inline-block text-[#2563EB]"><span id="hero-rotating-word" class="inline-block">perform</span></span>.
+                Websites and web apps built to <span class="text-[#2563EB] inline-flex items-baseline whitespace-nowrap"><span id="hero-typed-word">perform</span>.<span class="hero-caret" aria-hidden="true"></span></span>
             </h1>
 
             <p data-reveal="hero" class="text-[#475569] text-base sm:text-lg max-w-2xl mx-auto leading-relaxed">
-                We design and engineer fast websites, custom SaaS dashboards, and conversion-focused e-commerce platforms for high-growth teams.
+                We design and build fast business websites, custom web portals, and conversion-focused online stores tailored to how your team works.
             </p>
 
             <div data-reveal="hero" class="flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3 sm:gap-4 pt-2 max-w-xs sm:max-w-none mx-auto">
@@ -105,20 +100,12 @@
                 </a>
             </div>
 
-            <!-- Animated Trust Strip -->
-            <div data-reveal="hero" class="pt-7 mt-4 border-t border-slate-200/80 grid grid-cols-3 gap-4 max-w-xl mx-auto">
-                <div class="space-y-0.5">
-                    <div class="font-mono text-lg sm:text-xl font-bold text-[#0F172A]" data-count-to="400" data-count-prefix="<" data-count-suffix="ms">&lt;400ms</div>
-                    <div class="font-mono text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Load Target</div>
-                </div>
-                <div class="space-y-0.5 border-x border-slate-200/80 px-2">
-                    <div class="font-mono text-lg sm:text-xl font-bold text-[#2563EB]" data-count-to="100" data-count-suffix="%">100%</div>
-                    <div class="font-mono text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Code Ownership</div>
-                </div>
-                <div class="space-y-0.5">
-                    <div class="font-mono text-lg sm:text-xl font-bold text-[#0F172A]" data-count-to="24" data-count-suffix="h">24h</div>
-                    <div class="font-mono text-[10px] sm:text-[11px] text-slate-500 uppercase tracking-wider">Scope Response</div>
-                </div>
+            <div data-reveal="hero" class="pt-6 mt-4 border-t border-slate-200/80 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-xs text-slate-500">
+                <span>Custom Web &amp; SaaS</span>
+                <span class="text-slate-300">&bull;</span>
+                <span>100% Source Code Ownership</span>
+                <span class="text-slate-300">&bull;</span>
+                <span>Dedicated Post-Launch Support</span>
             </div>
         </div>
     </div>
@@ -306,12 +293,11 @@
                 <button type="button" data-orbit-card="0" data-reveal-item class="lg:col-span-7 work-card project-card group text-left cursor-pointer space-y-3.5">
                     <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
                         <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <span class="spring-chip absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 font-mono text-[11px] font-semibold text-[#2563EB] shadow-sm">+310% Engagement</span>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
-                            <div class="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Web &bull; Data Viz &bull; Laravel</div>
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors mt-0.5">PulseFin Analytics</h3>
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">PulseFin Analytics</h3>
+                            <p class="text-sm text-[#475569] mt-0.5">Financial web application &amp; reporting dashboard</p>
                         </div>
                         <span class="project-card-arrow text-[#2563EB] text-lg font-semibold">&nearr;</span>
                     </div>
@@ -320,12 +306,11 @@
                 <button type="button" data-orbit-card="1" data-reveal-item class="lg:col-span-5 work-card project-card group text-left cursor-pointer space-y-3.5">
                     <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
                         <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <span class="spring-chip absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 font-mono text-[11px] font-semibold text-[#2563EB] shadow-sm">350ms Load Time</span>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
-                            <div class="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Systems &bull; UI/UX &bull; API</div>
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors mt-0.5">Aether Cloud Console</h3>
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Aether Cloud Console</h3>
+                            <p class="text-sm text-[#475569] mt-0.5">Cloud operations &amp; workspace portal</p>
                         </div>
                         <span class="project-card-arrow text-[#2563EB] text-lg font-semibold">&nearr;</span>
                     </div>
@@ -337,12 +322,11 @@
                 <button type="button" data-orbit-card="2" data-reveal-item class="lg:col-span-5 work-card project-card group text-left cursor-pointer space-y-3.5">
                     <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
                         <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <span class="spring-chip absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 font-mono text-[11px] font-semibold text-[#2563EB] shadow-sm">4.8% Checkout Rate</span>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
-                            <div class="font-mono text-[10px] text-slate-500 uppercase tracking-wider">E-Commerce &bull; Checkout &bull; SEO</div>
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors mt-0.5">Veloce Commerce</h3>
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Veloce Commerce</h3>
+                            <p class="text-sm text-[#475569] mt-0.5">Custom D2C storefront &amp; checkout flow</p>
                         </div>
                         <span class="project-card-arrow text-[#2563EB] text-lg font-semibold">&nearr;</span>
                     </div>
@@ -351,12 +335,11 @@
                 <button type="button" data-orbit-card="3" data-reveal-item class="lg:col-span-7 work-card project-card group text-left cursor-pointer space-y-3.5">
                     <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
                         <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Ops Workflow" class="project-card-media w-full h-full object-cover" loading="lazy" />
-                        <span class="spring-chip absolute top-3.5 right-3.5 px-3 py-1 rounded-full bg-white/95 border border-slate-200 font-mono text-[11px] font-semibold text-[#2563EB] shadow-sm">-64% Manual Ops</span>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
-                            <div class="font-mono text-[10px] text-slate-500 uppercase tracking-wider">Automation &bull; Pipeline &bull; Full-Stack</div>
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors mt-0.5">Nexus AI Ops</h3>
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Nexus AI Ops</h3>
+                            <p class="text-sm text-[#475569] mt-0.5">Automated operations &amp; lead pipeline</p>
                         </div>
                         <span class="project-card-arrow text-[#2563EB] text-lg font-semibold">&nearr;</span>
                     </div>
@@ -468,7 +451,6 @@
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="max-w-2xl space-y-2.5 text-left">
-                <span class="font-mono text-xs text-[#60A5FA] uppercase tracking-widest block">Engineering Foundation</span>
                 <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-white">
                     Modern Technologies Behind Every Build
                 </h2>
@@ -561,32 +543,32 @@
 
             <div data-reveal="stagger" class="lg:col-span-7 divide-y divide-slate-200/90 border-y border-slate-200/90">
                 <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-                    <span class="sm:col-span-3 font-mono text-xs font-semibold text-[#2563EB] uppercase tracking-wider">Phase 01</span>
-                    <div class="sm:col-span-9 space-y-1">
+                    <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">01</span>
+                    <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Discovery &amp; Architecture</h3>
                         <p class="text-sm text-[#475569] leading-relaxed">Align on business goals, user journeys, database schema, and a fixed-scope milestone plan.</p>
                     </div>
                 </div>
 
                 <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-                    <span class="sm:col-span-3 font-mono text-xs font-semibold text-[#2563EB] uppercase tracking-wider">Phase 02</span>
-                    <div class="sm:col-span-9 space-y-1">
+                    <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">02</span>
+                    <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">UI/UX &amp; Prototyping</h3>
                         <p class="text-sm text-[#475569] leading-relaxed">Design responsive layouts, cohesive component systems, and clean interactive flows before heavy coding.</p>
                     </div>
                 </div>
 
                 <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-                    <span class="sm:col-span-3 font-mono text-xs font-semibold text-[#2563EB] uppercase tracking-wider">Phase 03</span>
-                    <div class="sm:col-span-9 space-y-1">
+                    <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">03</span>
+                    <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Full-Stack Engineering</h3>
                         <p class="text-sm text-[#475569] leading-relaxed">Build clean Laravel routes, indexed queries, RBAC security, and payment or CRM integrations.</p>
                     </div>
                 </div>
 
                 <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
-                    <span class="sm:col-span-3 font-mono text-xs font-semibold text-[#2563EB] uppercase tracking-wider">Phase 04</span>
-                    <div class="sm:col-span-9 space-y-1">
+                    <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">04</span>
+                    <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">QA, Launch &amp; 30-Day Warranty</h3>
                         <p class="text-sm text-[#475569] leading-relaxed">Automated end-to-end checks, speed verification, zero-downtime deployment, and full Git handoff.</p>
                     </div>
@@ -613,38 +595,33 @@
 
         <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
             <div data-reveal-item class="lg:col-span-7 rounded-2xl bg-[#F4F5F7] border border-slate-200 p-8 sm:p-10 flex flex-col justify-between space-y-8">
-                <div class="space-y-4">
-                    <span class="inline-block px-3 py-1 rounded-full bg-white border border-slate-200 font-mono text-xs font-semibold text-[#2563EB]">3.2x Lead Volume</span>
-                    <blockquote class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#0F172A] leading-snug tracking-[-0.015em]">
-                        &ldquo;Info IGA rebuilt our marketing site and enquiry pipeline in under three weeks. Load times dropped below 400ms and inbound demo requests tripled without touching our ad spend.&rdquo;
-                    </blockquote>
-                </div>
+                <blockquote class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#0F172A] leading-snug tracking-[-0.015em]">
+                    &ldquo;Info IGA rebuilt our website and enquiry pipeline in under three weeks. The whole experience feels noticeably faster and our inbound demo requests grew steadily right after launch.&rdquo;
+                </blockquote>
                 <div class="pt-5 border-t border-slate-200 flex items-center gap-3.5">
                     <span class="w-11 h-11 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">MV</span>
                     <div>
                         <div class="text-sm font-bold text-[#0F172A]">Marcus Vance</div>
-                        <div class="font-mono text-xs text-slate-500">Founder, PulseFin</div>
+                        <div class="text-xs text-slate-500">Founder, PulseFin</div>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200 flex flex-col justify-between">
                 <div data-reveal-item class="py-6 space-y-4">
-                    <span class="inline-block font-mono text-xs font-semibold text-[#2563EB]">4.8% Checkout Rate</span>
                     <p class="text-sm sm:text-base text-[#334155] leading-relaxed">
-                        &ldquo;Replacing our sluggish multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Clean code handoff and rock-solid uptime during peak traffic.&rdquo;
+                        &ldquo;Replacing our multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Clean code handoff and rock-solid uptime during peak traffic.&rdquo;
                     </p>
                     <div class="flex items-center gap-3 pt-1">
                         <span class="w-9 h-9 rounded-full bg-[#2563EB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">ER</span>
                         <div>
                             <div class="text-sm font-bold text-[#0F172A]">Elena Rostova</div>
-                            <div class="font-mono text-xs text-slate-500">Head of Growth, Veloce Commerce</div>
+                            <div class="text-xs text-slate-500">Head of Growth, Veloce Commerce</div>
                         </div>
                     </div>
                 </div>
 
                 <div data-reveal-item class="py-6 space-y-4">
-                    <span class="inline-block font-mono text-xs font-semibold text-[#2563EB]">-64% Manual Ops</span>
                     <p class="text-sm sm:text-base text-[#334155] leading-relaxed">
                         &ldquo;Their team delivered clean Laravel APIs, full Git repository ownership, and an operations console our non-technical staff genuinely enjoys using every day.&rdquo;
                     </p>
@@ -652,7 +629,7 @@
                         <span class="w-9 h-9 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">PN</span>
                         <div>
                             <div class="text-sm font-bold text-[#0F172A]">Priya Nair</div>
-                            <div class="font-mono text-xs text-slate-500">VP of Operations, Kestrel Logistics</div>
+                            <div class="text-xs text-slate-500">VP of Operations, Kestrel Logistics</div>
                         </div>
                     </div>
                 </div>
@@ -779,22 +756,22 @@
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
-                            <label for="name" class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Your Name *</label>
+                            <label for="name" class="text-xs font-medium text-slate-600 block">Your Name *</label>
                             <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
                         </div>
                         <div class="space-y-1.5">
-                            <label for="email" class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Email Address *</label>
+                            <label for="email" class="text-xs font-medium text-slate-600 block">Email Address *</label>
                             <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
                         </div>
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
-                            <label for="phone" class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Phone *</label>
+                            <label for="phone" class="text-xs font-medium text-slate-600 block">Phone *</label>
                             <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
                         </div>
                         <div class="space-y-1.5">
-                            <label for="service_select" class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Service Needed</label>
+                            <label for="service_select" class="text-xs font-medium text-slate-600 block">Service Needed</label>
                             <select id="service_select" name="service" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] text-xs focus:outline-none focus:border-[#2563EB] transition-colors">
                                 <option value="Website Development">Website Development</option>
                                 <option value="E-Commerce Website Development">E-Commerce Website Development</option>
@@ -805,7 +782,7 @@
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="message" class="text-[10px] font-mono text-slate-500 uppercase tracking-wider block">Project Brief *</label>
+                        <label for="message" class="text-xs font-medium text-slate-600 block">Project Brief *</label>
                         <textarea id="message" name="message" rows="3" required placeholder="Tell us about your project goals, target launch, and key features..." class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors"></textarea>
                     </div>
 

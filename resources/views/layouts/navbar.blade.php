@@ -28,7 +28,7 @@
                     <div class="rounded-2xl border border-slate-200 bg-white p-2 shadow-xl shadow-slate-900/10 space-y-0.5">
                         <a href="/services/website-development" class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
                             <div class="text-xs font-semibold text-[#0F172A]">Website Development</div>
-                            <div class="text-[11px] text-slate-500">Sub-400ms Laravel &amp; Tailwind builds</div>
+                            <div class="text-[11px] text-slate-500">Custom marketing sites &amp; web platforms</div>
                         </a>
                         <a href="/services/ecommerce-development" class="block px-3.5 py-2.5 rounded-xl hover:bg-slate-50 transition-colors">
                             <div class="text-xs font-semibold text-[#0F172A]">E-Commerce &amp; Storefronts</div>

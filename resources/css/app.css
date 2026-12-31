@@ -161,6 +161,22 @@
   }
 }
 
+@keyframes hero-caret-blink {
+  0%, 49% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+.hero-caret {
+  display: inline-block;
+  width: 3px;
+  height: 0.85em;
+  margin-left: 3px;
+  vertical-align: -0.06em;
+  background-color: #2563EB;
+  border-radius: 2px;
+  animation: hero-caret-blink 0.95s step-end infinite;
+}
+
 /* Masked vertical button text slide on hover */
 .btn-slide {
   position: relative;

@@ -16,16 +16,16 @@
             </p>
             <div data-reveal="hero" class="grid grid-cols-3 gap-4 pt-4 border-t border-slate-200">
                 <div>
-                    <div class="font-mono text-xl sm:text-2xl font-bold text-[#0F172A]">Sub-400ms</div>
-                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Load Target</div>
+                    <div class="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-[#0F172A]">Fast Builds</div>
+                    <div class="text-xs text-slate-500 mt-1">Performance Tuned</div>
                 </div>
                 <div>
-                    <div class="font-mono text-xl sm:text-2xl font-bold text-[#2563EB]">100%</div>
-                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Git Ownership</div>
+                    <div class="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-[#2563EB]">100%</div>
+                    <div class="text-xs text-slate-500 mt-1">Code Ownership</div>
                 </div>
                 <div>
-                    <div class="font-mono text-xl sm:text-2xl font-bold text-emerald-600">Full-Stack</div>
-                    <div class="font-mono text-[10px] text-slate-500 uppercase tracking-widest mt-1">Laravel + JS</div>
+                    <div class="font-[family-name:var(--font-display)] text-xl sm:text-2xl font-bold text-emerald-600">Full-Stack</div>
+                    <div class="text-xs text-slate-500 mt-1">Laravel + Modern JS</div>
                 </div>
             </div>
         </div>
