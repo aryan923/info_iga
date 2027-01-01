@@ -164,6 +164,25 @@ function initScrollReveals() {
         });
     });
 
+    const processSpine = document.querySelector('[data-process-progress]');
+    if (processSpine) {
+        gsap.fromTo(
+            processSpine,
+            { scaleY: 0 },
+            {
+                scaleY: 1,
+                transformOrigin: 'top center',
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: processSpine.parentElement,
+                    start: 'top 72%',
+                    end: 'bottom 68%',
+                    scrub: 0.4,
+                },
+            }
+        );
+    }
+
     if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(() => ScrollTrigger.refresh());
     }
@@ -220,14 +239,14 @@ function initServicesSplitShowcase() {
     });
 }
 
-function initHeroBlueprintSpotlight() {
-    const hero = document.getElementById('hero-section');
-    const gridGlow = document.getElementById('hero-blueprint-glow');
-    const wash = document.getElementById('hero-cursor-wash');
-    if (!hero || !gridGlow) return;
+function initCursorGridSpotlight(sectionId, gridGlowId, washId = null, defaultY = 0.42) {
+    const section = document.getElementById(sectionId);
+    const gridGlow = document.getElementById(gridGlowId);
+    const wash = washId ? document.getElementById(washId) : null;
+    if (!section || !gridGlow) return;
 
-    let targetX = hero.clientWidth * 0.5;
-    let targetY = hero.clientHeight * 0.42;
+    let targetX = section.clientWidth * 0.5;
+    let targetY = section.clientHeight * defaultY;
     let currentX = targetX;
     let currentY = targetY;
     let rafId = null;
@@ -253,19 +272,78 @@ function initHeroBlueprintSpotlight() {
     };
 
     if (!prefersReducedMotion() && window.matchMedia('(pointer: fine)').matches) {
-        hero.addEventListener('pointermove', (e) => {
-            const rect = hero.getBoundingClientRect();
+        section.addEventListener('pointermove', (e) => {
+            const rect = section.getBoundingClientRect();
             targetX = e.clientX - rect.left;
             targetY = e.clientY - rect.top;
             if (!rafId) rafId = requestAnimationFrame(updateFrame);
         });
 
-        hero.addEventListener('pointerleave', () => {
-            targetX = hero.clientWidth * 0.5;
-            targetY = hero.clientHeight * 0.42;
+        section.addEventListener('pointerleave', () => {
+            targetX = section.clientWidth * 0.5;
+            targetY = section.clientHeight * defaultY;
             if (!rafId) rafId = requestAnimationFrame(updateFrame);
         });
     }
+}
+
+function initIndustriesGridSpotlight() {
+    const grid = document.getElementById('industries-grid');
+    if (!grid || prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
+
+    grid.addEventListener('pointermove', (e) => {
+        const rect = grid.getBoundingClientRect();
+        grid.style.setProperty('--ix', `${(e.clientX - rect.left).toFixed(1)}px`);
+        grid.style.setProperty('--iy', `${(e.clientY - rect.top).toFixed(1)}px`);
+    });
+
+    grid.addEventListener('pointerleave', () => {
+        grid.style.setProperty('--ix', '-400px');
+        grid.style.setProperty('--iy', '-400px');
+    });
+}
+
+function initTestimonialSwitcher() {
+    const spotlight = document.getElementById('testimonial-spotlight');
+    const items = Array.from(document.querySelectorAll('[data-quote-switch]'));
+    if (!spotlight || !items.length) return;
+
+    const spotQuote = spotlight.querySelector('[data-spot-quote]');
+    const spotInitials = spotlight.querySelector('[data-spot-initials]');
+    const spotName = spotlight.querySelector('[data-spot-name]');
+    const spotRole = spotlight.querySelector('[data-spot-role]');
+
+    items.forEach((btn) => {
+        btn.addEventListener('click', () => {
+            if (!spotQuote || !spotInitials || !spotName || !spotRole) return;
+            const prev = {
+                quote: spotQuote.textContent,
+                initials: spotInitials.textContent,
+                name: spotName.textContent,
+                role: spotRole.textContent,
+            };
+
+            const nextQuote = btn.querySelector('[data-item-quote]');
+            const nextInitials = btn.querySelector('[data-item-initials]');
+            const nextName = btn.querySelector('[data-item-name]');
+            const nextRole = btn.querySelector('[data-item-role]');
+            if (!nextQuote || !nextInitials || !nextName || !nextRole) return;
+
+            spotQuote.textContent = nextQuote.textContent;
+            spotInitials.textContent = nextInitials.textContent;
+            spotName.textContent = nextName.textContent;
+            spotRole.textContent = nextRole.textContent;
+
+            nextQuote.textContent = prev.quote;
+            nextInitials.textContent = prev.initials;
+            nextName.textContent = prev.name;
+            nextRole.textContent = prev.role;
+
+            if (!prefersReducedMotion()) {
+                gsap.fromTo(spotlight, { opacity: 0.72, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' });
+            }
+        });
+    });
 }
 
 function initHeroTypewriter() {
@@ -407,10 +485,12 @@ function initProjectModal() {
     const modalClose = document.getElementById('project-modal-close');
     const modalPrev = document.getElementById('project-modal-prev');
     const modalNext = document.getElementById('project-modal-next');
+    const modalQuote = document.getElementById('project-modal-quote');
 
     const projects = [
         {
             title: 'PulseFin Analytics',
+            service: 'Custom Software / Web App',
             tags: 'Financial Web Application & Dashboard',
             metric: 'Web Platform',
             image: '/images/projects/project-fintech.jpg',
@@ -419,6 +499,7 @@ function initProjectModal() {
         },
         {
             title: 'Aether Cloud Console',
+            service: 'Custom Software / Web App',
             tags: 'Cloud Operations & Web Portal',
             metric: 'Systems Portal',
             image: '/images/projects/project-cloud.jpg',
@@ -427,6 +508,7 @@ function initProjectModal() {
         },
         {
             title: 'Veloce Commerce',
+            service: 'E-Commerce Website Development',
             tags: 'Custom E-Commerce Storefront',
             metric: 'Online Store',
             image: '/images/projects/project-commerce.jpg',
@@ -435,6 +517,7 @@ function initProjectModal() {
         },
         {
             title: 'Nexus AI Ops',
+            service: 'Custom Software / Web App',
             tags: 'Operations & Workflow Automation',
             metric: 'Web Application',
             image: '/images/projects/project-ai-ops.jpg',
@@ -480,6 +563,13 @@ function initProjectModal() {
     if (backdrop) backdrop.addEventListener('click', closeModal);
     if (modalPrev) modalPrev.addEventListener('click', () => renderModal(currentIdx - 1));
     if (modalNext) modalNext.addEventListener('click', () => renderModal(currentIdx + 1));
+    if (modalQuote) {
+        modalQuote.addEventListener('click', () => {
+            const p = projects[currentIdx];
+            closeModal();
+            window.selectService(p ? p.service : 'Website Development', p ? `Interested in a build similar to ${p.title}` : '');
+        });
+    }
 
     document.addEventListener('keydown', (e) => {
         if (currentIdx === -1) return;
@@ -641,19 +731,31 @@ function initContactPackagePreselect() {
     }
 }
 
-window.selectService = (serviceName) => {
+window.selectService = (serviceName, briefNote = '') => {
     const select = document.getElementById('service_select');
+    const message = document.getElementById('message');
     const enquiry = document.getElementById('quick-enquiry');
+    const card = document.getElementById('enquiry-card');
     if (select && serviceName) {
         select.value = serviceName;
+    }
+    if (message && briefNote && !message.value.trim()) {
+        message.value = `${briefNote}. `;
     }
     if (enquiry) {
         enquiry.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
     }
+    if (card) {
+        card.classList.add('enquiry-highlight');
+        setTimeout(() => card.classList.remove('enquiry-highlight'), 1900);
+    }
 };
 
 const bootSiteMotion = () => {
-    initHeroBlueprintSpotlight();
+    initCursorGridSpotlight('hero-section', 'hero-blueprint-glow', 'hero-cursor-wash', 0.42);
+    initCursorGridSpotlight('technologies', 'tech-blueprint-glow', null, 0.45);
+    initIndustriesGridSpotlight();
+    initTestimonialSwitcher();
     initHeroTypewriter();
     initServicesSplitShowcase();
     initNicheShowreel();

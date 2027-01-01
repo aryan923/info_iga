@@ -181,6 +181,55 @@
   background: radial-gradient(460px circle at var(--hx) var(--hy), rgba(56, 189, 248, 0.14), rgba(37, 99, 235, 0.08) 45%, transparent 78%);
 }
 
+/* Connected Dark Anchor Blueprint Grid (#technologies) */
+.tech-blueprint-base {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.09) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.09) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+.tech-blueprint-glow {
+  --hx: 50%;
+  --hy: 45%;
+  background-image:
+    radial-gradient(circle 1.5px at 0 0, rgba(96, 165, 250, 0.85) 1.5px, transparent 1.5px),
+    linear-gradient(to right, rgba(56, 189, 248, 0.32) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(59, 130, 246, 0.32) 1px, transparent 1px);
+  background-size: 48px 48px;
+  -webkit-mask-image: radial-gradient(360px circle at var(--hx) var(--hy), #000 0%, rgba(0, 0, 0, 0.42) 48%, transparent 82%);
+  mask-image: radial-gradient(360px circle at var(--hx) var(--hy), #000 0%, rgba(0, 0, 0, 0.42) 48%, transparent 82%);
+}
+
+/* Connected Industries 3x2 Border & Surface Illumination */
+.industries-grid-wrap {
+  --ix: -400px;
+  --iy: -400px;
+  background-color: #E2E8F0;
+  background-image: radial-gradient(320px circle at var(--ix) var(--iy), rgba(37, 99, 235, 0.55), rgba(56, 189, 248, 0.24) 45%, transparent 78%);
+}
+
+/* Section Transition Linked-Node Anchor */
+.section-node-anchor {
+  position: absolute;
+  top: -5px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 9px;
+  height: 9px;
+  border-radius: 9999px;
+  background-color: #FFFFFF;
+  border: 1.5px solid #2563EB;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+  pointer-events: none;
+  z-index: 20;
+}
+
+.enquiry-highlight {
+  border-color: #2563EB !important;
+  box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.16), 0 18px 40px -16px rgba(37, 99, 235, 0.25) !important;
+}
+
 @keyframes hero-caret-blink {
   0%, 49% { opacity: 1; }
   50%, 100% { opacity: 0; }

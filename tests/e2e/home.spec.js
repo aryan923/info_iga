@@ -48,6 +48,13 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#technologies')).toContainText('Cloud & Security');
 
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
+    await page.locator('[data-quote-switch]').first().click();
+    await expect(page.locator('#testimonial-spotlight')).toContainText('Elena Rostova');
+
+    await page.locator('[data-orbit-card="2"]').click();
+    await expect(page.locator('#project-expand-modal')).toBeVisible();
+    await page.locator('#project-modal-quote').click();
+    await expect(page.locator('#service_select')).toHaveValue('E-Commerce Website Development');
     await expect(page.locator('#scope-estimator')).toHaveCount(0);
 
     const faq = page.locator('#faq');

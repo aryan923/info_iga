@@ -284,9 +284,12 @@
     </div>
 </section>
 
-<!-- 4. FEATURED WORK (Cool Stone Canvas + Subtle Corner Mesh Wash) -->
-<section id="work" class="relative overflow-hidden bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div aria-hidden="true" class="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#DBEAFE]/45 blur-[120px] pointer-events-none"></div>
+<!-- 4. FEATURED WORK (Cool Stone Canvas + Browser Window Frames Matching Hero Showreel) -->
+<section id="work" class="relative bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <span aria-hidden="true" class="section-node-anchor"></span>
+    <div aria-hidden="true" class="absolute inset-0 overflow-hidden pointer-events-none">
+        <div class="absolute -top-24 right-0 w-[460px] h-[460px] rounded-full bg-[#DBEAFE]/45 blur-[120px]"></div>
+    </div>
     <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-4">
@@ -308,8 +311,18 @@
             <!-- Row 1: Aligned 7 + 5 Horizontal Pair -->
             <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <button type="button" data-orbit-card="0" data-reveal-item class="lg:col-span-7 work-card project-card group text-left cursor-pointer space-y-3.5">
-                    <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
-                        <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                    <div class="w-full rounded-2xl overflow-hidden border border-slate-200 group-hover:border-blue-300 bg-white shadow-sm group-hover:shadow-lg group-hover:shadow-blue-900/5 transition-all duration-300">
+                        <div class="px-3.5 py-2 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-blue-400 transition-colors"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400">pulsefin.app</span>
+                        </div>
+                        <div class="relative h-[220px] sm:h-[290px] lg:h-[330px] w-full bg-slate-900 overflow-hidden">
+                            <img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics Dashboard" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                        </div>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
@@ -321,8 +334,18 @@
                 </button>
 
                 <button type="button" data-orbit-card="1" data-reveal-item class="lg:col-span-5 work-card project-card group text-left cursor-pointer space-y-3.5">
-                    <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
-                        <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                    <div class="w-full rounded-2xl overflow-hidden border border-slate-200 group-hover:border-blue-300 bg-white shadow-sm group-hover:shadow-lg group-hover:shadow-blue-900/5 transition-all duration-300">
+                        <div class="px-3.5 py-2 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-blue-400 transition-colors"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400">console.aether.io</span>
+                        </div>
+                        <div class="relative h-[220px] sm:h-[290px] lg:h-[330px] w-full bg-slate-900 overflow-hidden">
+                            <img src="/images/projects/project-cloud.jpg" alt="Aether Cloud Console" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                        </div>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
@@ -337,8 +360,18 @@
             <!-- Row 2: Aligned 5 + 7 Horizontal Pair -->
             <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
                 <button type="button" data-orbit-card="2" data-reveal-item class="lg:col-span-5 work-card project-card group text-left cursor-pointer space-y-3.5">
-                    <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
-                        <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                    <div class="w-full rounded-2xl overflow-hidden border border-slate-200 group-hover:border-blue-300 bg-white shadow-sm group-hover:shadow-lg group-hover:shadow-blue-900/5 transition-all duration-300">
+                        <div class="px-3.5 py-2 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-blue-400 transition-colors"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400">veloce.store</span>
+                        </div>
+                        <div class="relative h-[220px] sm:h-[290px] lg:h-[330px] w-full bg-slate-900 overflow-hidden">
+                            <img src="/images/projects/project-commerce.jpg" alt="Veloce Commerce Storefront" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                        </div>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
@@ -350,8 +383,18 @@
                 </button>
 
                 <button type="button" data-orbit-card="3" data-reveal-item class="lg:col-span-7 work-card project-card group text-left cursor-pointer space-y-3.5">
-                    <div class="relative h-[240px] sm:h-[310px] lg:h-[360px] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-900 shadow-sm">
-                        <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Ops Workflow" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                    <div class="w-full rounded-2xl overflow-hidden border border-slate-200 group-hover:border-blue-300 bg-white shadow-sm group-hover:shadow-lg group-hover:shadow-blue-900/5 transition-all duration-300">
+                        <div class="px-3.5 py-2 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between">
+                            <div class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-slate-300 group-hover:bg-blue-400 transition-colors"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                                <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            </div>
+                            <span class="font-mono text-[10px] text-slate-400">nexusops.ai</span>
+                        </div>
+                        <div class="relative h-[220px] sm:h-[290px] lg:h-[330px] w-full bg-slate-900 overflow-hidden">
+                            <img src="/images/projects/project-ai-ops.jpg" alt="Nexus AI Ops Workflow" class="project-card-media w-full h-full object-cover" loading="lazy" />
+                        </div>
                     </div>
                     <div class="flex items-center justify-between px-0.5">
                         <div>
@@ -425,42 +468,46 @@
             </p>
         </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 border-t border-l border-slate-200 rounded-2xl overflow-hidden bg-white">
-            @foreach($industryGrid as $ind)
-                <a href="{{ $ind['href'] }}" data-reveal-item class="group relative border-r border-b border-slate-200 p-7 sm:p-8 flex flex-col justify-between space-y-6 hover:bg-[#F8FAFC] transition-colors">
-                    <div class="space-y-4">
-                        <div class="flex items-center justify-between gap-4">
-                            <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] group-hover:bg-white border border-slate-200 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors">
-                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">{!! $ind['icon'] !!}</svg>
-                            </span>
-                            <div class="w-16 h-10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shrink-0">
-                                <img src="{{ $ind['img'] }}" alt="{{ $ind['label'] }}" class="w-full h-full object-cover" loading="lazy" />
+        <div id="industries-grid" data-reveal="stagger" class="industries-grid-wrap p-px rounded-2xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px rounded-[15px] overflow-hidden">
+                @foreach($industryGrid as $ind)
+                    <a href="{{ $ind['href'] }}" data-reveal-item class="group relative bg-white hover:bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-colors">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between gap-4">
+                                <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] group-hover:bg-white border border-slate-200 group-hover:border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors">
+                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">{!! $ind['icon'] !!}</svg>
+                                </span>
+                                <div class="w-16 h-10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shrink-0">
+                                    <img src="{{ $ind['img'] }}" alt="{{ $ind['label'] }}" class="w-full h-full object-cover" loading="lazy" />
+                                </div>
+                            </div>
+
+                            <div class="space-y-1.5">
+                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
+                                    {{ $ind['label'] }}
+                                </h3>
+                                <p class="text-sm text-[#475569] leading-relaxed">
+                                    {{ $ind['summary'] }}
+                                </p>
                             </div>
                         </div>
 
-                        <div class="space-y-1.5">
-                            <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                                {{ $ind['label'] }}
-                            </h3>
-                            <p class="text-sm text-[#475569] leading-relaxed">
-                                {{ $ind['summary'] }}
-                            </p>
+                        <div class="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2563EB]">
+                            <span>Explore</span>
+                            <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
                         </div>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2563EB]">
-                        <span>Explore</span>
-                        <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
-                    </div>
-                </a>
-            @endforeach
+                    </a>
+                @endforeach
+            </div>
         </div>
     </div>
 </section>
 
-<!-- 6. SINGLE DARK ANCHOR BAND: ENGINEERING ARCHITECTURE & STACK (#0F172A) -->
-<section id="technologies" class="bg-[#0F172A] text-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
+<!-- 6. SINGLE DARK ANCHOR BAND: CONNECTED BLUEPRINT TECHNOLOGIES (#0F172A) -->
+<section id="technologies" class="relative overflow-hidden bg-[#0F172A] text-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+    <div aria-hidden="true" class="tech-blueprint-base absolute inset-0 pointer-events-none"></div>
+    <div aria-hidden="true" id="tech-blueprint-glow" class="tech-blueprint-glow absolute inset-0 pointer-events-none"></div>
+    <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div class="max-w-2xl space-y-2.5 text-left">
@@ -473,8 +520,8 @@
             </p>
         </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-800 rounded-2xl overflow-hidden bg-slate-900/40">
-            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4">
+        <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-800 rounded-2xl overflow-hidden bg-slate-900/55 backdrop-blur-xs">
+            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4 hover:bg-slate-900/80 transition-colors">
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Frontend &amp; UI</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
                     Responsive layouts and clean interactive systems tuned for Core Web Vitals.
@@ -487,7 +534,7 @@
                 </ul>
             </div>
 
-            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4">
+            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4 hover:bg-slate-900/80 transition-colors">
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Backend &amp; APIs</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
                     Modular server routes, queued workers, and clean REST contracts.
@@ -500,7 +547,7 @@
                 </ul>
             </div>
 
-            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4">
+            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4 hover:bg-slate-900/80 transition-colors">
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Data &amp; Commerce</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
                     Relational storage, low-latency caching, and integrated checkout flows.
@@ -513,7 +560,7 @@
                 </ul>
             </div>
 
-            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4">
+            <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4 hover:bg-slate-900/80 transition-colors">
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Cloud &amp; Security</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
                     Role-based access boundaries, edge caching, and zero-downtime releases.
@@ -529,8 +576,9 @@
     </div>
 </section>
 
-<!-- 7. HOW WE SHIP (Soft Ice-Blue Wash + Open Numbered Delivery Phases) -->
-<section id="process" class="bg-[#F3F7FF] border-b border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+<!-- 7. HOW WE SHIP (Soft Ice-Blue Wash + Scroll-Driven Blueprint Progress Spine) -->
+<section id="process" class="relative bg-[#F3F7FF] border-b border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <span aria-hidden="true" class="section-node-anchor"></span>
     <div class="max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="max-w-2xl space-y-2 text-left">
@@ -552,8 +600,14 @@
                 </div>
             </div>
 
-            <div data-reveal="stagger" class="lg:col-span-7 divide-y divide-slate-200/90 border-y border-slate-200/90">
-                <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+            <div data-reveal="stagger" class="lg:col-span-7 relative pl-6 sm:pl-8 divide-y divide-slate-200/90 border-y border-slate-200/90">
+                <!-- Scroll-Drawn Blueprint Spine -->
+                <div aria-hidden="true" class="absolute left-0 top-0 bottom-0 w-0.5 bg-slate-200/90">
+                    <div data-process-progress class="w-full h-full bg-gradient-to-b from-[#2563EB] to-[#38BDF8] origin-top"></div>
+                </div>
+
+                <div data-reveal-item class="relative py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                    <span aria-hidden="true" class="absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2563EB]"></span>
                     <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">01</span>
                     <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Discovery &amp; Architecture</h3>
@@ -561,7 +615,8 @@
                     </div>
                 </div>
 
-                <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                <div data-reveal-item class="relative py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                    <span aria-hidden="true" class="absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2563EB]"></span>
                     <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">02</span>
                     <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">UI/UX &amp; Prototyping</h3>
@@ -569,7 +624,8 @@
                     </div>
                 </div>
 
-                <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                <div data-reveal-item class="relative py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                    <span aria-hidden="true" class="absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2563EB]"></span>
                     <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">03</span>
                     <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">Full-Stack Engineering</h3>
@@ -577,7 +633,8 @@
                     </div>
                 </div>
 
-                <div data-reveal-item class="py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                <div data-reveal-item class="relative py-5 sm:py-6 grid grid-cols-1 sm:grid-cols-12 gap-2 sm:gap-6 items-baseline">
+                    <span aria-hidden="true" class="absolute -left-[29px] sm:-left-[37px] top-7 w-2.5 h-2.5 rounded-full bg-white border-2 border-[#2563EB]"></span>
                     <span class="sm:col-span-2 font-mono text-sm font-semibold text-[#2563EB]">04</span>
                     <div class="sm:col-span-10 space-y-1">
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">QA, Launch &amp; 30-Day Warranty</h3>
@@ -589,7 +646,7 @@
     </div>
 </section>
 
-<!-- 8. TESTIMONIALS (Pure White Canvas + Soft Ambient Corner Wash) -->
+<!-- 8. TESTIMONIALS (Pure White Canvas + Interactive Quote Switcher) -->
 <section id="testimonials" class="relative overflow-hidden bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
     <div aria-hidden="true" class="absolute -bottom-24 left-0 w-[420px] h-[420px] rounded-full bg-[#EFF6FF]/75 blur-[110px] pointer-events-none"></div>
     <div class="relative z-10 max-w-7xl mx-auto space-y-10">
@@ -599,57 +656,64 @@
                 Trusted by Teams Who Ship Fast
             </h2>
             <p class="text-[#475569] text-base leading-relaxed">
-                Measurable outcomes from founders and engineering leads we have partnered with.
+                Measurable outcomes from founders and engineering leads we have partnered with. Click any quote to spotlight it.
             </p>
         </div>
 
         <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div data-reveal-item class="lg:col-span-7 rounded-2xl bg-[#F4F5F7] border border-slate-200 p-8 sm:p-10 flex flex-col justify-between space-y-8">
-                <blockquote class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#0F172A] leading-snug tracking-[-0.015em]">
+            <div id="testimonial-spotlight" data-reveal-item class="lg:col-span-7 rounded-2xl bg-[#F4F5F7] border border-slate-200 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+                <blockquote data-spot-quote class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#0F172A] leading-snug tracking-[-0.015em]">
                     &ldquo;Info IGA rebuilt our website and enquiry pipeline in under three weeks. The whole experience feels noticeably faster and our inbound demo requests grew steadily right after launch.&rdquo;
                 </blockquote>
                 <div class="pt-5 border-t border-slate-200 flex items-center gap-3.5">
-                    <span class="w-11 h-11 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">MV</span>
+                    <span data-spot-initials class="w-11 h-11 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">MV</span>
                     <div>
-                        <div class="text-sm font-bold text-[#0F172A]">Marcus Vance</div>
-                        <div class="text-xs text-slate-500">Founder, PulseFin</div>
+                        <div data-spot-name class="text-sm font-bold text-[#0F172A]">Marcus Vance</div>
+                        <div data-spot-role class="text-xs text-slate-500">Founder, PulseFin</div>
                     </div>
                 </div>
             </div>
 
             <div class="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200 flex flex-col justify-between">
-                <div data-reveal-item class="py-6 space-y-4">
-                    <p class="text-sm sm:text-base text-[#334155] leading-relaxed">
+                <button type="button" data-quote-switch data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
+                    <p data-item-quote class="text-sm sm:text-base text-[#334155] leading-relaxed">
                         &ldquo;Replacing our multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Clean code handoff and rock-solid uptime during peak traffic.&rdquo;
                     </p>
-                    <div class="flex items-center gap-3 pt-1">
-                        <span class="w-9 h-9 rounded-full bg-[#2563EB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">ER</span>
-                        <div>
-                            <div class="text-sm font-bold text-[#0F172A]">Elena Rostova</div>
-                            <div class="text-xs text-slate-500">Head of Growth, Veloce Commerce</div>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div class="flex items-center gap-3">
+                            <span data-item-initials class="w-9 h-9 rounded-full bg-[#2563EB] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">ER</span>
+                            <div>
+                                <div data-item-name class="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Elena Rostova</div>
+                                <div data-item-role class="text-xs text-slate-500">Head of Growth, Veloce Commerce</div>
+                            </div>
                         </div>
+                        <span class="font-mono text-xs text-slate-400 group-hover:text-[#2563EB] transition-colors">&larr; View</span>
                     </div>
-                </div>
+                </button>
 
-                <div data-reveal-item class="py-6 space-y-4">
-                    <p class="text-sm sm:text-base text-[#334155] leading-relaxed">
+                <button type="button" data-quote-switch data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
+                    <p data-item-quote class="text-sm sm:text-base text-[#334155] leading-relaxed">
                         &ldquo;Their team delivered clean Laravel APIs, full Git repository ownership, and an operations console our non-technical staff genuinely enjoys using every day.&rdquo;
                     </p>
-                    <div class="flex items-center gap-3 pt-1">
-                        <span class="w-9 h-9 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">PN</span>
-                        <div>
-                            <div class="text-sm font-bold text-[#0F172A]">Priya Nair</div>
-                            <div class="text-xs text-slate-500">VP of Operations, Kestrel Logistics</div>
+                    <div class="flex items-center justify-between gap-3 pt-1">
+                        <div class="flex items-center gap-3">
+                            <span data-item-initials class="w-9 h-9 rounded-full bg-[#0F172A] text-white font-mono text-xs font-bold flex items-center justify-center shrink-0">PN</span>
+                            <div>
+                                <div data-item-name class="text-sm font-bold text-[#0F172A] group-hover:text-[#2563EB] transition-colors">Priya Nair</div>
+                                <div data-item-role class="text-xs text-slate-500">VP of Operations, Kestrel Logistics</div>
+                            </div>
                         </div>
+                        <span class="font-mono text-xs text-slate-400 group-hover:text-[#2563EB] transition-colors">&larr; View</span>
                     </div>
-                </div>
+                </button>
             </div>
         </div>
     </div>
 </section>
 
 <!-- 9. FAQ (Cool Stone Canvas — 5/7 Sticky Split Layout) -->
-<section id="faq" class="bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+<section id="faq" class="relative bg-[#F4F5F7] border-y border-slate-200 py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <span aria-hidden="true" class="section-node-anchor"></span>
     <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
 
         <div data-reveal="up" class="lg:col-span-5 lg:sticky lg:top-24 space-y-4 text-left">
@@ -751,7 +815,7 @@
         </div>
 
         <div data-reveal="up" class="lg:col-span-6">
-            <div class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 space-y-5">
+            <div id="enquiry-card" class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 space-y-5 transition-all duration-300">
                 @if(session('success'))
                     <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700">
                         {{ session('success') }}
@@ -832,9 +896,14 @@
                     <button type="button" id="project-modal-prev" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-mono text-[#0F172A] cursor-pointer">&larr; Prev</button>
                     <button type="button" id="project-modal-next" class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-mono text-[#0F172A] cursor-pointer">Next &rarr;</button>
                 </div>
-                <a href="/case-studies" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all">
-                    Full Case Study &rarr;
-                </a>
+                <div class="flex flex-wrap items-center gap-3">
+                    <button type="button" id="project-modal-quote" class="px-4 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-[#0F172A] text-xs font-semibold transition-all cursor-pointer">
+                        Request Similar Build
+                    </button>
+                    <a href="/case-studies" class="px-5 py-2.5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white text-xs font-semibold transition-all">
+                        Full Case Study &rarr;
+                    </a>
+                </div>
             </div>
         </div>
     </div>
