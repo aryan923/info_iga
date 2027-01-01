@@ -423,14 +423,17 @@
     </div>
 </section>
 
-<!-- 5. INDUSTRIES WE BUILD FOR (Option A: Clean 3x2 Icon Grid + Synced Dual-Track Dynamic Collage) -->
+<!-- 5. INDUSTRIES WE BUILD FOR (Unified 6-Card Asymmetric Bento Collage) -->
 @php
-    $industryGrid = [
+    $industryBento = [
         [
             'key' => 'saas',
             'label' => 'SaaS & Startups',
             'summary' => 'Investor-ready MVPs, multi-tenant customer portals, and sub-second analytics dashboards.',
             'href' => '/industries/startups',
+            'img' => '/images/industries/saas.jpg',
+            'span' => 'lg:col-span-7',
+            'height' => 'h-64 sm:h-72 lg:h-[310px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 4h8m-8 4h5" />',
         ],
         [
@@ -438,6 +441,9 @@
             'label' => 'E-Commerce & Retail',
             'summary' => 'Single-page mobile checkouts, payment integrations, and real-time SKU inventory management.',
             'href' => '/industries/ecommerce',
+            'img' => '/images/industries/ecommerce.jpg',
+            'span' => 'lg:col-span-5',
+            'height' => 'h-64 sm:h-72 lg:h-[310px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />',
         ],
         [
@@ -445,6 +451,9 @@
             'label' => 'Healthcare & Clinics',
             'summary' => 'Frictionless patient appointment scheduling, intake forms, and encrypted record workflows.',
             'href' => '/industries/healthcare',
+            'img' => '/images/editorial/industry-medical.jpg',
+            'span' => 'lg:col-span-5',
+            'height' => 'h-64 sm:h-72 lg:h-[310px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8m5 0a9 9 0 11-18 0 9 9 0 0118 0z" />',
         ],
         [
@@ -452,6 +461,9 @@
             'label' => 'Finance & FinTech',
             'summary' => 'Audit-ready client portals, granular RBAC permissions, and clean financial reporting views.',
             'href' => '/industries/finance',
+            'img' => '/images/industries/fintech.jpg',
+            'span' => 'lg:col-span-7',
+            'height' => 'h-64 sm:h-72 lg:h-[310px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />',
         ],
         [
@@ -459,6 +471,9 @@
             'label' => 'Real Estate',
             'summary' => 'Fast searchable property catalogs paired with instant CRM buyer enquiry routing.',
             'href' => '/industries/real-estate',
+            'img' => '/images/industries/realestate.jpg',
+            'span' => 'lg:col-span-6',
+            'height' => 'h-64 sm:h-72 lg:h-[290px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />',
         ],
         [
@@ -466,27 +481,16 @@
             'label' => 'Education & Learning',
             'summary' => 'Cohort booking hubs, student dashboards, and structured searchable learning libraries.',
             'href' => '/industries/education',
+            'img' => '/images/industries/education.jpg',
+            'span' => 'lg:col-span-6',
+            'height' => 'h-64 sm:h-72 lg:h-[290px]',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />',
         ],
     ];
-
-    $collageRowTop = [
-        ['key' => 'saas', 'title' => 'SaaS Product Portals', 'img' => '/images/industries/saas.jpg', 'href' => '/industries/startups'],
-        ['key' => 'ecommerce', 'title' => 'Headless Retail & Checkout', 'img' => '/images/industries/ecommerce.jpg', 'href' => '/industries/ecommerce'],
-        ['key' => 'healthcare', 'title' => 'Digital Health & Patient Booking', 'img' => '/images/editorial/industry-medical.jpg', 'href' => '/industries/healthcare'],
-        ['key' => 'saas', 'title' => 'Multi-Screen UI Suites', 'img' => '/images/editorial/industry-collage.jpg', 'href' => '/industries/startups'],
-    ];
-
-    $collageRowBottom = [
-        ['key' => 'fintech', 'title' => 'Real-Time Financial Views', 'img' => '/images/industries/fintech.jpg', 'href' => '/industries/finance'],
-        ['key' => 'realestate', 'title' => 'Property Search Catalogs', 'img' => '/images/industries/realestate.jpg', 'href' => '/industries/real-estate'],
-        ['key' => 'education', 'title' => 'Interactive Learning Hubs', 'img' => '/images/industries/education.jpg', 'href' => '/industries/education'],
-        ['key' => 'healthcare', 'title' => 'Wellness & Care Platforms', 'img' => '/images/editorial/industry-wellness.jpg', 'href' => '/industries/healthcare'],
-    ];
 @endphp
 
-<section id="industries" class="bg-white py-14 md:py-18 overflow-hidden">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+<section id="industries" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto space-y-10">
         <div data-reveal="up" class="max-w-2xl space-y-2.5 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
                 Industries We Build For
@@ -496,90 +500,34 @@
             </p>
         </div>
 
-        <div id="industries-grid" data-reveal="stagger" class="industries-grid-wrap p-px rounded-2xl overflow-hidden">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px rounded-[15px] overflow-hidden">
-                @foreach($industryGrid as $ind)
-                    <a href="{{ $ind['href'] }}" data-industry-card="{{ $ind['key'] }}" data-reveal-item class="group relative bg-white hover:bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-colors">
-                        <div class="space-y-4">
-                            <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] group-hover:bg-white border border-slate-200 group-hover:border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors">
+        <div id="industries-bento" data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-5">
+            @foreach($industryBento as $ind)
+                <a href="{{ $ind['href'] }}" data-industry-card="{{ $ind['key'] }}" data-reveal-item class="{{ $ind['span'] }} {{ $ind['height'] }} group relative rounded-2xl overflow-hidden border border-slate-200 hover:border-blue-400 bg-slate-900 shadow-sm hover:shadow-xl hover:shadow-slate-900/15 transition-all duration-300 block">
+                    <img src="{{ $ind['img'] }}" alt="{{ $ind['label'] }}" class="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105" loading="lazy" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/45 to-[#0F172A]/10"></div>
+
+                    <div class="relative z-10 h-full p-6 sm:p-7 flex flex-col justify-between">
+                        <div class="flex items-center justify-between">
+                            <span class="w-10 h-10 rounded-xl bg-white/15 backdrop-blur-md border border-white/25 text-white flex items-center justify-center shrink-0 group-hover:bg-[#2563EB] group-hover:border-[#2563EB] transition-colors">
                                 <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">{!! $ind['icon'] !!}</svg>
                             </span>
-
-                            <div class="space-y-1.5">
-                                <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
-                                    {{ $ind['label'] }}
-                                </h3>
-                                <p class="text-sm text-[#475569] leading-relaxed">
-                                    {{ $ind['summary'] }}
-                                </p>
-                            </div>
+                            <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-white/15 backdrop-blur-md border border-white/20 font-mono text-[11px] font-semibold text-white group-hover:bg-white group-hover:text-[#0F172A] transition-colors">
+                                <span>Explore</span>
+                                <span class="transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
+                            </span>
                         </div>
 
-                        <div class="flex items-center gap-1.5 font-mono text-xs font-semibold text-[#2563EB]">
-                            <span>Explore</span>
-                            <span class="transition-transform duration-200 group-hover:translate-x-1">&rarr;</span>
+                        <div class="space-y-1.5 max-w-xl">
+                            <h3 class="font-[family-name:var(--font-display)] font-bold text-xl sm:text-2xl text-white">
+                                {{ $ind['label'] }}
+                            </h3>
+                            <p class="text-xs sm:text-sm text-slate-200 leading-relaxed">
+                                {{ $ind['summary'] }}
+                            </p>
                         </div>
-                    </a>
-                @endforeach
-            </div>
-        </div>
-    </div>
-
-    <!-- Dual-Track Dynamic Industry Collage Strip (Synced with Grid Hover & Scroll Scrub) -->
-    <div id="industries-collage" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-4 overflow-hidden">
-        <div data-collage-track="left" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            @foreach($collageRowTop as $tile)
-                <a href="{{ $tile['href'] }}" data-industry-tile="{{ $tile['key'] }}" class="industry-collage-tile group relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm block">
-                    <img src="{{ $tile['img'] }}" alt="{{ $tile['title'] }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                    <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-slate-900/80 via-slate-900/35 to-transparent flex items-end justify-between">
-                        <span class="text-xs font-semibold text-white tracking-tight">{{ $tile['title'] }}</span>
-                        <span class="text-white/80 text-xs transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
                     </div>
                 </a>
             @endforeach
-        </div>
-        <div data-collage-track="right" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
-            @foreach($collageRowBottom as $tile)
-                <a href="{{ $tile['href'] }}" data-industry-tile="{{ $tile['key'] }}" class="industry-collage-tile group relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm block">
-                    <img src="{{ $tile['img'] }}" alt="{{ $tile['title'] }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
-                    <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-slate-900/80 via-slate-900/35 to-transparent flex items-end justify-between">
-                        <span class="text-xs font-semibold text-white tracking-tight">{{ $tile['title'] }}</span>
-                        <span class="text-white/80 text-xs transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
-                    </div>
-                </a>
-            @endforeach
-        </div>
-    </div>
-</section>
-
-<!-- MID-PAGE PARALLAX STUDIO BANNER (Bridging Light Industries into Dark Technologies) -->
-<section aria-label="Studio Craft Banner" class="bg-white pb-14 md:pb-18 px-4 sm:px-6 lg:px-8">
-    <div data-reveal="media" class="max-w-7xl mx-auto">
-        <div class="relative h-64 sm:h-76 lg:h-[330px] rounded-2xl border border-slate-200 overflow-hidden shadow-lg shadow-slate-900/8 bg-slate-900">
-            <img
-                data-parallax-banner
-                src="/images/hero-studio.jpg"
-                alt="Info IGA Design & Engineering Studio Desk"
-                class="absolute inset-x-0 -top-[10%] w-full h-[122%] object-cover object-center"
-                loading="lazy"
-            />
-            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/92 via-[#0F172A]/72 to-[#0F172A]/15"></div>
-            <div class="relative z-10 h-full p-7 sm:p-10 lg:p-12 flex flex-col justify-between max-w-2xl">
-                <div class="space-y-3">
-                    <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] text-white leading-tight">
-                        Engineered in-house from first wireframe to production deploy.
-                    </h2>
-                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
-                        Clean UI architecture paired with fast Laravel APIs, tested end-to-end before every launch.
-                    </p>
-                </div>
-                <div>
-                    <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0F172A] text-xs font-semibold shadow-sm transition-colors">
-                        <span>Start a Conversation</span>
-                        <span class="text-[#2563EB]">&rarr;</span>
-                    </a>
-                </div>
-            </div>
         </div>
     </div>
 </section>
@@ -588,7 +536,6 @@
 <section id="technologies" class="relative overflow-hidden bg-[#0F172A] text-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
     <div aria-hidden="true" class="tech-blueprint-base absolute inset-0 pointer-events-none"></div>
     <div aria-hidden="true" id="tech-blueprint-glow" class="tech-blueprint-glow absolute inset-0 pointer-events-none"></div>
-    <img aria-hidden="true" src="/images/editorial/prism-break.jpg" alt="" class="hidden lg:block absolute -right-12 top-0 h-full w-1/2 object-cover opacity-20 mix-blend-screen pointer-events-none select-none" loading="lazy" />
     <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -656,24 +603,22 @@
             </div>
         </div>
 
-        <!-- Compact Dark Architectural Visual Pair -->
-        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
-            <div data-reveal-item class="md:col-span-7 relative h-48 sm:h-56 rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
-                <img src="/images/laptop_mockup.jpg" alt="Analytics Workstation & Telemetry UI" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent"></div>
-                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
-                    <div>
-                        <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Real-Time Analytics &amp; Operations Consoles</h3>
-                        <p class="text-xs text-slate-300 mt-0.5">Indexed SQL queries and live telemetry built cleanly in Laravel &amp; Tailwind.</p>
-                    </div>
+        <!-- Balanced 16:10 Dark Architectural Visual Pair -->
+        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <div data-reveal-item class="relative aspect-[16/10] rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
+                <img src="/images/tech-architecture.jpg" alt="Modular Systems Architecture Display" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-6 right-6">
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Systems Architecture &amp; Live Telemetry</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Modular Laravel backends, indexed schemas, and observable API contracts.</p>
                 </div>
             </div>
-            <div data-reveal-item class="md:col-span-5 relative h-48 sm:h-56 rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
-                <img src="/images/editorial/prism-break.jpg" alt="Refractive Glass Engineering Architecture" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
-                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent"></div>
-                <div class="absolute bottom-4 left-5 right-5">
-                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Hardened Modular Delivery</h3>
-                    <p class="text-xs text-slate-300 mt-0.5">RBAC security boundaries, automated backups &amp; 100% repo handover.</p>
+            <div data-reveal-item class="relative aspect-[16/10] rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
+                <img src="/images/tech-infrastructure.jpg" alt="Cloud Edge Infrastructure Hardware" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/20 to-transparent"></div>
+                <div class="absolute bottom-5 left-6 right-6">
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Hardened Cloud &amp; Edge Delivery</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 mt-1">Role-based access controls, edge caching, and automated daily backups.</p>
                 </div>
             </div>
         </div>
@@ -744,6 +689,38 @@
                         <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A]">QA, Launch &amp; 30-Day Warranty</h3>
                         <p class="text-sm text-[#475569] leading-relaxed">Automated end-to-end checks, speed verification, zero-downtime deployment, and full Git handoff.</p>
                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- PARALLAX STUDIO BANNER (Natural Visual Breather Between Process and Testimonials) -->
+<section id="studio-banner" aria-label="Studio Craft Banner" class="bg-white pt-14 pb-2 md:pt-18 md:pb-4 px-4 sm:px-6 lg:px-8">
+    <div data-reveal="media" class="max-w-7xl mx-auto">
+        <div class="relative h-64 sm:h-76 lg:h-[330px] rounded-2xl border border-slate-200 overflow-hidden shadow-lg shadow-slate-900/8 bg-slate-900">
+            <img
+                data-parallax-banner
+                src="/images/hero-studio.jpg"
+                alt="Info IGA Design & Engineering Studio Desk"
+                class="absolute inset-x-0 -top-[10%] w-full h-[122%] object-cover object-center"
+                loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/92 via-[#0F172A]/72 to-[#0F172A]/15"></div>
+            <div class="relative z-10 h-full p-7 sm:p-10 lg:p-12 flex flex-col justify-between max-w-2xl">
+                <div class="space-y-3">
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] text-white leading-tight">
+                        Engineered in-house from first wireframe to production deploy.
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+                        Clean UI architecture paired with fast Laravel APIs, tested end-to-end before every launch.
+                    </p>
+                </div>
+                <div>
+                    <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0F172A] text-xs font-semibold shadow-sm transition-colors">
+                        <span>Start a Conversation</span>
+                        <span class="text-[#2563EB]">&rarr;</span>
+                    </a>
                 </div>
             </div>
         </div>
@@ -923,37 +900,42 @@
     </div>
 </section>
 
-<!-- 10. QUICK ENQUIRY (White Canvas into Deep Navy Footer, Aligned Left) -->
-<section id="quick-enquiry" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-        <div data-reveal="up" class="lg:col-span-6 space-y-5 text-left">
-            <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A] leading-tight">
-                Ready to ship a faster, higher-converting website?
-            </h2>
-            <p class="text-[#475569] text-base max-w-lg leading-relaxed">
-                Tell us what you are building. Our engineering team will reply within 24 hours with a clear architecture plan and quote.
-            </p>
-            <div class="flex flex-wrap items-center gap-6 pt-1 text-xs font-mono text-slate-600">
-                <a href="mailto:{{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}" class="text-[#2563EB] hover:underline">
-                    {{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}
-                </a>
-                <span class="text-slate-300">&bull;</span>
-                <span>{{ \App\Models\Setting::getValue('contact_phone', '+1 (555) 019-2834') }}</span>
+<!-- 10. QUICK ENQUIRY (White Canvas into Deep Navy Footer — Vertically Balanced Form + 16:10 Studio Visual) -->
+<section id="quick-enquiry" class="bg-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+        <div data-reveal="up" class="lg:col-span-6 space-y-6 text-left lg:pt-2">
+            <div class="space-y-4">
+                <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A] leading-tight">
+                    Ready to ship a faster, higher-converting website?
+                </h2>
+                <p class="text-[#475569] text-base max-w-lg leading-relaxed">
+                    Tell us what you are building. Our engineering team will reply within 24 hours with a clear architecture plan and quote.
+                </p>
+                <div class="flex flex-wrap items-center gap-6 pt-1 text-xs font-mono text-slate-600">
+                    <a href="mailto:{{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}" class="text-[#2563EB] hover:underline">
+                        {{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}
+                    </a>
+                    <span class="text-slate-300">&bull;</span>
+                    <span>{{ \App\Models\Setting::getValue('contact_phone', '+1 (555) 019-2834') }}</span>
+                </div>
             </div>
 
-            <!-- Studio Workspace Banner -->
-            <div class="pt-2">
-                <div class="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
-                    <img src="/images/studio-team.jpg" alt="Info IGA Engineering & Design Team" class="w-full h-full object-cover object-center" loading="lazy" />
-                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent">
-                        <p class="text-xs font-semibold text-white">Direct collaboration with our design &amp; engineering leads.</p>
-                    </div>
+            <!-- Proportional 16:10 Studio Visual -->
+            <div class="relative aspect-[16/10] w-full rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                <img src="/images/studio-team.jpg" alt="Info IGA Engineering & Design Team" class="w-full h-full object-cover object-center" loading="lazy" />
+                <div class="absolute inset-x-0 bottom-0 p-5 bg-gradient-to-t from-slate-900/85 via-slate-900/35 to-transparent">
+                    <p class="text-xs sm:text-sm font-semibold text-white">Direct collaboration with our design &amp; engineering leads.</p>
                 </div>
             </div>
         </div>
 
-        <div data-reveal="up" class="lg:col-span-6">
-            <div id="enquiry-card" class="rounded-2xl border border-slate-200 bg-[#F8FAFC] p-6 sm:p-8 space-y-5 transition-all duration-300">
+        <div data-reveal="up" class="lg:col-span-6 flex lg:justify-end">
+            <div id="enquiry-card" class="w-full max-w-lg rounded-2xl border border-slate-200 bg-[#F8FAFC] p-7 sm:p-9 space-y-6 shadow-sm transition-all duration-300">
+                <div class="border-b border-slate-200 pb-4 space-y-1">
+                    <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-[#0F172A]">Request a Project Proposal</h3>
+                    <p class="text-xs text-[#475569]">Share your goals below and expect a response within 24 hours.</p>
+                </div>
+
                 @if(session('success'))
                     <div class="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-mono text-emerald-700">
                         {{ session('success') }}
@@ -964,40 +946,39 @@
                     @csrf
                     <input type="hidden" name="source" value="homepage_quick_form">
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                        <div class="space-y-1.5">
-                            <label for="name" class="text-xs font-medium text-slate-600 block">Your Name *</label>
-                            <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
-                        </div>
-                        <div class="space-y-1.5">
-                            <label for="email" class="text-xs font-medium text-slate-600 block">Email Address *</label>
-                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
-                        </div>
+                    <div class="space-y-1.5">
+                        <label for="name" class="text-xs font-medium text-slate-700 block">Your Name *</label>
+                        <input type="text" id="name" name="name" required placeholder="Alex Rivera" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#2563EB] transition-colors" />
                     </div>
 
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                         <div class="space-y-1.5">
-                            <label for="phone" class="text-xs font-medium text-slate-600 block">Phone *</label>
-                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors" />
+                            <label for="email" class="text-xs font-medium text-slate-700 block">Email Address *</label>
+                            <input type="email" id="email" name="email" required placeholder="alex@company.com" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#2563EB] transition-colors" />
                         </div>
                         <div class="space-y-1.5">
-                            <label for="service_select" class="text-xs font-medium text-slate-600 block">Service Needed</label>
-                            <select id="service_select" name="service" class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] text-xs focus:outline-none focus:border-[#2563EB] transition-colors">
-                                <option value="Website Development">Website Development</option>
-                                <option value="E-Commerce Website Development">E-Commerce Website Development</option>
-                                <option value="Website Maintenance">Website Maintenance &amp; Care</option>
-                                <option value="Custom Software / Web App">Custom Software / Web App</option>
-                            </select>
+                            <label for="phone" class="text-xs font-medium text-slate-700 block">Phone *</label>
+                            <input type="text" id="phone" name="phone" required placeholder="+1 (555) 000-0000" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-[#2563EB] transition-colors" />
                         </div>
                     </div>
 
                     <div class="space-y-1.5">
-                        <label for="message" class="text-xs font-medium text-slate-600 block">Project Brief *</label>
-                        <textarea id="message" name="message" rows="3" required placeholder="Tell us about your project goals, target launch, and key features..." class="w-full px-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs focus:outline-none focus:border-[#2563EB] transition-colors"></textarea>
+                        <label for="service_select" class="text-xs font-medium text-slate-700 block">Service Needed</label>
+                        <select id="service_select" name="service" class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[#0F172A] text-xs sm:text-sm focus:outline-none focus:border-[#2563EB] transition-colors">
+                            <option value="Website Development">Website Development</option>
+                            <option value="E-Commerce Website Development">E-Commerce Website Development</option>
+                            <option value="Website Maintenance">Website Maintenance &amp; Care</option>
+                            <option value="Custom Software / Web App">Custom Software / Web App</option>
+                        </select>
                     </div>
 
-                    <button type="submit" class="w-full py-3.5 px-5 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs tracking-wider uppercase shadow-sm transition-all cursor-pointer">
-                        Send Enquiry &rarr;
+                    <div class="space-y-1.5">
+                        <label for="message" class="text-xs font-medium text-slate-700 block">Project Brief *</label>
+                        <textarea id="message" name="message" rows="5" required placeholder="Tell us about your project goals, target launch timeline, and core features..." class="w-full px-4 py-3 bg-white border border-slate-200 rounded-xl text-[#0F172A] placeholder-slate-400 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[#2563EB] transition-colors"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-[#2563EB] hover:bg-[#1D4ED8] text-white font-semibold text-xs sm:text-sm tracking-wide shadow-sm shadow-blue-600/20 transition-all cursor-pointer">
+                        Send Project Brief &rarr;
                     </button>
                 </form>
             </div>

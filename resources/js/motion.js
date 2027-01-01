@@ -308,85 +308,6 @@ function initCursorGridSpotlight(sectionId, gridGlowId, washId = null, defaultY 
     }
 }
 
-function initIndustriesGridSpotlight() {
-    const grid = document.getElementById('industries-grid');
-    if (!grid || prefersReducedMotion() || !window.matchMedia('(pointer: fine)').matches) return;
-
-    grid.addEventListener('pointermove', (e) => {
-        const rect = grid.getBoundingClientRect();
-        grid.style.setProperty('--ix', `${(e.clientX - rect.left).toFixed(1)}px`);
-        grid.style.setProperty('--iy', `${(e.clientY - rect.top).toFixed(1)}px`);
-    });
-
-    grid.addEventListener('pointerleave', () => {
-        grid.style.setProperty('--ix', '-400px');
-        grid.style.setProperty('--iy', '-400px');
-    });
-}
-
-function initIndustriesCollageSync() {
-    const cards = Array.from(document.querySelectorAll('[data-industry-card]'));
-    const tiles = Array.from(document.querySelectorAll('[data-industry-tile]'));
-    const collage = document.getElementById('industries-collage');
-    if (!cards.length || !tiles.length) return;
-
-    const clearHighlights = () => {
-        tiles.forEach((tile) => delete tile.dataset.tileState);
-    };
-
-    const highlightKey = (key) => {
-        tiles.forEach((tile) => {
-            tile.dataset.tileState = tile.dataset.industryTile === key ? 'active' : 'dimmed';
-        });
-    };
-
-    cards.forEach((card) => {
-        const key = card.dataset.industryCard;
-        if (!key) return;
-        card.addEventListener('pointerenter', () => highlightKey(key));
-        card.addEventListener('focus', () => highlightKey(key));
-        card.addEventListener('pointerleave', clearHighlights);
-        card.addEventListener('blur', clearHighlights);
-    });
-
-    if (collage && !prefersReducedMotion() && window.innerWidth >= 1024) {
-        const leftTrack = collage.querySelector('[data-collage-track="left"]');
-        const rightTrack = collage.querySelector('[data-collage-track="right"]');
-        if (leftTrack) {
-            gsap.fromTo(
-                leftTrack,
-                { x: 14 },
-                {
-                    x: -14,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: collage,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 0.7,
-                    },
-                }
-            );
-        }
-        if (rightTrack) {
-            gsap.fromTo(
-                rightTrack,
-                { x: -14 },
-                {
-                    x: 14,
-                    ease: 'none',
-                    scrollTrigger: {
-                        trigger: collage,
-                        start: 'top bottom',
-                        end: 'bottom top',
-                        scrub: 0.7,
-                    },
-                }
-            );
-        }
-    }
-}
-
 function initTestimonialSwitcher() {
     const spotlight = document.getElementById('testimonial-spotlight');
     const items = Array.from(document.querySelectorAll('[data-quote-switch]'));
@@ -859,8 +780,6 @@ window.selectService = (serviceName, briefNote = '') => {
 const bootSiteMotion = () => {
     initCursorGridSpotlight('hero-section', 'hero-blueprint-glow', 'hero-cursor-wash', 0.42);
     initCursorGridSpotlight('technologies', 'tech-blueprint-glow', null, 0.45);
-    initIndustriesGridSpotlight();
-    initIndustriesCollageSync();
     initTestimonialSwitcher();
     initHeroTypewriter();
     initServicesSplitShowcase();

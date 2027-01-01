@@ -201,13 +201,7 @@
   mask-image: radial-gradient(360px circle at var(--hx) var(--hy), #000 0%, rgba(0, 0, 0, 0.42) 48%, transparent 82%);
 }
 
-/* Connected Industries 3x2 Border & Surface Illumination */
-.industries-grid-wrap {
-  --ix: -400px;
-  --iy: -400px;
-  background-color: #E2E8F0;
-  background-image: radial-gradient(320px circle at var(--ix) var(--iy), rgba(37, 99, 235, 0.55), rgba(56, 189, 248, 0.24) 45%, transparent 78%);
-}
+/* Connected Industries Grid Removed — Replaced by Unified Bento Collage */
 
 /* Section Transition Linked-Node Anchor */
 .section-node-anchor {
@@ -320,21 +314,6 @@
   border-color: #2563EB;
   background-color: #2563EB;
   color: #FFFFFF;
-}
-
-.industry-collage-tile {
-  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
-}
-
-.industry-collage-tile[data-tile-state="active"] {
-  border-color: #2563EB;
-  box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.32);
-  transform: translateY(-4px) scale(1.02);
-  opacity: 1;
-}
-
-.industry-collage-tile[data-tile-state="dimmed"] {
-  opacity: 0.48;
 }
 
 @media (prefers-reduced-motion: reduce) {

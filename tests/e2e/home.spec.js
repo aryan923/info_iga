@@ -43,12 +43,12 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#moving-lines')).toHaveCount(0);
 
     await expect(page.locator('#industries')).toContainText('SaaS & Startups');
-    await expect(page.locator('#industries-grid img')).toHaveCount(0);
-    await expect(page.locator('#industries-collage [data-industry-tile]')).toHaveCount(8);
+    await expect(page.locator('#industries-bento [data-industry-card]')).toHaveCount(6);
     await expect(page.locator('#industries a[href="/industries/ecommerce"]').first()).toBeVisible();
 
     await expect(page.locator('#admin-showcase')).toHaveCount(0);
     await expect(page.locator('#technologies')).toContainText('Cloud & Security');
+    await expect(page.locator('#studio-banner')).toBeVisible();
 
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
     await page.locator('[data-quote-switch]').first().click();
