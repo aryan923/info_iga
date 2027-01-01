@@ -322,6 +322,21 @@
   color: #FFFFFF;
 }
 
+.industry-collage-tile {
+  transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease, opacity 0.28s ease;
+}
+
+.industry-collage-tile[data-tile-state="active"] {
+  border-color: #2563EB;
+  box-shadow: 0 14px 32px -12px rgba(37, 99, 235, 0.32);
+  transform: translateY(-4px) scale(1.02);
+  opacity: 1;
+}
+
+.industry-collage-tile[data-tile-state="dimmed"] {
+  opacity: 0.48;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .animate-ping {
     animation: none !important;

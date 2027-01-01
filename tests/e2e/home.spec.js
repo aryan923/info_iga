@@ -39,10 +39,13 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#services')).toContainText('Specialized Digital Capabilities');
     await page.locator('[data-service-item="3"]').click();
     await expect(page.locator('[data-service-item="3"]')).toHaveAttribute('data-active', 'true');
+    await expect(page.locator('#services-preview-domain')).toHaveText('ui.infoiga.com');
     await expect(page.locator('#moving-lines')).toHaveCount(0);
 
     await expect(page.locator('#industries')).toContainText('SaaS & Startups');
-    await expect(page.locator('#industries a[href="/industries/ecommerce"]')).toBeVisible();
+    await expect(page.locator('#industries-grid img')).toHaveCount(0);
+    await expect(page.locator('#industries-collage [data-industry-tile]')).toHaveCount(8);
+    await expect(page.locator('#industries a[href="/industries/ecommerce"]').first()).toBeVisible();
 
     await expect(page.locator('#admin-showcase')).toHaveCount(0);
     await expect(page.locator('#technologies')).toContainText('Cloud & Security');
@@ -50,6 +53,7 @@ test.describe('Info IGA Homepage & Navigation E2E', () => {
     await expect(page.locator('#testimonials')).toContainText('Trusted by Teams Who Ship Fast');
     await page.locator('[data-quote-switch]').first().click();
     await expect(page.locator('#testimonial-spotlight')).toContainText('Elena Rostova');
+    await expect(page.locator('[data-spot-project-domain]')).toHaveText('veloce.store');
 
     await page.locator('[data-orbit-card="2"]').click();
     await expect(page.locator('#project-expand-modal')).toBeVisible();

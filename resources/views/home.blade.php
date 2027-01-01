@@ -271,13 +271,27 @@
                 </div>
             </div>
 
-            <div data-reveal="media" class="lg:col-span-7">
-                <div class="relative aspect-[4/3] w-full rounded-2xl border border-slate-200 bg-slate-900 overflow-hidden shadow-lg shadow-slate-900/8">
-                    <img data-service-media="0" src="/images/services/web.jpg" alt="Website Development Engineering" class="absolute inset-0 w-full h-full object-cover opacity-100 scale-100 transition-all duration-500" />
-                    <img data-service-media="1" src="/images/services/ecom.jpg" alt="E-Commerce Checkout & Storefronts" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
-                    <img data-service-media="2" src="/images/services/saas.jpg" alt="Custom SaaS & Admin Portals" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
-                    <img data-service-media="3" src="/images/services/design.jpg" alt="UI/UX Design Systems & Motion" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
-                    <img data-service-media="4" src="/images/services/care.jpg" alt="Cloud Infrastructure & Care Plans" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
+            <div data-reveal="media" class="lg:col-span-7 relative pb-8 sm:pb-10">
+                <div class="rounded-2xl border border-slate-200 bg-white overflow-hidden shadow-lg shadow-slate-900/8">
+                    <div class="px-4 py-2.5 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between gap-4">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        </div>
+                        <span id="services-preview-domain" class="font-mono text-[11px] text-slate-500 truncate">web.infoiga.com</span>
+                        <span class="text-[10px] font-mono text-slate-400 shrink-0">Preview</span>
+                    </div>
+                    <div class="relative aspect-[4/3] w-full bg-slate-900 overflow-hidden">
+                        <img data-service-media="0" data-domain="web.infoiga.com" src="/images/services/web.jpg" alt="Website Development Engineering" class="absolute inset-0 w-full h-full object-cover opacity-100 scale-100 transition-all duration-500" />
+                        <img data-service-media="1" data-domain="shop.infoiga.com" src="/images/services/ecom.jpg" alt="E-Commerce Checkout & Storefronts" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
+                        <img data-service-media="2" data-domain="app.infoiga.com" src="/images/services/saas.jpg" alt="Custom SaaS & Admin Portals" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
+                        <img data-service-media="3" data-domain="ui.infoiga.com" src="/images/services/design.jpg" alt="UI/UX Design Systems & Motion" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
+                        <img data-service-media="4" data-domain="care.infoiga.com" src="/images/services/care.jpg" alt="Cloud Infrastructure & Care Plans" class="absolute inset-0 w-full h-full object-cover opacity-0 scale-105 transition-all duration-500" />
+                    </div>
+                </div>
+                <div data-parallax-col class="hidden sm:block w-52 lg:w-60 rounded-xl overflow-hidden border-4 border-white shadow-xl shadow-slate-900/15 bg-slate-900 aspect-[16/10] ml-auto -mt-14 mr-4 relative z-10">
+                    <img src="/images/laptop_mockup.jpg" alt="Production Analytics Console Preview" class="w-full h-full object-cover" loading="lazy" />
                 </div>
             </div>
         </div>
@@ -409,56 +423,70 @@
     </div>
 </section>
 
-<!-- 5. INDUSTRIES WE BUILD FOR (Option 2A: Shared 3x2 Hairline Grid + SVG Icons + Hover Thumbnails) -->
+<!-- 5. INDUSTRIES WE BUILD FOR (Option A: Clean 3x2 Icon Grid + Synced Dual-Track Dynamic Collage) -->
 @php
     $industryGrid = [
         [
+            'key' => 'saas',
             'label' => 'SaaS & Startups',
             'summary' => 'Investor-ready MVPs, multi-tenant customer portals, and sub-second analytics dashboards.',
             'href' => '/industries/startups',
-            'img' => '/images/industries/saas.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M4 6a2 2 0 012-2h12a2 2 0 012 2v12a2 2 0 01-2 2H6a2 2 0 01-2-2V6zm4 4h8m-8 4h5" />',
         ],
         [
+            'key' => 'ecommerce',
             'label' => 'E-Commerce & Retail',
             'summary' => 'Single-page mobile checkouts, payment integrations, and real-time SKU inventory management.',
             'href' => '/industries/ecommerce',
-            'img' => '/images/industries/ecommerce.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />',
         ],
         [
+            'key' => 'healthcare',
             'label' => 'Healthcare & Clinics',
             'summary' => 'Frictionless patient appointment scheduling, intake forms, and encrypted record workflows.',
             'href' => '/industries/healthcare',
-            'img' => '/images/industries/healthcare.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 8v8m-4-4h8m5 0a9 9 0 11-18 0 9 9 0 0118 0z" />',
         ],
         [
+            'key' => 'fintech',
             'label' => 'Finance & FinTech',
             'summary' => 'Audit-ready client portals, granular RBAC permissions, and clean financial reporting views.',
             'href' => '/industries/finance',
-            'img' => '/images/industries/fintech.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z" />',
         ],
         [
+            'key' => 'realestate',
             'label' => 'Real Estate',
             'summary' => 'Fast searchable property catalogs paired with instant CRM buyer enquiry routing.',
             'href' => '/industries/real-estate',
-            'img' => '/images/industries/realestate.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />',
         ],
         [
+            'key' => 'education',
             'label' => 'Education & Learning',
             'summary' => 'Cohort booking hubs, student dashboards, and structured searchable learning libraries.',
             'href' => '/industries/education',
-            'img' => '/images/industries/education.jpg',
             'icon' => '<path stroke-linecap="round" stroke-linejoin="round" d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />',
         ],
     ];
+
+    $collageRowTop = [
+        ['key' => 'saas', 'title' => 'SaaS Product Portals', 'img' => '/images/industries/saas.jpg', 'href' => '/industries/startups'],
+        ['key' => 'ecommerce', 'title' => 'Headless Retail & Checkout', 'img' => '/images/industries/ecommerce.jpg', 'href' => '/industries/ecommerce'],
+        ['key' => 'healthcare', 'title' => 'Digital Health & Patient Booking', 'img' => '/images/editorial/industry-medical.jpg', 'href' => '/industries/healthcare'],
+        ['key' => 'saas', 'title' => 'Multi-Screen UI Suites', 'img' => '/images/editorial/industry-collage.jpg', 'href' => '/industries/startups'],
+    ];
+
+    $collageRowBottom = [
+        ['key' => 'fintech', 'title' => 'Real-Time Financial Views', 'img' => '/images/industries/fintech.jpg', 'href' => '/industries/finance'],
+        ['key' => 'realestate', 'title' => 'Property Search Catalogs', 'img' => '/images/industries/realestate.jpg', 'href' => '/industries/real-estate'],
+        ['key' => 'education', 'title' => 'Interactive Learning Hubs', 'img' => '/images/industries/education.jpg', 'href' => '/industries/education'],
+        ['key' => 'healthcare', 'title' => 'Wellness & Care Platforms', 'img' => '/images/editorial/industry-wellness.jpg', 'href' => '/industries/healthcare'],
+    ];
 @endphp
 
-<section id="industries" class="bg-white py-14 md:py-18 px-4 sm:px-6 lg:px-8">
-    <div class="max-w-7xl mx-auto space-y-10">
+<section id="industries" class="bg-white py-14 md:py-18 overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
         <div data-reveal="up" class="max-w-2xl space-y-2.5 text-left">
             <h2 class="font-[family-name:var(--font-display)] font-bold text-3xl sm:text-4xl lg:text-[2.5rem] tracking-[-0.03em] text-[#0F172A]">
                 Industries We Build For
@@ -471,16 +499,11 @@
         <div id="industries-grid" data-reveal="stagger" class="industries-grid-wrap p-px rounded-2xl overflow-hidden">
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-px rounded-[15px] overflow-hidden">
                 @foreach($industryGrid as $ind)
-                    <a href="{{ $ind['href'] }}" data-reveal-item class="group relative bg-white hover:bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-colors">
+                    <a href="{{ $ind['href'] }}" data-industry-card="{{ $ind['key'] }}" data-reveal-item class="group relative bg-white hover:bg-[#F8FAFC] p-7 sm:p-8 flex flex-col justify-between space-y-6 transition-colors">
                         <div class="space-y-4">
-                            <div class="flex items-center justify-between gap-4">
-                                <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] group-hover:bg-white border border-slate-200 group-hover:border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors">
-                                    <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">{!! $ind['icon'] !!}</svg>
-                                </span>
-                                <div class="w-16 h-10 rounded-lg overflow-hidden border border-slate-200 bg-slate-100 opacity-75 group-hover:opacity-100 group-hover:scale-105 transition-all duration-300 shrink-0">
-                                    <img src="{{ $ind['img'] }}" alt="{{ $ind['label'] }}" class="w-full h-full object-cover" loading="lazy" />
-                                </div>
-                            </div>
+                            <span class="w-10 h-10 rounded-xl bg-[#F8FAFC] group-hover:bg-white border border-slate-200 group-hover:border-blue-200 text-[#2563EB] flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.6">{!! $ind['icon'] !!}</svg>
+                            </span>
 
                             <div class="space-y-1.5">
                                 <h3 class="font-[family-name:var(--font-display)] font-bold text-lg sm:text-xl text-[#0F172A] group-hover:text-[#2563EB] transition-colors">
@@ -501,12 +524,71 @@
             </div>
         </div>
     </div>
+
+    <!-- Dual-Track Dynamic Industry Collage Strip (Synced with Grid Hover & Scroll Scrub) -->
+    <div id="industries-collage" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-10 space-y-4 overflow-hidden">
+        <div data-collage-track="left" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach($collageRowTop as $tile)
+                <a href="{{ $tile['href'] }}" data-industry-tile="{{ $tile['key'] }}" class="industry-collage-tile group relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm block">
+                    <img src="{{ $tile['img'] }}" alt="{{ $tile['title'] }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                    <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-slate-900/80 via-slate-900/35 to-transparent flex items-end justify-between">
+                        <span class="text-xs font-semibold text-white tracking-tight">{{ $tile['title'] }}</span>
+                        <span class="text-white/80 text-xs transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+        <div data-collage-track="right" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+            @foreach($collageRowBottom as $tile)
+                <a href="{{ $tile['href'] }}" data-industry-tile="{{ $tile['key'] }}" class="industry-collage-tile group relative aspect-[16/10] rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm block">
+                    <img src="{{ $tile['img'] }}" alt="{{ $tile['title'] }}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy" />
+                    <div class="absolute inset-x-0 bottom-0 p-3.5 bg-gradient-to-t from-slate-900/80 via-slate-900/35 to-transparent flex items-end justify-between">
+                        <span class="text-xs font-semibold text-white tracking-tight">{{ $tile['title'] }}</span>
+                        <span class="text-white/80 text-xs transition-transform duration-200 group-hover:translate-x-0.5">&rarr;</span>
+                    </div>
+                </a>
+            @endforeach
+        </div>
+    </div>
+</section>
+
+<!-- MID-PAGE PARALLAX STUDIO BANNER (Bridging Light Industries into Dark Technologies) -->
+<section aria-label="Studio Craft Banner" class="bg-white pb-14 md:pb-18 px-4 sm:px-6 lg:px-8">
+    <div data-reveal="media" class="max-w-7xl mx-auto">
+        <div class="relative h-64 sm:h-76 lg:h-[330px] rounded-2xl border border-slate-200 overflow-hidden shadow-lg shadow-slate-900/8 bg-slate-900">
+            <img
+                data-parallax-banner
+                src="/images/hero-studio.jpg"
+                alt="Info IGA Design & Engineering Studio Desk"
+                class="absolute inset-x-0 -top-[10%] w-full h-[122%] object-cover object-center"
+                loading="lazy"
+            />
+            <div class="absolute inset-0 bg-gradient-to-r from-[#0F172A]/92 via-[#0F172A]/72 to-[#0F172A]/15"></div>
+            <div class="relative z-10 h-full p-7 sm:p-10 lg:p-12 flex flex-col justify-between max-w-2xl">
+                <div class="space-y-3">
+                    <h2 class="font-[family-name:var(--font-display)] font-bold text-2xl sm:text-3xl lg:text-4xl tracking-[-0.025em] text-white leading-tight">
+                        Engineered in-house from first wireframe to production deploy.
+                    </h2>
+                    <p class="text-sm sm:text-base text-slate-200 leading-relaxed max-w-xl">
+                        Clean UI architecture paired with fast Laravel APIs, tested end-to-end before every launch.
+                    </p>
+                </div>
+                <div>
+                    <a href="/contact" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white hover:bg-[#EFF6FF] text-[#0F172A] text-xs font-semibold shadow-sm transition-colors">
+                        <span>Start a Conversation</span>
+                        <span class="text-[#2563EB]">&rarr;</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
 </section>
 
 <!-- 6. SINGLE DARK ANCHOR BAND: CONNECTED BLUEPRINT TECHNOLOGIES (#0F172A) -->
 <section id="technologies" class="relative overflow-hidden bg-[#0F172A] text-white py-14 md:py-20 px-4 sm:px-6 lg:px-8">
     <div aria-hidden="true" class="tech-blueprint-base absolute inset-0 pointer-events-none"></div>
     <div aria-hidden="true" id="tech-blueprint-glow" class="tech-blueprint-glow absolute inset-0 pointer-events-none"></div>
+    <img aria-hidden="true" src="/images/editorial/prism-break.jpg" alt="" class="hidden lg:block absolute -right-12 top-0 h-full w-1/2 object-cover opacity-20 mix-blend-screen pointer-events-none select-none" loading="lazy" />
     <div class="relative z-10 max-w-7xl mx-auto space-y-10">
 
         <div data-reveal="up" class="flex flex-col md:flex-row md:items-end justify-between gap-6">
@@ -520,7 +602,7 @@
             </p>
         </div>
 
-        <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-800 rounded-2xl overflow-hidden bg-slate-900/55 backdrop-blur-xs">
+        <div data-reveal="stagger" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 border-t border-l border-slate-800 rounded-2xl overflow-hidden bg-slate-900/60 backdrop-blur-xs">
             <div data-reveal-item class="border-r border-b border-slate-800 p-6 sm:p-7 space-y-4 hover:bg-slate-900/80 transition-colors">
                 <h3 class="font-[family-name:var(--font-display)] font-bold text-xl text-white">Frontend &amp; UI</h3>
                 <p class="text-sm text-slate-400 leading-relaxed">
@@ -571,6 +653,28 @@
                     <li>&mdash; RBAC &amp; Rate Limiting</li>
                     <li>&mdash; Automated Backups</li>
                 </ul>
+            </div>
+        </div>
+
+        <!-- Compact Dark Architectural Visual Pair -->
+        <div data-reveal="stagger" class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+            <div data-reveal-item class="md:col-span-7 relative h-48 sm:h-56 rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
+                <img src="/images/laptop_mockup.jpg" alt="Analytics Workstation & Telemetry UI" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 right-5 flex items-end justify-between gap-4">
+                    <div>
+                        <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Real-Time Analytics &amp; Operations Consoles</h3>
+                        <p class="text-xs text-slate-300 mt-0.5">Indexed SQL queries and live telemetry built cleanly in Laravel &amp; Tailwind.</p>
+                    </div>
+                </div>
+            </div>
+            <div data-reveal-item class="md:col-span-5 relative h-48 sm:h-56 rounded-2xl border border-slate-800 overflow-hidden bg-slate-950 group">
+                <img src="/images/editorial/prism-break.jpg" alt="Refractive Glass Engineering Architecture" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" loading="lazy" />
+                <div class="absolute inset-0 bg-gradient-to-t from-[#0F172A] via-[#0F172A]/25 to-transparent"></div>
+                <div class="absolute bottom-4 left-5 right-5">
+                    <h3 class="font-[family-name:var(--font-display)] font-semibold text-base sm:text-lg text-white">Hardened Modular Delivery</h3>
+                    <p class="text-xs text-slate-300 mt-0.5">RBAC security boundaries, automated backups &amp; 100% repo handover.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -661,7 +765,23 @@
         </div>
 
         <div data-reveal="stagger" class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
-            <div id="testimonial-spotlight" data-reveal-item class="lg:col-span-7 rounded-2xl bg-[#F4F5F7] border border-slate-200 p-8 sm:p-10 flex flex-col justify-between space-y-8">
+            <div id="testimonial-spotlight" data-reveal-item class="lg:col-span-7 rounded-2xl bg-[#F4F5F7] border border-slate-200 p-7 sm:p-9 flex flex-col justify-between space-y-6">
+                <!-- Linked Project Preview Banner Strip -->
+                <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+                    <div class="px-3.5 py-2 border-b border-slate-200/80 bg-[#F8FAFC] flex items-center justify-between gap-3">
+                        <div class="flex items-center gap-1.5 shrink-0">
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                            <span class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        </div>
+                        <span data-spot-project-domain class="font-mono text-[10px] text-slate-500 truncate">pulsefin.app</span>
+                        <span data-spot-project-label class="font-mono text-[10px] font-semibold text-[#2563EB] truncate">PulseFin Analytics</span>
+                    </div>
+                    <div class="h-32 sm:h-40 w-full bg-slate-900 overflow-hidden">
+                        <img data-spot-project-img src="/images/projects/project-fintech.jpg" alt="PulseFin Analytics" class="w-full h-full object-cover transition-all duration-300" loading="lazy" />
+                    </div>
+                </div>
+
                 <blockquote data-spot-quote class="font-[family-name:var(--font-display)] font-semibold text-xl sm:text-2xl text-[#0F172A] leading-snug tracking-[-0.015em]">
                     &ldquo;Info IGA rebuilt our website and enquiry pipeline in under three weeks. The whole experience feels noticeably faster and our inbound demo requests grew steadily right after launch.&rdquo;
                 </blockquote>
@@ -675,7 +795,11 @@
             </div>
 
             <div class="lg:col-span-5 divide-y divide-slate-200 border-y border-slate-200 flex flex-col justify-between">
-                <button type="button" data-quote-switch data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
+                <button type="button" data-quote-switch
+                    data-project-img="/images/projects/project-commerce.jpg"
+                    data-project-domain="veloce.store"
+                    data-project-label="Veloce Commerce"
+                    data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
                     <p data-item-quote class="text-sm sm:text-base text-[#334155] leading-relaxed">
                         &ldquo;Replacing our multi-step checkout with a fast, single-page flow lifted mobile completions immediately. Clean code handoff and rock-solid uptime during peak traffic.&rdquo;
                     </p>
@@ -691,7 +815,11 @@
                     </div>
                 </button>
 
-                <button type="button" data-quote-switch data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
+                <button type="button" data-quote-switch
+                    data-project-img="/images/projects/project-cloud.jpg"
+                    data-project-domain="console.aether.io"
+                    data-project-label="Aether Cloud Console"
+                    data-reveal-item class="group py-6 space-y-4 text-left cursor-pointer hover:bg-slate-50/70 px-2 -mx-2 rounded-xl transition-colors">
                     <p data-item-quote class="text-sm sm:text-base text-[#334155] leading-relaxed">
                         &ldquo;Their team delivered clean Laravel APIs, full Git repository ownership, and an operations console our non-technical staff genuinely enjoys using every day.&rdquo;
                     </p>
@@ -805,12 +933,22 @@
             <p class="text-[#475569] text-base max-w-lg leading-relaxed">
                 Tell us what you are building. Our engineering team will reply within 24 hours with a clear architecture plan and quote.
             </p>
-            <div class="flex flex-wrap items-center gap-6 pt-2 text-xs font-mono text-slate-600">
+            <div class="flex flex-wrap items-center gap-6 pt-1 text-xs font-mono text-slate-600">
                 <a href="mailto:{{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}" class="text-[#2563EB] hover:underline">
                     {{ \App\Models\Setting::getValue('contact_email', 'contact@infoiga.com') }}
                 </a>
                 <span class="text-slate-300">&bull;</span>
                 <span>{{ \App\Models\Setting::getValue('contact_phone', '+1 (555) 019-2834') }}</span>
+            </div>
+
+            <!-- Studio Workspace Banner -->
+            <div class="pt-2">
+                <div class="relative h-44 sm:h-52 rounded-2xl overflow-hidden border border-slate-200 bg-slate-100 shadow-sm">
+                    <img src="/images/studio-team.jpg" alt="Info IGA Engineering & Design Team" class="w-full h-full object-cover object-center" loading="lazy" />
+                    <div class="absolute inset-x-0 bottom-0 p-4 bg-gradient-to-t from-slate-900/80 via-slate-900/30 to-transparent">
+                        <p class="text-xs font-semibold text-white">Direct collaboration with our design &amp; engineering leads.</p>
+                    </div>
+                </div>
             </div>
         </div>
 

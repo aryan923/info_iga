@@ -147,6 +147,23 @@ function initScrollReveals() {
                 }
             );
         });
+
+        document.querySelectorAll('[data-parallax-banner]').forEach((banner) => {
+            gsap.fromTo(
+                banner,
+                { yPercent: -6 },
+                {
+                    yPercent: 6,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: banner.parentElement,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.6,
+                    },
+                }
+            );
+        });
     }
 
     document.querySelectorAll('[data-bar-grow]').forEach((bar) => {
@@ -192,6 +209,7 @@ function initScrollReveals() {
 function initServicesSplitShowcase() {
     const items = Array.from(document.querySelectorAll('[data-service-item]'));
     const medias = Array.from(document.querySelectorAll('[data-service-media]'));
+    const domainEl = document.getElementById('services-preview-domain');
     if (!items.length || !medias.length) return;
 
     const activate = (idx) => {
@@ -227,6 +245,9 @@ function initServicesSplitShowcase() {
             img.classList.toggle('scale-100', active);
             img.classList.toggle('opacity-0', !active);
             img.classList.toggle('scale-105', !active);
+            if (active && domainEl && img.dataset.domain) {
+                domainEl.textContent = img.dataset.domain;
+            }
         });
     };
 
@@ -303,6 +324,69 @@ function initIndustriesGridSpotlight() {
     });
 }
 
+function initIndustriesCollageSync() {
+    const cards = Array.from(document.querySelectorAll('[data-industry-card]'));
+    const tiles = Array.from(document.querySelectorAll('[data-industry-tile]'));
+    const collage = document.getElementById('industries-collage');
+    if (!cards.length || !tiles.length) return;
+
+    const clearHighlights = () => {
+        tiles.forEach((tile) => delete tile.dataset.tileState);
+    };
+
+    const highlightKey = (key) => {
+        tiles.forEach((tile) => {
+            tile.dataset.tileState = tile.dataset.industryTile === key ? 'active' : 'dimmed';
+        });
+    };
+
+    cards.forEach((card) => {
+        const key = card.dataset.industryCard;
+        if (!key) return;
+        card.addEventListener('pointerenter', () => highlightKey(key));
+        card.addEventListener('focus', () => highlightKey(key));
+        card.addEventListener('pointerleave', clearHighlights);
+        card.addEventListener('blur', clearHighlights);
+    });
+
+    if (collage && !prefersReducedMotion() && window.innerWidth >= 1024) {
+        const leftTrack = collage.querySelector('[data-collage-track="left"]');
+        const rightTrack = collage.querySelector('[data-collage-track="right"]');
+        if (leftTrack) {
+            gsap.fromTo(
+                leftTrack,
+                { x: 14 },
+                {
+                    x: -14,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: collage,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.7,
+                    },
+                }
+            );
+        }
+        if (rightTrack) {
+            gsap.fromTo(
+                rightTrack,
+                { x: -14 },
+                {
+                    x: 14,
+                    ease: 'none',
+                    scrollTrigger: {
+                        trigger: collage,
+                        start: 'top bottom',
+                        end: 'bottom top',
+                        scrub: 0.7,
+                    },
+                }
+            );
+        }
+    }
+}
+
 function initTestimonialSwitcher() {
     const spotlight = document.getElementById('testimonial-spotlight');
     const items = Array.from(document.querySelectorAll('[data-quote-switch]'));
@@ -312,6 +396,9 @@ function initTestimonialSwitcher() {
     const spotInitials = spotlight.querySelector('[data-spot-initials]');
     const spotName = spotlight.querySelector('[data-spot-name]');
     const spotRole = spotlight.querySelector('[data-spot-role]');
+    const spotImg = spotlight.querySelector('[data-spot-project-img]');
+    const spotDomain = spotlight.querySelector('[data-spot-project-domain]');
+    const spotLabel = spotlight.querySelector('[data-spot-project-label]');
 
     items.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -321,6 +408,9 @@ function initTestimonialSwitcher() {
                 initials: spotInitials.textContent,
                 name: spotName.textContent,
                 role: spotRole.textContent,
+                projectImg: spotImg ? spotImg.getAttribute('src') : '',
+                projectDomain: spotDomain ? spotDomain.textContent : '',
+                projectLabel: spotLabel ? spotLabel.textContent : '',
             };
 
             const nextQuote = btn.querySelector('[data-item-quote]');
@@ -334,10 +424,25 @@ function initTestimonialSwitcher() {
             spotName.textContent = nextName.textContent;
             spotRole.textContent = nextRole.textContent;
 
+            if (spotImg && btn.dataset.projectImg) {
+                spotImg.setAttribute('src', btn.dataset.projectImg);
+                spotImg.setAttribute('alt', btn.dataset.projectLabel || nextName.textContent);
+            }
+            if (spotDomain && btn.dataset.projectDomain) {
+                spotDomain.textContent = btn.dataset.projectDomain;
+            }
+            if (spotLabel && btn.dataset.projectLabel) {
+                spotLabel.textContent = btn.dataset.projectLabel;
+            }
+
             nextQuote.textContent = prev.quote;
             nextInitials.textContent = prev.initials;
             nextName.textContent = prev.name;
             nextRole.textContent = prev.role;
+
+            if (prev.projectImg) btn.dataset.projectImg = prev.projectImg;
+            if (prev.projectDomain) btn.dataset.projectDomain = prev.projectDomain;
+            if (prev.projectLabel) btn.dataset.projectLabel = prev.projectLabel;
 
             if (!prefersReducedMotion()) {
                 gsap.fromTo(spotlight, { opacity: 0.72, y: 6 }, { opacity: 1, y: 0, duration: 0.35, ease: 'power2.out', clearProps: 'transform,opacity' });
@@ -755,6 +860,7 @@ const bootSiteMotion = () => {
     initCursorGridSpotlight('hero-section', 'hero-blueprint-glow', 'hero-cursor-wash', 0.42);
     initCursorGridSpotlight('technologies', 'tech-blueprint-glow', null, 0.45);
     initIndustriesGridSpotlight();
+    initIndustriesCollageSync();
     initTestimonialSwitcher();
     initHeroTypewriter();
     initServicesSplitShowcase();
